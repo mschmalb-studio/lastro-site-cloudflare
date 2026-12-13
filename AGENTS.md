@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Sanity foundation
+- Keep the sole public Sanity client and project ID in `src/lib/sanity.ts`; this prevents divergent configuration and token exposure.
+- Keep user-supplied GROQ constants unchanged in `src/lib/queries.ts` and React Query hooks in `src/hooks/`; this preserves the CMS contract.
+- Wrap routes with `BrandProvider` inside the existing QueryClientProvider and preserve Outlet; all future blocks share one brand state.
+- Use serializable recoverable results for brand query failures, with root loader prefetch and Suspense; the diagnostic must survive CMS outages.
+- Render the temporary brand diagnostic behind ClientOnly with a stable loading fallback; browser CORS failures must not cause server/client hydration mismatches.
+- Keep brand defaults in `src/lib/brand.ts` aligned with `src/styles.css`; CSS provides safe initial rendering and the provider updates public tokens after hydration.
+- Read CMS image URLs directly and use the CMS favicon, with the template icon only as an absent-field fallback; do not generate replacement brand assets.

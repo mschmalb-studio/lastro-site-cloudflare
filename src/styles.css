@@ -29,6 +29,16 @@
  * 2. Register it in @theme inline as --color-<name>: var(--<name>)
  */
 
+/* Tokens públicos atualizados pelo BrandProvider, sem substituição inline. */
+@theme {
+  --color-primary: #111111;
+  --color-secondary: #F9F9F8;
+  --color-accent: #666666;
+  --font-heading: system-ui, sans-serif;
+  --font-subheading: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -43,13 +53,10 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -73,6 +80,7 @@
 }
 
 :root {
+  --heading-weight: 800;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
@@ -150,7 +158,8 @@
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+    font-family: var(--font-body);
   }
 }
