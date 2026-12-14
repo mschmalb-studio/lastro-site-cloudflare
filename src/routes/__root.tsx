@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { Suspense, useEffect, type ReactNode } from "react";
 import { BrandProvider } from "@/components/BrandProvider";
+import { Header } from "@/components/Header";
 import { brandQueryOptions } from "@/hooks/useBrand";
 
 import appCss from "../styles.css?url";
@@ -79,20 +80,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   loader: ({ context }) => context.queryClient.ensureQueryData(brandQueryOptions),
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Diagnóstico de identidade visual" },
-      { name: "description", content: "Diagnóstico temporário da conexão com o Sanity e da identidade visual." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Diagnóstico de identidade visual" },
-      { property: "og:description", content: "Diagnóstico temporário da conexão com o Sanity e da identidade visual." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -127,10 +117,11 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ClientOnly fallback={<p role="status" className="p-6 text-sm">Carregando identidade visual…</p>}>
-        <Suspense fallback={<p role="status" className="p-6 text-sm">Carregando identidade visual…</p>}>
+      <ClientOnly fallback={<div className="hero-loading" aria-busy="true" />}>
+        <Suspense fallback={<div className="hero-loading" aria-busy="true" />}>
           <BrandProvider>
-            {/* O diagnóstico depende da leitura pública no navegador. */}
+            <Header />
+            {/* O Header é compartilhado; cada rota mantém seu próprio conteúdo. */}
             <Outlet />
           </BrandProvider>
         </Suspense>

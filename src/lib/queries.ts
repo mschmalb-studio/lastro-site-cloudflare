@@ -11,3 +11,18 @@ export const BRAND_QUERY = `*[_type == "brandSettings"][0]{
      fontSubheading,
      fontBody
    }`
+
+export const HOME_QUERY = `*[_type == "homeSettings"][0]{
+  titleLine1,
+  titleLine2,
+  subtitleLine1,
+  subtitleLine2,
+  heroImage{ "url": asset->url, alt },
+  heroVideoUrl,
+  "heroVideoFile": heroVideoFile.asset->url,
+  ambientAudioUrl,
+  ctaPrimaryText,
+  ctaPrimaryLink,
+  ctaSecondaryText,
+  ctaSecondaryLink
+}`
