@@ -10,8 +10,5 @@ export const NAV_ITEMS = [
 // Rotação do ícone retangular original para a posição horizontal.
 export const HEADER_ICON_ROTATION_DEG = -90;
 
-// Tempos em milissegundos, compartilhados com as animações CSS.
-export const HERO_ENTRY_DURATION_MS = 1200;
-export const HERO_LOGO_DELAY_MS = 0;
-export const HERO_TEXT_DELAY_MS = 400;
+// Ciclo de pulsação da seta do hero, em milissegundos (compartilhado com a animação CSS).
 export const HERO_ARROW_CYCLE_MS = 2400;
