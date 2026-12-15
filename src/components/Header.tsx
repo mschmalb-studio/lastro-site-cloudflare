@@ -38,7 +38,8 @@ export function Header() {
   const [active, setActive] = useState("");
   const wrapper = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  const icon = brand.iconSecondary?.url ? brand.iconSecondary : brand.iconMain;
+    // Barra clara: usa o ícone principal (escuro), não a versão clara.
+  const icon = brand.iconMain;
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 768px)");
