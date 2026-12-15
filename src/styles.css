@@ -169,6 +169,12 @@
   --radius: 0;
   --header-height: 56px;
   --header-icon-height: 28px;
+  /* Vidro fosco do header e do menu. Use 100% para fundo sólido. */
+  --glass-opacity: 75%;
+  --menu-glass-opacity: var(--glass-opacity);
+  /* Halo na cor de destaque atrás do texto, do logo e da seta do hero. */
+  --halo-text: 0 0 6px var(--color-accent), 0 0 14px var(--color-accent), 0 0 28px var(--color-accent);
+  --halo-icon: drop-shadow(0 0 10px var(--color-accent)) drop-shadow(0 0 24px var(--color-accent));
 }
 
 html { scroll-behavior: smooth; }
@@ -180,10 +186,11 @@ html { scroll-behavior: smooth; }
   inset: 0 0 auto;
   height: var(--header-height);
   z-index: 50;
-  background: color-mix(in srgb, var(--color-secondary) 75%, transparent);
-  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) var(--glass-opacity), transparent);
+  color: var(--color-secondary);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-secondary) 20%, transparent);
 }
 .header-inner {
   height: 100%;
@@ -229,7 +236,7 @@ html { scroll-behavior: smooth; }
   font-weight: 600;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--color-primary);
+  color: var(--color-secondary);
 }
 .header-link:hover, .header-link[aria-current="location"], .mobile-nav a[aria-current="location"] {
   text-decoration: underline;
@@ -244,8 +251,10 @@ html { scroll-behavior: smooth; }
   position: fixed;
   inset: var(--header-height) 0 0;
   z-index: 49;
-  background: var(--color-secondary);
-  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) var(--menu-glass-opacity), transparent);
+  color: var(--color-secondary);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   padding: 24px 20px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -256,7 +265,7 @@ html { scroll-behavior: smooth; }
   font-size: clamp(24px, 7vw, 40px);
   letter-spacing: .06em;
   padding-block: 22px;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-secondary) 25%, transparent);
 }
 .hero, .hero-loading {
   position: relative;
@@ -282,14 +291,15 @@ html { scroll-behavior: smooth; }
   justify-content: center;
   pointer-events: none;
 }
-.hero-logo { width: 70vw; max-width: 360px; height: auto; }
+.hero-logo { width: 70vw; max-width: 360px; height: auto; filter: var(--halo-icon); }
 .hero-title {
   font-family: var(--font-heading);
-  font-weight: 800;
+  font-weight: var(--heading-weight, 800);
   font-size: clamp(36px, 9vw, 96px);
   line-height: 1;
   text-align: center;
   max-width: 90%;
+  text-shadow: var(--halo-text);
 }
 .hero-title span { display: block; }
 .hero-bottom {
@@ -300,24 +310,24 @@ html { scroll-behavior: smooth; }
   align-items: center;
   gap: 12px;
 }
+/* Subtítulo na fonte de títulos, no maior peso definido pela identidade visual. */
 .hero-subtitles {
   display: flex;
   flex-direction: column;
   gap: 6px;
   width: 100%;
   text-align: center;
-  font-family: var(--font-subheading);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight, 800);
   font-size: clamp(12px, 3.2vw, 16px);
+  text-shadow: var(--halo-text);
 }
 .hero-subtitles p { margin: 0; }
 .hero-scroll { width: 44px; flex-shrink: 0; }
-.hero-scroll svg { animation: hero-arrow var(--hero-arrow-cycle) ease-in-out infinite; }
-.hero-content-pending { visibility: hidden; }
-.hero-drop {
-  animation: hero-fall var(--hero-entry-duration) cubic-bezier(.55, .05, .85, .35) var(--hero-logo-delay) both;
+.hero-scroll svg {
+  filter: var(--halo-icon);
+  animation: hero-arrow var(--hero-arrow-cycle) ease-in-out infinite;
 }
-.hero-subtitles.hero-drop { animation-delay: var(--hero-text-delay); }
 .hero-message {
   position: absolute;
   top: calc(var(--header-height) + 16px);
@@ -326,14 +336,9 @@ html { scroll-behavior: smooth; }
   font-family: var(--font-body);
   font-size: 12px;
 }
-@keyframes hero-fall {
-  from { transform: translateY(-65svh); opacity: 0; }
-  15% { opacity: 1; }
-  to { transform: translateY(0); opacity: 1; }
-}
 @keyframes hero-arrow {
-  0%, 100% { opacity: .45; transform: translateY(-3px); }
-  50% { opacity: 1; transform: translateY(3px); }
+  0%, 100% { opacity: .6; transform: translateY(-4px); }
+  50% { opacity: 1; transform: translateY(4px); }
 }
 /* Mantém o diagnóstico intacto, mas abaixo da barra fixa. */
 .diagnostic-page { margin-top: var(--header-height); }
@@ -356,5 +361,5 @@ html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-drop, .hero-scroll svg { animation: none; }
+  .hero-scroll svg { animation: none; }
 }
