@@ -170,7 +170,7 @@
   --header-height: 56px;
   --header-icon-height: 28px;
   /* Vidro fosco do header e do menu. Use 100% para fundo sólido. */
-  --glass-opacity: 50%;
+  --glass-opacity: 25%;
   --menu-glass-opacity: var(--glass-opacity);
   /* Halo na cor de destaque atrás do texto, do logo e da seta do hero. */
   --halo-text: 0 0 6px var(--color-accent), 0 0 14px var(--color-accent), 0 0 28px var(--color-accent);
