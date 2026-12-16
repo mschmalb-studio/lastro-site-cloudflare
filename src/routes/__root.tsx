@@ -12,6 +12,7 @@ import {
 import { Suspense, useEffect, type ReactNode } from "react";
 import { BrandProvider } from "@/components/BrandProvider";
 import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import { brandQueryOptions } from "@/hooks/useBrand";
 
 import appCss from "../styles.css?url";
@@ -123,6 +124,7 @@ function RootComponent() {
             <Header />
             {/* O Header é compartilhado; cada rota mantém seu próprio conteúdo. */}
             <Outlet />
+            <Footer />
           </BrandProvider>
         </Suspense>
       </ClientOnly>
