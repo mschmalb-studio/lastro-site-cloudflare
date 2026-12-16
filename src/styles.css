@@ -475,7 +475,7 @@ main section[id] {
   --artist-tag-size: 11px;
 
   /* ---- Sobre o LASTRO (seção 3) ---- */
-  --about-image-ratio-mobile: 16 / 9;
+  --about-image-ratio-mobile: 4 / 3;
   --about-image-ratio-desktop: 4 / 5;
   --about-columns-gap: 64px;     /* espaço entre o texto e a imagem no computador */
 
