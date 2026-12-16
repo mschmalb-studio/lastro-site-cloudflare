@@ -12,3 +12,14 @@ export const HEADER_ICON_ROTATION_DEG = -90;
 
 // Ciclo de pulsação da seta do hero, em milissegundos (compartilhado com a animação CSS).
 export const HERO_ARROW_CYCLE_MS = 2400;
+
+// Título exato do item de texto do Banco de Recursos usado como verbete no footer.
+export const VERBETE_TITLE = "Verbete LASTRO";
+
+// Títulos pequenos das colunas do footer.
+export const FOOTER_LABELS = {
+  address: "Endereço",
+  hours: "Horário",
+  contact: "Contato",
+  people: "WhatsApp",
+} as const;
