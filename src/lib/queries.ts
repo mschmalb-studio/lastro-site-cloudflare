@@ -49,3 +49,30 @@ export const FOOTER_VERBETE_QUERY = `*[_type == "supportAsset" && assetType == "
   title,
   textContent
 }`;
+
+// ---- Seções da página inicial ----
+// As imagens trazem também o recorte (crop), o ponto de foco (hotspot) e o tamanho
+// original, para o site respeitar o enquadramento definido no painel.
+export const SUPPORT_TEXT_QUERY = `*[_type == "supportAsset" && assetType == "text" && title == $title][0]{
+  title,
+  textContent
+}`;
+
+export const ARTISTS_QUERY = `*[_type == "person"] | order(name asc){
+  _id,
+  name,
+  "slug": slug.current,
+  role,
+  location,
+  specialties,
+  bio,
+  profileImage{ "url": asset->url, alt, hotspot, crop, "dimensions": asset->metadata.dimensions{ width, height } },
+  portfolioGallery[]{ _key, "url": asset->url, alt, hotspot, crop, "dimensions": asset->metadata.dimensions{ width, height } },
+  instagram,
+  whatsapp
+}`;
+
+export const ABOUT_QUERY = `*[_type == "companySettings"][0]{
+  aboutText,
+  environmentImage{ "url": asset->url, alt, hotspot, crop, "dimensions": asset->metadata.dimensions{ width, height } }
+}`;

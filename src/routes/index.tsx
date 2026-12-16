@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/Hero";
+import { StudioIntro } from "@/components/StudioIntro";
+import { Artists } from "@/components/Artists";
+import { About } from "@/components/About";
 import { homeQueryOptions } from "@/hooks/useHome";
 
 export const Route = createFileRoute("/")({
@@ -27,5 +30,11 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  return <main><Hero /></main>;
+  // Ordem das seções da página. As próximas (Localização, Avaliações, F.A.Q.) entram aqui.
+  return <main>
+    <Hero />
+    <StudioIntro />
+    <Artists />
+    <About />
+  </main>;
 }

@@ -23,3 +23,18 @@ export const FOOTER_LABELS = {
   contact: "Contato",
   people: "WhatsApp",
 } as const;
+
+// ---- Seções da página inicial ----
+// Título exato do item de texto do Banco de Recursos exibido logo abaixo do hero.
+export const SUPPORT_TEXT_TITLE = "Texto de suporte Hero";
+
+// Títulos das seções e textos fixos de interface.
+export const SECTION_TITLES = {
+  artists: "Conheça os tatuadores",
+  about: "Sobre o LASTRO",
+} as const;
+
+export const ARTIST_LABELS = {
+  more: "Saiba mais",
+  styles: "Estilos",
+} as const;
