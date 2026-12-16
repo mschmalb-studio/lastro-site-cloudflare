@@ -190,7 +190,11 @@
      abaixo for grande demais, ele quebra em duas linhas. Se isso
      acontecer, diminua o número do celular. */
   --hero-subtitle-size-mobile: 18px;
-  --hero-subtitle-size-desktop: 28px;
+   --hero-subtitle-size-desktop: 28px;
+
+  /* Cor da letra do subtítulo. Fixa em preto: não segue a paleta da marca.
+     Para outro tom, troque o código (ex.: #1a1a1a). */
+  --hero-subtitle-color: #000000;
 
   /* ---- Halo do logo (acompanha o tamanho do logo) ----
      spread: o quanto o brilho se espalha, como fração da largura do logo
@@ -379,6 +383,7 @@ html { scroll-behavior: smooth; }
   font-family: var(--font-heading);
   font-weight: var(--heading-weight, 800);
   font-size: var(--hero-subtitle-size-mobile);
+  color: var(--hero-subtitle-color);
   text-shadow: var(--halo-text);
 }
 .hero-subtitles p { margin: 0; }
