@@ -190,7 +190,7 @@
      abaixo for grande demais, ele quebra em duas linhas. Se isso
      acontecer, diminua o número do celular. */
   --hero-subtitle-size-mobile: 20px;
-   --hero-subtitle-size-desktop: 28px;
+  --hero-subtitle-size-desktop: 28px;
 
   /* Cor da letra do subtítulo. Fixa em preto: não segue a paleta da marca.
      Para outro tom, troque o código (ex.: #1a1a1a). */
@@ -226,7 +226,9 @@
 }
 
 html { scroll-behavior: smooth; }
-#sobre, #tatuadores, #localizacao, #avaliacoes, #faq {
+/* Toda seção com id para abaixo do header ao ser alcançada pelo menu.
+   Vale automaticamente para as próximas seções (Sobre, Tatuadores...). */
+main section[id] {
   scroll-margin-top: var(--header-height);
 }
 .site-header {
@@ -541,3 +543,43 @@ html { scroll-behavior: smooth; }
   .footer-columns { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); column-gap: 48px; }
   .footer-col + .footer-col { margin-top: 0; padding-top: 0; border-top: 0; }
 }
+
+
+/* =====================================================================
+   PÁGINAS DE AVISO (404 e erro), com as cores da marca
+   ===================================================================== */
+.status-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: calc(var(--header-height) + 24px) 20px 48px;
+  text-align: center;
+  background: var(--color-primary);
+  color: var(--color-secondary);
+  font-family: var(--font-body);
+}
+.status-page-code { margin: 0; font-family: var(--font-heading); font-weight: var(--heading-weight, 800); font-size: clamp(64px, 18vw, 120px); line-height: 1; }
+.status-page-title { margin: 0; font-family: var(--font-heading); font-weight: var(--heading-weight, 800); font-size: clamp(22px, 5vw, 32px); }
+.status-page-text { margin: 0; max-width: 32em; }
+.status-page-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.status-page-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.status-page-button:hover { background: var(--color-accent); border-color: var(--color-accent); }
+.status-page-button:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }

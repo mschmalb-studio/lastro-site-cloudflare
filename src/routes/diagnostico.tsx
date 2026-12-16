@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useBrandContext } from "@/components/BrandProvider";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+// Página técnica (fora do menu e fora do Google) para conferir a conexão com o Sanity
+// em cada projeto novo do template.
 export const Route = createFileRoute("/diagnostico")({
   head: () => ({
     meta: [
@@ -18,7 +18,6 @@ export const Route = createFileRoute("/diagnostico")({
   component: Index,
 });
 
-// Página técnica temporária; não contém seções do site definitivo.
 function Index() {
   const { brand, error, isLoading, isMissing } = useBrandContext();
   const colors = [
@@ -40,9 +39,9 @@ function Index() {
 
   return (
     <main className="diagnostic-page mx-auto min-h-screen max-w-5xl bg-primary px-5 py-10 text-secondary sm:px-10 sm:py-14">
-      <p className="text-xs font-semibold uppercase tracking-widest">Diagnóstico temporário</p>
+      <p className="text-xs font-semibold uppercase tracking-widest">Diagnóstico</p>
       <h1 className="mt-3 font-heading text-3xl font-[var(--heading-weight)] sm:text-4xl">Identidade visual</h1>
-      <p className="mt-3 max-w-2xl text-sm">Conferência da fundação do projeto. Esta página será substituída pelo Header e pelo Hero.</p>
+      <p className="mt-3 max-w-2xl text-sm">Conferência das cores, fontes e imagens cadastradas no Sanity. Esta página não aparece no menu.</p>
       {isLoading && <p role="status" className="mt-5 text-sm">Carregando identidade visual…</p>}
       {error ? <p role="alert" className="mt-5 border border-secondary/30 p-4 text-sm">{error}</p>
         : isMissing ? <p role="status" className="mt-5 text-sm">Identidade visual não cadastrada no Sanity. Os valores padrão estão em uso.</p>

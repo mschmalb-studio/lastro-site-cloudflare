@@ -9,6 +9,7 @@ import { brandQueryOptions } from "@/hooks/useBrand";
 import { HOME_ERROR, homeQueryOptions, type HomeSettings } from "@/hooks/useHome";
 import { NAV_ITEMS } from "@/config/site";
 import { HOME_QUERY } from "@/lib/queries";
+import type { BrandSettings } from "@/lib/brand";
 
 const mocks = vi.hoisted(() => ({ fetch: vi.fn() }));
 vi.mock("@/lib/sanity", () => ({ sanityClient: { fetch: mocks.fetch } }));
@@ -30,7 +31,7 @@ const emptyHome: HomeSettings = {
 function renderContent(children: ReactNode, home: HomeSettings | null = emptyHome,
   brand: Record<string, unknown> | null = null) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  client.setQueryData(brandQueryOptions.queryKey, { data: brand, error: null });
+  client.setQueryData(brandQueryOptions.queryKey, { data: brand as BrandSettings | null, error: null });
   client.setQueryData(homeQueryOptions.queryKey, { data: home, error: null });
   render(<QueryClientProvider client={client}><Suspense fallback={null}>
     <BrandProvider>{children}</BrandProvider>

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/Hero";
 import { homeQueryOptions } from "@/hooks/useHome";
 
@@ -23,7 +23,6 @@ export const Route = createFileRoute("/")({
   },
   pendingComponent: () => <main className="hero-loading" aria-busy="true" />,
   errorComponent: () => <main className="hero-loading"><p role="status" className="hero-message">Não foi possível carregar a página.</p></main>,
-  notFoundComponent: () => <main className="hero-loading"><Link to="/">Voltar ao topo</Link></main>,
   component: Index,
 });
 

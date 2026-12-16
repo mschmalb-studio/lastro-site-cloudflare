@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { useBrand } from "@/hooks/useBrand";
-import { fontFamily, googleFontsUrl, headingWeight } from "@/lib/brand";
+import { brandCssVariables, googleFontsUrl } from "@/lib/brand";
 
 const BrandContext = createContext<ReturnType<typeof useBrand> | null>(null);
 
@@ -9,19 +9,20 @@ export function BrandProvider({ children }: { children: ReactNode }) {
   const { brand } = value;
 
   useEffect(() => {
+    // As cores e fontes já chegam no <head> (__root.tsx). Aqui elas só são
+    // reaplicadas se os dados do Sanity mudarem com o site aberto.
     const root = document.documentElement;
-    root.style.setProperty("--color-primary", brand.colorPrimary);
-    root.style.setProperty("--color-secondary", brand.colorSecondary);
-    root.style.setProperty("--color-accent", brand.colorAccent);
-    root.style.setProperty("--font-heading", fontFamily(brand.fontHeading));
-    root.style.setProperty("--font-subheading", fontFamily(brand.fontSubheading));
-    root.style.setProperty("--font-body", fontFamily(brand.fontBody));
-    root.style.setProperty("--heading-weight", String(headingWeight(brand.fontHeading)));
+    for (const [name, cssValue] of Object.entries(brandCssVariables(brand))) {
+      root.style.setProperty(name, cssValue);
+    }
 
-    // Um link gerenciado por recurso: atualizações não acumulam fontes ou favicons.
+    // Fontes: um único link gerenciado aqui. Se o <head> já carrega as mesmas
+    // fontes, ele não é criado (evita baixar as fontes duas vezes).
     const fontUrl = googleFontsUrl([brand.fontHeading, brand.fontSubheading, brand.fontBody]);
     let fonts = document.querySelector<HTMLLinkElement>("link[data-brand-fonts]");
-    if (fontUrl) {
+    const alreadyInHead = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]:not([data-brand-fonts])'))
+      .some((link) => link.href === fontUrl);
+    if (fontUrl && !alreadyInHead) {
       if (!fonts) {
         fonts = document.createElement("link");
         fonts.rel = "stylesheet";
@@ -39,6 +40,7 @@ export function BrandProvider({ children }: { children: ReactNode }) {
       if (brand.favicon) favicon.removeAttribute("type");
       else favicon.type = "image/x-icon";
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- só reaplica quando um destes valores muda.
   }, [brand.colorPrimary, brand.colorSecondary, brand.colorAccent, brand.fontHeading, brand.fontSubheading, brand.fontBody, brand.favicon]);
 
   return <BrandContext.Provider value={value}>{children}</BrandContext.Provider>;
