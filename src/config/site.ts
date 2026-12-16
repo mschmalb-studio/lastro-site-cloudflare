@@ -37,4 +37,15 @@ export const SECTION_TITLES = {
 export const ARTIST_LABELS = {
   more: "Saiba mais",
   styles: "Estilos",
+  gallery: "Trabalhos",
+  budget: "Peça um orçamento",
+  instagram: "Instagram",
 } as const;
+
+// Mensagem que já aparece escrita no WhatsApp ao clicar em "Peça um orçamento".
+export function budgetMessage(firstName: string) {
+  return `Olá${firstName ? `, ${firstName}` : ""}! Vim pelo site do LASTRO e gostaria de um orçamento.`;
+}
+
+// Começo do endereço próprio de cada perfil (ex.: /#tatuador-marcelo).
+export const ARTIST_HASH_PREFIX = "tatuador-";
