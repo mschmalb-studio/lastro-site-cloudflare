@@ -183,7 +183,7 @@
  .hero-logo { width: var(--hero-logo-width); height: auto; filter: var(--halo-logo); }
   --hero-subtitle-ratio: 0.618;
   /* Largura aproximada do texto, em "em". Ajuste até a largura ficar certa. */
-  --hero-subtitle-em-width: 9;
+  --hero-subtitle-em-width: 6;
 }
 
 html { scroll-behavior: smooth; }
