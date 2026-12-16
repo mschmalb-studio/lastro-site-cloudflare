@@ -189,7 +189,7 @@
      No celular o texto NUNCA fica mais largo que o logo: se o tamanho
      abaixo for grande demais, ele quebra em duas linhas. Se isso
      acontecer, diminua o número do celular. */
-  --hero-subtitle-size-mobile: 18px;
+  --hero-subtitle-size-mobile: 20px;
    --hero-subtitle-size-desktop: 28px;
 
   /* Cor da letra do subtítulo. Fixa em preto: não segue a paleta da marca.
