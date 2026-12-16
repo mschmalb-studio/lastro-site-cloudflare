@@ -300,7 +300,7 @@ html { scroll-behavior: smooth; }
   justify-content: center;
   pointer-events: none;
 }
-.hero-logo { width: 70vw; max-width: 360px; height: auto; filter: var(--halo-icon); }
+.hero-logo { width: 50vw; max-width: 360px; height: auto; filter: var(--halo-icon); }
 .hero-title {
   font-family: var(--font-heading);
   font-weight: var(--heading-weight, 800);
