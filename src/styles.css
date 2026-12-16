@@ -164,17 +164,61 @@
   }
 }
 
-/* Header e Hero: cantos retos, cores públicas e nenhum efeito decorativo. */
+/* =====================================================================
+   HEADER E HERO
+
+   PAINEL DE CONTROLE
+   Os valores que você mais vai querer ajustar estão todos aqui, juntos.
+   Mude só o valor (o que vem depois dos dois pontos), nunca o nome que
+   começa com "--". Cada linha tem um comentário dizendo o que faz.
+   ===================================================================== */
 :root {
+  /* ---- Vidro fosco do header e do menu do celular ----
+     0% = totalmente transparente | 100% = fundo sólido */
+  --glass-opacity: 25%;
+  --menu-glass-opacity: 25%;
+
+  /* ---- Largura do logo no hero ----
+     "mobile" vale para telas até 767px; "desktop" vale de 768px para cima
+     (tablets e computadores). O primeiro número é a % da largura da tela;
+     o segundo é o tamanho máximo. */
+  --hero-logo-width-mobile: min(70vw, 360px);
+  --hero-logo-width-desktop: min(56vw, 560px);
+
+  /* ---- Tamanho da letra do subtítulo (ex.: SÃO PAULO - SP) ----
+     No celular o texto NUNCA fica mais largo que o logo: se o tamanho
+     abaixo for grande demais, ele quebra em duas linhas. Se isso
+     acontecer, diminua o número do celular. */
+  --hero-subtitle-size-mobile: 22px;
+  --hero-subtitle-size-desktop: 28px;
+
+  /* ---- Halo do logo (acompanha o tamanho do logo) ----
+     spread: o quanto o brilho se espalha, como fração da largura do logo
+             (0.04 = 4% da largura. Maior = brilho mais largo).
+     strength: intensidade do brilho (maior = mais forte; 0% = sem brilho) */
+  --halo-logo-spread: 0.04;
+  --halo-logo-strength: 55%;
+
+  /* ---- Halo do texto (acompanha o tamanho da letra) ----
+     intensidade do brilho: 0% = sem brilho | 100% = cheio */
+  --halo-text-strength: 100%;
+
+  /* ---- Halo da seta ---- */
+  --halo-icon: drop-shadow(0 0 10px var(--color-accent)) drop-shadow(0 0 24px var(--color-accent));
+
+  /* ---- Outros ---- */
   --radius: 0;
   --header-height: 56px;
   --header-icon-height: 28px;
-  /* Vidro fosco do header e do menu. Use 100% para fundo sólido. */
-  --glass-opacity: 25%;
-  --menu-glass-opacity: var(--glass-opacity);
-  /* Halo na cor de destaque atrás do texto, do logo e da seta do hero. */
-  --halo-text: 0 0 6px var(--color-accent), 0 0 14px var(--color-accent), 0 0 28px var(--color-accent);
-  --halo-icon: drop-shadow(0 0 10px var(--color-accent)) drop-shadow(0 0 24px var(--color-accent));
+}
+
+/* Valores calculados a partir do painel acima. Não precisa mexer aqui. */
+:root {
+  /* Três camadas de brilho; o "em" faz o halo crescer junto com a letra. */
+  --halo-text:
+    0 0 .375em color-mix(in srgb, var(--color-accent) var(--halo-text-strength), transparent),
+    0 0 .875em color-mix(in srgb, var(--color-accent) var(--halo-text-strength), transparent),
+    0 0 1.75em color-mix(in srgb, var(--color-accent) var(--halo-text-strength), transparent);
 }
 
 html { scroll-behavior: smooth; }
@@ -274,7 +318,12 @@ html { scroll-behavior: smooth; }
   background: var(--color-primary);
   color: var(--color-secondary);
 }
-.hero { isolation: isolate; overflow: hidden; }
+.hero {
+  isolation: isolate;
+  overflow: hidden;
+  /* Largura do logo: o logo, o halo do logo e o limite do subtítulo usam esta medida. */
+  --logo-width: var(--hero-logo-width-mobile);
+}
 .hero-background {
   position: absolute;
   inset: 0;
@@ -291,7 +340,15 @@ html { scroll-behavior: smooth; }
   justify-content: center;
   pointer-events: none;
 }
-.hero-logo { width: 70vw; max-width: 360px; height: auto; filter: var(--halo-icon); }
+/* O halo do logo é calculado a partir da largura do próprio logo:
+   quando o logo muda de tamanho, o brilho muda junto. */
+.hero-logo {
+  width: var(--logo-width);
+  height: auto;
+  filter:
+    drop-shadow(0 0 calc(var(--logo-width) * var(--halo-logo-spread)) color-mix(in srgb, var(--color-accent) var(--halo-logo-strength), transparent))
+    drop-shadow(0 0 calc(var(--logo-width) * var(--halo-logo-spread) * 2.2) color-mix(in srgb, var(--color-accent) calc(var(--halo-logo-strength) / 2), transparent));
+}
 .hero-title {
   font-family: var(--font-heading);
   font-weight: var(--heading-weight, 800);
@@ -310,16 +367,18 @@ html { scroll-behavior: smooth; }
   align-items: center;
   gap: 12px;
 }
-/* Subtítulo na fonte de títulos, no maior peso definido pela identidade visual. */
+/* Subtítulo na fonte de títulos, no maior peso definido pela identidade visual.
+   No celular, nunca fica mais largo que o logo (max-width). */
 .hero-subtitles {
   display: flex;
   flex-direction: column;
   gap: 6px;
   width: 100%;
+  max-width: var(--logo-width);
   text-align: center;
   font-family: var(--font-heading);
   font-weight: var(--heading-weight, 800);
-  font-size: clamp(12px, 3.2vw, 16px);
+  font-size: var(--hero-subtitle-size-mobile);
   text-shadow: var(--halo-text);
 }
 .hero-subtitles p { margin: 0; }
@@ -344,13 +403,19 @@ html { scroll-behavior: smooth; }
 .diagnostic-page { margin-top: var(--header-height); }
 @media (min-width: 768px) {
   :root { --header-height: 64px; --header-icon-height: 32px; }
+  .hero { --logo-width: var(--hero-logo-width-desktop); }
   .header-inner { padding-inline: 32px; }
   .desktop-nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); }
   .header-link { font-size: 11px; letter-spacing: .14em; white-space: nowrap; }
   .menu-toggle, .mobile-nav { display: none; }
-  .hero-logo { width: 56vw; max-width: 560px; }
   .hero-bottom { inset-inline: 32px; bottom: 24px; min-height: 44px; justify-content: center; }
-  .hero-subtitles { flex-direction: row; justify-content: space-between; align-items: center; font-size: 14px; }
+  .hero-subtitles {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    max-width: none;
+    font-size: var(--hero-subtitle-size-desktop);
+  }
   .hero-subtitles p { max-width: calc(50% - 36px); }
   .hero-subtitles p:last-child { text-align: right; }
   .hero-subtitles p:first-child { text-align: left; }
