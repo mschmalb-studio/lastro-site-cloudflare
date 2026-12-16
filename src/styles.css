@@ -626,7 +626,7 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   --gallery-gap: 8px;
 
   /* ---- Foto ampliada: escurecimento do fundo ---- */
-  --lightbox-backdrop-opacity: 92%;
+  --lightbox-backdrop-opacity: 94%;
 }
 
 /* A página atrás não rola enquanto uma janela está aberta. */
