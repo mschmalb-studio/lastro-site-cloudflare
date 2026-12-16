@@ -23,14 +23,27 @@ function WhatsAppIcon() {
 }
 
 // ---------- Ajudas para o número de WhatsApp ----------
-// Pega só os dígitos de um link (wa.me/..., ...send?phone=...) ou de um número puro.
+// Link curto do WhatsApp Business (wa.me/message/...): ele NÃO contém o número.
+function isShortLink(value: string): boolean {
+  return /wa\.me\/message\//i.test(value);
+}
+
+// Acrescenta "https://" a links cadastrados sem ele (ex.: wa.me/...).
+function withProtocol(value: string): string {
+  return /^https?:\/\//i.test(value) ? value : `https://${value}`;
+}
+
+// Pega só os dígitos do número. Em link curto devolve vazio, porque não há número nele.
 function whatsappDigits(value: string): string {
-  let source = value.trim();
-  try {
-    const url = new URL(source);
-    source = url.searchParams.get("phone") ?? url.pathname;
-  } catch {
-    // Não é um link: segue com o texto como está.
+  const source = value.trim();
+  if (isShortLink(source)) return "";
+  if (/wa\.me|whatsapp\.com/i.test(source)) {
+    try {
+      const url = new URL(withProtocol(source));
+      return (url.searchParams.get("phone") ?? url.pathname).replace(/\D/g, "");
+    } catch {
+      // Link mal formado: segue para a leitura simples abaixo.
+    }
   }
   return source.replace(/\D/g, "");
 }
@@ -47,7 +60,8 @@ function formatPhone(digits: string): string {
 
 // Destino do clique: usa o link cadastrado; se for só um número, monta o link do WhatsApp.
 function whatsappHref(value: string, digits: string): string | null {
-  if (/^https?:\/\//i.test(value)) return value;
+  const source = value.trim();
+  if (/^https?:\/\//i.test(source) || /wa\.me|whatsapp\.com/i.test(source)) return withProtocol(source);
   if (!digits) return null;
   return `https://wa.me/${digits.length <= 11 ? `55${digits}` : digits}`;
 }
