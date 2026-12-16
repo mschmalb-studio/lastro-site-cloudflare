@@ -26,3 +26,26 @@ export const HOME_QUERY = `*[_type == "homeSettings"][0]{
   ctaSecondaryText,
   ctaSecondaryLink
 }`
+
+// ---- Footer ----
+export const FOOTER_COMPANY_QUERY = `*[_type == "companySettings"][0]{
+  legalName,
+  address,
+  cityStateZip,
+  googleMapsUrl,
+  openingHours,
+  generalEmail,
+  generalPhone,
+  instagram
+}`;
+
+export const FOOTER_PEOPLE_QUERY = `*[_type == "person" && defined(whatsapp)] | order(name asc){
+  _id,
+  name,
+  whatsapp
+}`;
+
+export const FOOTER_VERBETE_QUERY = `*[_type == "supportAsset" && assetType == "text" && title == $title][0]{
+  title,
+  textContent
+}`;
