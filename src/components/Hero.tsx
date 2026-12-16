@@ -3,7 +3,6 @@ import { ArrowDown } from "lucide-react";
 import { useBrandContext } from "@/components/BrandProvider";
 import { useHome } from "@/hooks/useHome";
 import { HERO_ARROW_CYCLE_MS } from "@/config/site";
-import { sanityImageSrc, sanityImageSrcSet } from "@/lib/brand";
 
 export function Hero() {
   const { brand, error: brandError } = useBrandContext();
@@ -23,8 +22,7 @@ export function Hero() {
 
   return <section id="inicio" ref={section} className="hero" style={arrowStyle}>
     {image?.url && image.url !== failedBackground && <img className="hero-background"
-      // O CDN do Sanity entrega a imagem no tamanho da tela, e não o arquivo original.
-      src={sanityImageSrc(image.url, 1920)} srcSet={sanityImageSrcSet(image.url)} sizes="100vw"
+      src={image.url}
       alt={image.alt ?? ""} width={1920} height={1080} fetchPriority="high"
       onError={() => setFailedBackground(image.url)} />}
     <div className="hero-center">
