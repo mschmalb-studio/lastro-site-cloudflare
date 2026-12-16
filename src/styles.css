@@ -197,7 +197,7 @@
              (0.04 = 4% da largura. Maior = brilho mais largo).
      strength: intensidade do brilho (maior = mais forte; 0% = sem brilho) */
   --halo-logo-spread: 0.04;
-  --halo-logo-strength: 55%;
+  --halo-logo-strength: 65%;
 
   /* ---- Halo do texto (acompanha o tamanho da letra) ----
      intensidade do brilho: 0% = sem brilho | 100% = cheio */
