@@ -444,8 +444,8 @@ html { scroll-behavior: smooth; }
    ===================================================================== */
 :root {
   /* ---- Verbete (texto grande no topo) ---- */
-  --footer-verbete-size-mobile: 17px;
-  --footer-verbete-size-desktop: 17px;
+  --footer-verbete-size-mobile: 15px;
+  --footer-verbete-size-desktop: 15px;
   --footer-verbete-line-height: 1.35;
 
   /* ---- Textos de informação (endereço, contatos, nomes) ---- */
