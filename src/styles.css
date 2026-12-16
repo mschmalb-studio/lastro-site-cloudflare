@@ -180,7 +180,7 @@
   --halo-logo: drop-shadow(0 0 12px color-mix(in srgb, var(--color-accent) 55%, transparent));
   --halo-icon: drop-shadow(0 0 10px var(--color-accent)) drop-shadow(0 0 24px var(--color-accent));
   /* Largura do logo no hero. O subtítulo é calculado a partir dela. */
-  --hero-logo-width: min(70vw, 360px);
+ .hero-logo { width: var(--hero-logo-width); height: auto; filter: var(--halo-logo); }
   --hero-subtitle-ratio: 0.618;
   /* Largura aproximada do texto, em "em". Ajuste até a largura ficar certa. */
   --hero-subtitle-em-width: 9;
