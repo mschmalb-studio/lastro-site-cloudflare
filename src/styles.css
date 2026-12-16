@@ -172,9 +172,18 @@
   /* Vidro fosco do header e do menu. Use 100% para fundo sólido. */
   --glass-opacity: 35%;
   --menu-glass-opacity: var(--glass-opacity);
-  /* Halo na cor de destaque atrás do texto, do logo e da seta do hero. */
-  --halo-text: 0 0 6px var(--color-accent), 0 0 14px var(--color-accent), 0 0 28px var(--color-accent);
+   /* Halo na cor de destaque (hero). Cada camada é "x y desfoque cor".
+     Cor com transparência = halo mais sutil. O texto usa "em", então o halo
+     cresce junto com o tamanho da letra. */
+  --halo-text: 0 0 .35em color-mix(in srgb, var(--color-accent) 80%, transparent),
+               0 0 .8em color-mix(in srgb, var(--color-accent) 50%, transparent);
+  --halo-logo: drop-shadow(0 0 12px color-mix(in srgb, var(--color-accent) 55%, transparent));
   --halo-icon: drop-shadow(0 0 10px var(--color-accent)) drop-shadow(0 0 24px var(--color-accent));
+  /* Largura do logo no hero. O subtítulo é calculado a partir dela. */
+  --hero-logo-width: min(70vw, 360px);
+  --hero-subtitle-ratio: 0.618;
+  /* Largura aproximada do texto, em "em". Ajuste até a largura ficar certa. */
+  --hero-subtitle-em-width: 9;
 }
 
 html { scroll-behavior: smooth; }
