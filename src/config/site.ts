@@ -82,3 +82,6 @@ export const REVIEWS_LABELS = {
   see: "Ver avaliações no Google",
   write: "Deixar uma avaliação",
 } as const;
+
+// ---- F.A.Q. ----
+export const FAQ_TITLE = "F.A.Q.";
