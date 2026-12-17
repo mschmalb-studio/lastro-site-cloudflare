@@ -1,6 +1,6 @@
 import { PortableText } from "@portabletext/react";
 import { Plus } from "lucide-react";
-import { FAQ_TITLE } from "@/config/site";
+import { FAQ_NOTE, FAQ_TITLE } from "@/config/site";
 import { useFaq } from "@/hooks/useHomeSections";
 
 // Seção 6: F.A.Q. (schema FAQ / Ajuda), na ordem definida no painel.
