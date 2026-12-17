@@ -960,3 +960,76 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 .status-page-button:hover { background: var(--color-accent); border-color: var(--color-accent); }
 .status-page-button:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+
+/* =====================================================================
+   LOCALIZAÇÃO E ESTACIONAMENTO
+
+   PAINEL DE CONTROLE DA LOCALIZAÇÃO
+   Mude só o valor (o que vem depois dos dois pontos), nunca o nome que
+   começa com "--".
+   ===================================================================== */
+:root {
+  /* ---- Filtro do mapa ----
+     Preto e branco: grayscale(1) | Colorido normal: none
+     (o contrast deixa as ruas um pouco mais marcadas; 1 = sem mudança) */
+  --map-filter: grayscale(none) contrast(1.05);
+
+  /* ---- Proporção do mapa ----
+     No celular, segue a mesma proporção da foto do Sobre (4:3). */
+  --location-map-ratio-mobile: var(--about-image-ratio-mobile);
+  --location-map-ratio-desktop: 4 / 5;
+}
+
+/* Linha fina separando do Sobre, como entre Tatuadores e Sobre. */
+.location-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding-top: var(--section-space);
+  border-top: 1px solid color-mix(in srgb, var(--color-secondary) var(--section-line-opacity), transparent);
+}
+.location-text { margin-bottom: var(--section-title-space); }
+/* No celular, o mapa ocupa a largura toda da tela. */
+.location-map {
+  margin-inline: calc(-1 * var(--page-padding));
+  aspect-ratio: var(--location-map-ratio-mobile);
+  background: color-mix(in srgb, var(--color-secondary) 8%, transparent);
+}
+.location-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: var(--map-filter);
+}
+.location-link { margin-top: 16px; justify-self: start; }
+
+/* Link sublinhado (mesmo estilo do "Saiba mais"). */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: var(--body-text-size);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.text-link:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+
+@media (min-width: 768px) {
+  /* Mapa à esquerda; título, texto e link à direita, centralizados na altura do mapa. */
+  .location-layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-areas: "map ." "map title" "map text" "map link" "map .";
+    column-gap: var(--about-columns-gap);
+  }
+  .location-title { grid-area: title; }
+  .location-text { grid-area: text; margin-bottom: 0; }
+  .location-link { grid-area: link; }
+  .location-map { grid-area: map; margin-inline: 0; aspect-ratio: var(--location-map-ratio-desktop); }
+  /* Sem endereço (sem mapa), o texto ocupa uma coluna só, à esquerda. */
+  .location-no-map { grid-template-columns: minmax(0, 40em); grid-template-areas: "title" "text" "link"; grid-template-rows: auto auto auto; }
+}
