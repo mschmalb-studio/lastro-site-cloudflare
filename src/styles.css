@@ -1136,3 +1136,19 @@ main > .reviews.page-section:last-child { padding-bottom: var(--section-space); 
   .faq-icon { transition: none; }
 }
 .faq-note { margin: 32px 0 0; font-family: var(--font-body); font-size: var(--body-text-size); line-height: var(--body-line-height); }
+
+/* =====================================================================
+   COMPUTADOR: AVALIAÇÕES E F.A.Q. CENTRALIZADOS
+   (no celular, continuam alinhados à esquerda)
+   ===================================================================== */
+@media (min-width: 768px) {
+  /* Avaliações: rótulo, frase e botões no centro. */
+  .reviews .page-container { text-align: center; }
+  .reviews-text { margin-inline: auto; }
+  .reviews-actions { justify-content: center; }
+
+  /* F.A.Q.: título, lista e frase final no centro da tela. */
+  .faq .section-title { text-align: center; }
+  .faq-list { margin-inline: auto; }
+  .faq-note { text-align: center; }
+}
