@@ -69,3 +69,16 @@ export const LOCATION_LABELS = {
   openMaps: "Abrir no Google Maps",
   mapTitle: "Mapa com a localização do studio",
 } as const;
+
+
+// ---- Avaliações ----
+// Título exato do item de texto do Banco de Recursos com a frase da seção.
+// Se ele não existir no painel, aparece a frase padrão abaixo.
+export const REVIEWS_TEXT_TITLE = "Texto Avaliações";
+export const REVIEWS_DEFAULT_TEXT = "Veja o que nossos clientes falam sobre o studio.";
+
+export const REVIEWS_LABELS = {
+  section: "Avaliações",
+  see: "Ver avaliações no Google",
+  write: "Deixar uma avaliação",
+} as const;
