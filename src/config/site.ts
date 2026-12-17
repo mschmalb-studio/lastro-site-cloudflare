@@ -85,3 +85,4 @@ export const REVIEWS_LABELS = {
 
 // ---- F.A.Q. ----
 export const FAQ_TITLE = "F.A.Q. - Perguntas frequentes";
+export const FAQ_NOTE = "Tem alguma outra dúvida? Entre em contato com o seu tatuador.";
