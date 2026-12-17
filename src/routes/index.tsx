@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { StudioIntro } from "@/components/StudioIntro";
 import { Artists } from "@/components/Artists";
 import { About } from "@/components/About";
+import { Location } from "@/components/Location";
 import { homeQueryOptions } from "@/hooks/useHome";
 
 export const Route = createFileRoute("/")({
@@ -36,5 +37,6 @@ function Index() {
     <StudioIntro />
     <Artists />
     <About />
+    <Location />
   </main>;
 }

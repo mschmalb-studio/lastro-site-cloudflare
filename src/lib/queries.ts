@@ -76,3 +76,10 @@ export const ABOUT_QUERY = `*[_type == "companySettings"][0]{
   aboutText,
   environmentImage{ "url": asset->url, alt, hotspot, crop, "dimensions": asset->metadata.dimensions{ width, height } }
 }`;
+
+export const LOCATION_QUERY = `*[_type == "companySettings"][0]{
+  legalName,
+  address,
+  cityStateZip,
+  googleMapsUrl
+}`;

@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { sanityClient } from "@/lib/sanity";
-import { ABOUT_QUERY, ARTISTS_QUERY, SUPPORT_TEXT_QUERY } from "@/lib/queries";
+import { ABOUT_QUERY, ARTISTS_QUERY, LOCATION_QUERY, SUPPORT_TEXT_QUERY } from "@/lib/queries";
 import { SUPPORT_TEXT_TITLE } from "@/config/site";
 import type { SanityImage } from "@/lib/image";
 import type { RichText } from "@/hooks/useFooter";
@@ -26,6 +26,13 @@ export type Artist = {
   whatsapp: string | null;
 };
 
+export type StudioLocation = {
+  legalName: string | null;
+  address: string | null;
+  cityStateZip: string | null;
+  googleMapsUrl: string | null;
+};
+
 export type About = {
   aboutText: RichText | null;
   environmentImage: SanityImage | null;
@@ -40,15 +47,22 @@ async function safeFetch<T>(query: string, params: Record<string, string>, fallb
   }
 }
 
-const supportTextQueryOptions = queryOptions({
-  queryKey: ["supportText", SUPPORT_TEXT_TITLE],
-  queryFn: () => safeFetch<SupportText | null>(SUPPORT_TEXT_QUERY, { title: SUPPORT_TEXT_TITLE }, null),
+// Textos do Banco de Recursos, buscados pelo título exato.
+const supportTextQueryOptions = (title: string) => queryOptions({
+  queryKey: ["supportText", title],
+  queryFn: () => safeFetch<SupportText | null>(SUPPORT_TEXT_QUERY, { title }, null),
   staleTime: 60_000,
 });
 
 const artistsQueryOptions = queryOptions({
   queryKey: ["artists"],
   queryFn: () => safeFetch<Artist[]>(ARTISTS_QUERY, {}, []),
+  staleTime: 60_000,
+});
+
+const locationQueryOptions = queryOptions({
+  queryKey: ["location"],
+  queryFn: () => safeFetch<StudioLocation | null>(LOCATION_QUERY, {}, null),
   staleTime: 60_000,
 });
 
@@ -59,8 +73,8 @@ const aboutQueryOptions = queryOptions({
 });
 
 // As seções não travam a página: enquanto os dados chegam, ficam vazias.
-export function useSupportText() {
-  const query = useQuery(supportTextQueryOptions);
+export function useSupportText(title: string = SUPPORT_TEXT_TITLE) {
+  const query = useQuery(supportTextQueryOptions(title));
   return { text: query.data?.textContent ?? null, isLoading: query.isPending };
 }
 
@@ -72,4 +86,9 @@ export function useArtists() {
 export function useAbout() {
   const query = useQuery(aboutQueryOptions);
   return { about: query.data ?? null, isLoading: query.isPending };
+}
+
+export function useLocation() {
+  const query = useQuery(locationQueryOptions);
+  return { location: query.data ?? null, isLoading: query.isPending };
 }

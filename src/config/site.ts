@@ -32,6 +32,7 @@ export const SUPPORT_TEXT_TITLE = "Texto de suporte Hero";
 export const SECTION_TITLES = {
   artists: "Conheça os tatuadores",
   about: "Sobre o LASTRO",
+  location: "Localização e Estacionamento",
 } as const;
 
 export const ARTIST_LABELS = {
@@ -49,3 +50,22 @@ export function budgetMessage(firstName: string) {
 
 // Começo do endereço próprio de cada perfil (ex.: /#tatuador-marcelo).
 export const ARTIST_HASH_PREFIX = "tatuador-";
+
+// ---- Localização ----
+// Título exato do item de texto do Banco de Recursos exibido na seção de localização.
+export const LOCATION_TEXT_TITLE = "Texto Localização e Estacionamento";
+
+// Tipo do mapa: "mapa" (normal), "satelite" ou "hibrido" (satélite com nomes de ruas).
+export const MAP_TYPE: "mapa" | "satelite" | "hibrido" = "mapa";
+
+// Aproximação do mapa: números maiores = mais perto (entre 14 e 18 funciona bem).
+export const MAP_ZOOM = 16;
+
+// true = procura pelo nome do studio + endereço (mostra o nome no marcador, se o
+// studio estiver cadastrado no Google). false = procura só pelo endereço.
+export const MAP_SEARCH_WITH_NAME = true;
+
+export const LOCATION_LABELS = {
+  openMaps: "Abrir no Google Maps",
+  mapTitle: "Mapa com a localização do studio",
+} as const;
