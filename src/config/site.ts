@@ -56,7 +56,7 @@ export const ARTIST_HASH_PREFIX = "tatuador-";
 export const LOCATION_TEXT_TITLE = "Texto Localização e Estacionamento";
 
 // Tipo do mapa: "mapa" (normal), "satelite" ou "hibrido" (satélite com nomes de ruas).
-export const MAP_TYPE: "mapa" | "satelite" | "hibrido" = "mapa";
+export const MAP_TYPE: "mapa" | "satelite" | "hibrido" = "hibrido";
 
 // Aproximação do mapa: números maiores = mais perto (entre 14 e 18 funciona bem).
 export const MAP_ZOOM = 16;
