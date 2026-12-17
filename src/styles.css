@@ -1033,3 +1033,55 @@ html:has(dialog[open]) { overflow: hidden; }
   /* Sem endereço (sem mapa), o texto ocupa uma coluna só, à esquerda. */
   .location-no-map { grid-template-columns: minmax(0, 40em); grid-template-areas: "title" "text" "link"; grid-template-rows: auto auto auto; }
 }
+
+/* =====================================================================
+   AVALIAÇÕES
+
+   PAINEL DE CONTROLE DAS AVALIAÇÕES
+   Mude só o valor (o que vem depois dos dois pontos), nunca o nome que
+   começa com "--".
+   ===================================================================== */
+:root {
+  /* ---- Frase em destaque ---- */
+  --reviews-text-size-mobile: 24px;
+  --reviews-text-size-desktop: 40px;
+  --reviews-text-max-width: 18em;   /* largura máxima da frase */
+}
+
+/* Faixa em modo invertido: fundo escuro (secundária), texto claro (primária). */
+.reviews {
+  margin-top: var(--section-space);
+  padding-block: var(--section-space);
+  background: var(--color-secondary);
+  color: var(--color-primary);
+}
+main > .reviews.page-section:last-child { padding-bottom: var(--section-space); }
+.reviews-label {
+  margin: 0 0 16px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  opacity: .7;
+}
+.reviews-text {
+  max-width: var(--reviews-text-max-width);
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight, 800);
+  font-size: var(--reviews-text-size-mobile);
+  line-height: 1.15;
+}
+.reviews-text p { margin: 0; }
+.reviews-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: var(--section-title-space);
+}
+.reviews .button:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+
+@media (min-width: 768px) {
+  .reviews-text { font-size: var(--reviews-text-size-desktop); }
+  .reviews-actions { flex-direction: row; }
+}
