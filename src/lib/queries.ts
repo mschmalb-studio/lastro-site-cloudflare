@@ -88,3 +88,9 @@ export const REVIEWS_QUERY = `*[_type == "companySettings"][0]{
   googleMapsUrl,
   googleReviewsLink
 }`;
+
+export const FAQ_QUERY = `*[_type == "faq"] | order(orderRank){
+  _id,
+  question,
+  answer
+}`;
