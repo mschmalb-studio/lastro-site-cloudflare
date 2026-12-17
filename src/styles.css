@@ -1135,3 +1135,4 @@ main > .reviews.page-section:last-child { padding-bottom: var(--section-space); 
 @media (prefers-reduced-motion: reduce) {
   .faq-icon { transition: none; }
 }
+.faq-note { margin: 32px 0 0; font-family: var(--font-body); font-size: var(--body-text-size); line-height: var(--body-line-height); }
