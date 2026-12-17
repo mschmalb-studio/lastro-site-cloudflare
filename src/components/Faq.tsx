@@ -24,8 +24,9 @@ export function Faq() {
             </summary>
             {hasAnswer && answer && <div className="faq-answer rich-text"><PortableText value={answer} /></div>}
           </details>;
-        })}
+               })}
       </div>
+      <p className="faq-note">{FAQ_NOTE}</p>
     </div>}
   </section>;
 }
