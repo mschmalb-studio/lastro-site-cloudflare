@@ -1,7 +1,7 @@
 // Estrutura da landing page; as seções serão acrescentadas em etapas futuras.
 export const NAV_ITEMS = [
-  { label: "Sobre", href: "#sobre" },
   { label: "Tatuadores", href: "#tatuadores" },
+  { label: "Sobre", href: "#sobre" }, 
   { label: "Localização", href: "#localizacao" },
   { label: "Avaliações", href: "#avaliacoes" },
   { label: "F.A.Q.", href: "#faq" },
