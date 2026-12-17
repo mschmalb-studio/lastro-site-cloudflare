@@ -4,6 +4,7 @@ import { StudioIntro } from "@/components/StudioIntro";
 import { Artists } from "@/components/Artists";
 import { About } from "@/components/About";
 import { Location } from "@/components/Location";
+import { Reviews } from "@/components/Reviews";
 import { homeQueryOptions } from "@/hooks/useHome";
 
 export const Route = createFileRoute("/")({
@@ -38,5 +39,6 @@ function Index() {
     <Artists />
     <About />
     <Location />
+    <Reviews />
   </main>;
 }

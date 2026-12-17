@@ -83,3 +83,8 @@ export const LOCATION_QUERY = `*[_type == "companySettings"][0]{
   cityStateZip,
   googleMapsUrl
 }`;
+
+export const REVIEWS_QUERY = `*[_type == "companySettings"][0]{
+  googleMapsUrl,
+  googleReviewsLink
+}`;

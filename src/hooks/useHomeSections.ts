@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { sanityClient } from "@/lib/sanity";
-import { ABOUT_QUERY, ARTISTS_QUERY, LOCATION_QUERY, SUPPORT_TEXT_QUERY } from "@/lib/queries";
+import { ABOUT_QUERY, ARTISTS_QUERY, LOCATION_QUERY, REVIEWS_QUERY, SUPPORT_TEXT_QUERY } from "@/lib/queries";
 import { SUPPORT_TEXT_TITLE } from "@/config/site";
 import type { SanityImage } from "@/lib/image";
 import type { RichText } from "@/hooks/useFooter";
@@ -31,6 +31,11 @@ export type StudioLocation = {
   address: string | null;
   cityStateZip: string | null;
   googleMapsUrl: string | null;
+};
+
+export type ReviewsLinks = {
+  googleMapsUrl: string | null;
+  googleReviewsLink: string | null;
 };
 
 export type About = {
@@ -66,6 +71,12 @@ const locationQueryOptions = queryOptions({
   staleTime: 60_000,
 });
 
+const reviewsQueryOptions = queryOptions({
+  queryKey: ["reviewsLinks"],
+  queryFn: () => safeFetch<ReviewsLinks | null>(REVIEWS_QUERY, {}, null),
+  staleTime: 60_000,
+});
+
 const aboutQueryOptions = queryOptions({
   queryKey: ["about"],
   queryFn: () => safeFetch<About | null>(ABOUT_QUERY, {}, null),
@@ -91,4 +102,9 @@ export function useAbout() {
 export function useLocation() {
   const query = useQuery(locationQueryOptions);
   return { location: query.data ?? null, isLoading: query.isPending };
+}
+
+export function useReviewsLinks() {
+  const query = useQuery(reviewsQueryOptions);
+  return { links: query.data ?? null, isLoading: query.isPending };
 }
