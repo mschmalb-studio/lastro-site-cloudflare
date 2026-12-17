@@ -84,4 +84,4 @@ export const REVIEWS_LABELS = {
 } as const;
 
 // ---- F.A.Q. ----
-export const FAQ_TITLE = "F.A.Q.";
+export const FAQ_TITLE = "F.A.Q. - Perguntas frequentes";
