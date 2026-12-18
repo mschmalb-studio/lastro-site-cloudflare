@@ -644,7 +644,8 @@ html:has(dialog[open]) { overflow: hidden; }
   max-width: none;
   height: 100%;
   max-height: none;
-  background: color-mix(in srgb, var(--color-secondary) var(--modal-backdrop-opacity), transparent);
+  /* Escurecimento em preto, que funciona em qualquer versão do Safari. */
+  background: rgb(0 0 0 / var(--modal-backdrop-opacity));
   -webkit-backdrop-filter: blur(var(--modal-backdrop-blur));
   backdrop-filter: blur(var(--modal-backdrop-blur));
   color: var(--color-primary);
@@ -652,6 +653,10 @@ html:has(dialog[open]) { overflow: hidden; }
   overscroll-behavior: contain;
 }
 .artist-modal::backdrop { background: transparent; }
+/* Navegadores atuais: o escurecimento usa a cor escura da paleta. */
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .artist-modal { background: color-mix(in srgb, var(--color-secondary) var(--modal-backdrop-opacity), transparent); }
+}
 .artist-modal[open] { display: flex; flex-direction: column; }
 /* Painel em modo invertido: fundo escuro (secundária), texto claro (primária). */
 .artist-modal-panel {
@@ -764,7 +769,7 @@ html:has(dialog[open]) { overflow: hidden; }
   height: 100%;
   max-height: none;
   /* O escurecimento fica na própria janela da foto (mesmo motivo da janela acima). */
-  background: color-mix(in srgb, #000 var(--lightbox-backdrop-opacity), transparent);
+  background: rgb(0 0 0 / var(--lightbox-backdrop-opacity));
   color: var(--color-primary);
   overflow: hidden;
 }
