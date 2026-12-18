@@ -632,7 +632,9 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
 /* A página atrás não rola enquanto uma janela está aberta. */
 html:has(dialog[open]) { overflow: hidden; }
 
-/* Janela em modo invertido: fundo escuro (secundária), texto claro (primária). */
+/* A janela ocupa a tela toda e ela mesma faz o escurecimento e o desfoque do que
+   fica atrás. (O "::backdrop" do navegador não lê as variáveis do painel em
+   versões do Safari do iPhone e do iPad, e o fundo ficava sem sombra.) */
 .artist-modal {
   margin: 0;
   padding: 0;
@@ -642,20 +644,22 @@ html:has(dialog[open]) { overflow: hidden; }
   max-width: none;
   height: 100%;
   max-height: none;
-  background: var(--color-secondary);
+  background: color-mix(in srgb, var(--color-secondary) var(--modal-backdrop-opacity), transparent);
+  -webkit-backdrop-filter: blur(var(--modal-backdrop-blur));
+  backdrop-filter: blur(var(--modal-backdrop-blur));
   color: var(--color-primary);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.artist-modal::backdrop {
-  background: color-mix(in srgb, var(--color-secondary) var(--modal-backdrop-opacity), transparent);
-  -webkit-backdrop-filter: blur(var(--modal-backdrop-blur));
-  backdrop-filter: blur(var(--modal-backdrop-blur));
-}
+.artist-modal::backdrop { background: transparent; }
+.artist-modal[open] { display: flex; flex-direction: column; }
+/* Painel em modo invertido: fundo escuro (secundária), texto claro (primária). */
 .artist-modal-panel {
   position: relative;
+  flex: 1 0 auto;
+  width: 100%;
   padding: 12px var(--modal-padding-mobile) 48px;
-  min-height: 100%;
+  background: var(--color-secondary);
 }
 .artist-modal-close, .lightbox-close, .lightbox-nav {
   display: flex;
@@ -759,11 +763,12 @@ html:has(dialog[open]) { overflow: hidden; }
   max-width: none;
   height: 100%;
   max-height: none;
-  background: transparent;
+  /* O escurecimento fica na própria janela da foto (mesmo motivo da janela acima). */
+  background: color-mix(in srgb, #000 var(--lightbox-backdrop-opacity), transparent);
   color: var(--color-primary);
   overflow: hidden;
 }
-.lightbox::backdrop { background: color-mix(in srgb, #000 var(--lightbox-backdrop-opacity), transparent); }
+.lightbox::backdrop { background: transparent; }
 .lightbox-stage {
   position: absolute;
   inset: 56px 0;
@@ -797,14 +802,15 @@ html:has(dialog[open]) { overflow: hidden; }
 .lightbox button:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
 
 @media (min-width: 768px) {
-  .artist-modal {
+  /* No computador, o painel fica centralizado; o resto da tela mostra o fundo escurecido. */
+  .artist-modal { padding: 32px; }
+  .artist-modal-panel {
+    flex: 0 0 auto;
+    width: min(var(--modal-max-width), 100%);
     margin: auto;
-    width: min(var(--modal-max-width), calc(100% - 64px));
-    height: auto;
-    max-height: calc(100% - 64px);
+    padding: 16px var(--modal-padding-desktop) 48px;
     border: 1px solid color-mix(in srgb, var(--color-primary) var(--section-line-opacity), transparent);
   }
-  .artist-modal-panel { padding: 16px var(--modal-padding-desktop) 48px; }
   .artist-modal-close { top: 16px; margin-right: calc(-1 * var(--modal-padding-desktop) + 16px); margin-bottom: 4px; }
   .gallery-grid { grid-template-columns: repeat(var(--gallery-columns-desktop), minmax(0, 1fr)); }
   .artist-modal-actions { flex-direction: row; }
@@ -1136,3 +1142,20 @@ main > .reviews.page-section:last-child { padding-bottom: var(--section-space); 
   .faq-icon { transition: none; }
 }
 .faq-note { margin: 32px 0 0; font-family: var(--font-body); font-size: var(--body-text-size); line-height: var(--body-line-height); }
+
+
+/* =====================================================================
+   COMPUTADOR: AVALIAÇÕES E F.A.Q. CENTRALIZADOS
+   (no celular, continuam alinhados à esquerda)
+   ===================================================================== */
+@media (min-width: 768px) {
+  /* Avaliações: rótulo, frase e botões no centro. */
+  .reviews .page-container { text-align: center; }
+  .reviews-text { margin-inline: auto; }
+  .reviews-actions { justify-content: center; }
+
+  /* F.A.Q.: título, lista e frase final no centro da tela. */
+  .faq .section-title { text-align: center; }
+  .faq-list { margin-inline: auto; }
+  .faq-note { text-align: center; }
+}
