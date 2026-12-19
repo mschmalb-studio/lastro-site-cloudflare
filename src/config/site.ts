@@ -86,3 +86,14 @@ export const REVIEWS_LABELS = {
 // ---- F.A.Q. ----
 export const FAQ_TITLE = "F.A.Q. - Perguntas frequentes";
 export const FAQ_NOTE = "Tem alguma outra dúvida? Entre em contato com o seu tatuador.";
+
+
+// ---- SEO e compartilhamento ----
+// Endereço final do site (sem barra no fim). Troque aqui se o domínio mudar.
+export const SITE_URL = "https://lastrotattoo.com.br";
+ 
+// Títulos exatos dos itens do Banco de Recursos usados pelo Google e pelas prévias de link.
+export const SEO_TITLE_TEXT_TITLE = "SEO Título para buscadores";
+export const SEO_DESCRIPTION_TEXT_TITLE = "SEO Descrição para Google";
+export const SEO_SHARE_IMAGE_TITLE = "Imagem de compartilhamento";
+ 
