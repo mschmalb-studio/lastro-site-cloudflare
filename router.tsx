@@ -1,0 +1,25 @@
+import { QueryClient, dehydrate, hydrate } from "@tanstack/react-query";
+import { createRouter } from "@tanstack/react-router";
+import { routeTree } from "./routeTree.gen";
+
+export const getRouter = () => {
+  // One client per request: a module-level QueryClient leaks cached data between SSR requests.
+  const queryClient = new QueryClient();
+
+  const router = createRouter({
+    routeTree,
+    context: { queryClient },
+    scrollRestoration: true,
+    // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
+    defaultPreloadStaleTime: 0,
+    // Os dados que o servidor buscou no Sanity seguem junto com a página,
+    // e o navegador reaproveita sem buscar de novo.
+    // (seguem como texto, o formato mais simples de transportar).
+    dehydrate: () => ({ queryClientState: JSON.stringify(dehydrate(queryClient)) }),
+    hydrate: (dehydrated) => {
+      hydrate(queryClient, JSON.parse(dehydrated.queryClientState));
+    },
+  });
+
+  return router;
+};

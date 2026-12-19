@@ -1,0 +1,17 @@
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: *
+Allow: /
+
+# Mapa do site para os buscadores (troque o endereço se o domínio mudar).
+Sitemap: https://lastrotattoo.com.br/sitemap.xml
