@@ -95,5 +95,5 @@ export const SITE_URL = "https://lastrotattoo.com.br";
 // Títulos exatos dos itens do Banco de Recursos usados pelo Google e pelas prévias de link.
 export const SEO_TITLE_TEXT_TITLE = "SEO Título para buscadores";
 export const SEO_DESCRIPTION_TEXT_TITLE = "SEO Descrição para Google";
-export const SEO_SHARE_IMAGE_TITLE = "Imagem de compartilhamento";
+export const SEO_SHARE_IMAGE_TITLE = "Imagem de compartilhamento Site";
  
