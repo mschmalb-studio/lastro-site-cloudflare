@@ -18,6 +18,13 @@ export const getRouter = () => {
     dehydrate: () => ({ queryClientState: JSON.stringify(dehydrate(queryClient)) }),
     hydrate: (dehydrated) => {
       hydrate(queryClient, JSON.parse(dehydrated.queryClientState));
+      // Se o servidor não conseguiu falar com o Sanity, o navegador tenta de novo
+      // sozinho, em vez de mostrar a mensagem de erro que veio do servidor.
+      const serverFailed = queryClient.getQueryCache().getAll().some((query) => {
+        const data = query.state.data as { error?: unknown } | undefined;
+        return !!data && typeof data === "object" && "error" in data && !!data.error;
+      });
+      if (serverFailed) void queryClient.invalidateQueries();
     },
   });
 
