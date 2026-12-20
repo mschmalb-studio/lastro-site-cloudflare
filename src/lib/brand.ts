@@ -84,15 +84,3 @@ export function brandCssText(brand: ResolvedBrand) {
   const lines = Object.entries(brandCssVariables(brand)).map(([name, value]) => `${name}:${value};`);
   return `:root{${lines.join("")}}`;
 }
-
-// Imagens do Sanity: pede ao CDN do Sanity uma versão no tamanho certo,
-// em formato leve (WebP/AVIF quando o navegador aceita). SVG fica como está.
-export function sanityImageSrc(url: string, width: number) {
-  if (!url.includes("cdn.sanity.io/images/") || /\.svg(\?|$)/i.test(url)) return url;
-  return `${url}${url.includes("?") ? "&" : "?"}w=${width}&auto=format&q=80`;
-}
-
-export function sanityImageSrcSet(url: string, widths = [640, 960, 1280, 1920, 2560]) {
-  if (!url.includes("cdn.sanity.io/images/") || /\.svg(\?|$)/i.test(url)) return undefined;
-  return widths.map((width) => `${sanityImageSrc(url, width)} ${width}w`).join(", ");
-}

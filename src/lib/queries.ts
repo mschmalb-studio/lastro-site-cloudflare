@@ -94,3 +94,23 @@ export const FAQ_QUERY = `*[_type == "faq"] | order(orderRank){
   question,
   answer
 }`;
+
+// ---- SEO ----
+// Textos e imagem do Banco de Recursos (pelo título exato) + dados da Empresa / Studio.
+export const SEO_QUERY = `{
+  "title": *[_type == "supportAsset" && assetType == "text" && title == $seoTitle][0].textContent,
+  "description": *[_type == "supportAsset" && assetType == "text" && title == $seoDescription][0].textContent,
+  "shareImage": *[_type == "supportAsset" && assetType == "image" && title == $shareImage][0].imageAsset.asset->url,
+  "heroImage": *[_type == "homeSettings"][0].heroImage.asset->url,
+  "logo": *[_type == "brandSettings"][0].logoMain.asset->url,
+  "company": *[_type == "companySettings"][0]{
+    legalName,
+    tagline,
+    address,
+    cityStateZip,
+    googleMapsUrl,
+    generalEmail,
+    generalPhone,
+    instagram
+  }
+}`;
