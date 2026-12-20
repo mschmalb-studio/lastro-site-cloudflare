@@ -30,7 +30,7 @@ export type FooterVerbete = {
 };
 
 // Cada busca falha sozinha: se uma der erro, o resto do footer continua aparecendo.
-const companyQueryOptions = queryOptions({
+export const companyQueryOptions = queryOptions({
   queryKey: ["footerCompany"],
   queryFn: async () => {
     try {
@@ -42,7 +42,7 @@ const companyQueryOptions = queryOptions({
   staleTime: 60_000,
 });
 
-const peopleQueryOptions = queryOptions({
+export const peopleQueryOptions = queryOptions({
   queryKey: ["footerPeople"],
   queryFn: async () => {
     try {
@@ -54,7 +54,7 @@ const peopleQueryOptions = queryOptions({
   staleTime: 60_000,
 });
 
-const verbeteQueryOptions = queryOptions({
+export const verbeteQueryOptions = queryOptions({
   queryKey: ["footerVerbete", VERBETE_TITLE],
   queryFn: async () => {
     try {

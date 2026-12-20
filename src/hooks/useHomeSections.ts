@@ -1,7 +1,7 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { sanityClient } from "@/lib/sanity";
-import { ABOUT_QUERY, ARTISTS_QUERY, FAQ_QUERY, LOCATION_QUERY, REVIEWS_QUERY, SUPPORT_TEXT_QUERY } from "@/lib/queries";
-import { SUPPORT_TEXT_TITLE } from "@/config/site";
+import { ABOUT_QUERY, ARTISTS_QUERY, FAQ_QUERY, LOCATION_QUERY, REVIEWS_QUERY, SEO_QUERY, SUPPORT_TEXT_QUERY } from "@/lib/queries";
+import { SEO_DESCRIPTION_TEXT_TITLE, SEO_SHARE_IMAGE_TITLE, SEO_TITLE_TEXT_TITLE, SUPPORT_TEXT_TITLE } from "@/config/site";
 import type { SanityImage } from "@/lib/image";
 import type { RichText } from "@/hooks/useFooter";
 
@@ -59,38 +59,38 @@ async function safeFetch<T>(query: string, params: Record<string, string>, fallb
 }
 
 // Textos do Banco de Recursos, buscados pelo título exato.
-const supportTextQueryOptions = (title: string) => queryOptions({
+export const supportTextQueryOptions = (title: string) => queryOptions({
   queryKey: ["supportText", title],
   queryFn: () => safeFetch<SupportText | null>(SUPPORT_TEXT_QUERY, { title }, null),
   staleTime: 60_000,
 });
 
-const artistsQueryOptions = queryOptions({
+export const artistsQueryOptions = queryOptions({
   queryKey: ["artists"],
   queryFn: () => safeFetch<Artist[]>(ARTISTS_QUERY, {}, []),
   staleTime: 60_000,
 });
 
-const locationQueryOptions = queryOptions({
+export const locationQueryOptions = queryOptions({
   queryKey: ["location"],
   queryFn: () => safeFetch<StudioLocation | null>(LOCATION_QUERY, {}, null),
   staleTime: 60_000,
 });
 
-const reviewsQueryOptions = queryOptions({
+export const reviewsQueryOptions = queryOptions({
   queryKey: ["reviewsLinks"],
   queryFn: () => safeFetch<ReviewsLinks | null>(REVIEWS_QUERY, {}, null),
   staleTime: 60_000,
 });
 
 // Perguntas na ordem definida no painel (arrastar e soltar).
-const faqQueryOptions = queryOptions({
+export const faqQueryOptions = queryOptions({
   queryKey: ["faq"],
   queryFn: () => safeFetch<FaqItem[]>(FAQ_QUERY, {}, []),
   staleTime: 60_000,
 });
 
-const aboutQueryOptions = queryOptions({
+export const aboutQueryOptions = queryOptions({
   queryKey: ["about"],
   queryFn: () => safeFetch<About | null>(ABOUT_QUERY, {}, null),
   staleTime: 60_000,
@@ -126,3 +126,32 @@ export function useFaq() {
   const query = useQuery(faqQueryOptions);
   return { items: query.data ?? [], isLoading: query.isPending };
 }
+
+// ---- SEO: título, descrição, imagem de compartilhamento e ficha do studio ----
+export type SeoData = {
+  title: RichText | null;
+  description: RichText | null;
+  shareImage: string | null;
+  heroImage: string | null;
+  logo: string | null;
+  company: {
+    legalName: string | null;
+    tagline: string | null;
+    address: string | null;
+    cityStateZip: string | null;
+    googleMapsUrl: string | null;
+    generalEmail: string | null;
+    generalPhone: string | null;
+    instagram: string | null;
+  } | null;
+};
+
+export const seoQueryOptions = queryOptions({
+  queryKey: ["seo"],
+  queryFn: () => safeFetch<SeoData | null>(SEO_QUERY, {
+    seoTitle: SEO_TITLE_TEXT_TITLE,
+    seoDescription: SEO_DESCRIPTION_TEXT_TITLE,
+    shareImage: SEO_SHARE_IMAGE_TITLE,
+  }, null),
+  staleTime: 60_000,
+});
