@@ -6,7 +6,6 @@ import {
   useRouter,
   HeadContent,
   Scripts,
-  ClientOnly,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { Suspense, useEffect, type ReactNode } from "react";
@@ -110,16 +109,15 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ClientOnly fallback={<div className="hero-loading" aria-busy="true" />}>
-        <Suspense fallback={<div className="hero-loading" aria-busy="true" />}>
-          <BrandProvider>
-            <Header />
-            {/* O Header é compartilhado; cada rota mantém seu próprio conteúdo. */}
-            <Outlet />
-            <Footer />
-          </BrandProvider>
-        </Suspense>
-      </ClientOnly>
+      {/* A página é montada já no servidor (bom para o Google e para as prévias de link). */}
+      <Suspense fallback={<div className="hero-loading" aria-busy="true" />}>
+        <BrandProvider>
+          <Header />
+          {/* O Header é compartilhado; cada rota mantém seu próprio conteúdo. */}
+          <Outlet />
+          <Footer />
+        </BrandProvider>
+      </Suspense>
     </QueryClientProvider>
   );
 }
