@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
-import { Link, useLocation } from "@tanstack/react-router";
+import { useLocation } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useBrandContext } from "@/components/BrandProvider";
 import { HEADER_ICON_ROTATION_DEG, NAV_ITEMS } from "@/config/site";
@@ -38,7 +38,7 @@ export function Header() {
   const [active, setActive] = useState("");
   const wrapper = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-    // Barra clara: usa o ícone principal (escuro), não a versão clara.
+  // Barra clara: usa o ícone principal (escuro), não a versão clara.
   const icon = brand.iconMain;
 
   useEffect(() => {
@@ -122,9 +122,11 @@ export function Header() {
             }}><HeaderIcon key={icon.url} image={icon} /></button>}
         </div>
         <nav className="desktop-nav" aria-label="Navegação principal">
-          {NAV_ITEMS.map(({ label, href }) => <Link key={href} to="/" hash={href.slice(1)}
+          {/* Links simples (e não <Link> do roteador): o roteador marcava todos como
+              "página atual", o que confundia leitores de tela e anulava o sublinhado. */}
+          {NAV_ITEMS.map(({ label, href }) => <a key={href} href={`/${href}`}
             onClick={(event) => onNav(event, href)} className="header-link"
-            aria-current={active === href ? "location" : undefined}>{label}</Link>)}
+            aria-current={active === href ? "location" : undefined}>{label}</a>)}
         </nav>
         <button ref={toggle} type="button" className="menu-toggle" aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open} aria-controls="menu-mobile" onClick={() => setOpen((value) => !value)}>
@@ -133,8 +135,8 @@ export function Header() {
       </div>
     </header>
     <nav id="menu-mobile" className="mobile-nav" aria-label="Navegação móvel" hidden={!open}>
-      {NAV_ITEMS.map(({ label, href }) => <Link key={href} to="/" hash={href.slice(1)}
-        onClick={(event) => onNav(event, href)} aria-current={active === href ? "location" : undefined}>{label}</Link>)}
+      {NAV_ITEMS.map(({ label, href }) => <a key={href} href={`/${href}`}
+        onClick={(event) => onNav(event, href)} aria-current={active === href ? "location" : undefined}>{label}</a>)}
     </nav>
   </div>;
 }

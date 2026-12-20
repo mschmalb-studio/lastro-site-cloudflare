@@ -40,7 +40,9 @@ export function Hero() {
       </div>}
       <button type="button" className="hero-scroll" aria-label="Rolar para baixo" onClick={() => {
         // Sem próxima seção, o botão não inventa destino nem desloca a página.
-        const next = section.current?.nextElementSibling;
+        // Vai até a próxima seção visível (seções sem conteúdo ficam escondidas).
+        let next = section.current?.nextElementSibling ?? null;
+        while (next instanceof HTMLElement && next.dataset["empty"] === "true") next = next.nextElementSibling;
         if (next instanceof HTMLElement) next.scrollIntoView({
           behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
         });
