@@ -90,7 +90,7 @@ export const FAQ_NOTE = "Tem alguma outra dúvida? Entre em contato com o seu ta
 
 // ---- SEO e compartilhamento ----
 // Endereço final do site (sem barra no fim). Troque aqui se o domínio mudar.
-export const SITE_URL = "https://lastrotattoo.com.br";
+export const SITE_URL = "https://lastrotattoo.com";
  
 // Títulos exatos dos itens do Banco de Recursos usados pelo Google e pelas prévias de link.
 export const SEO_TITLE_TEXT_TITLE = "SEO Título para buscadores";
