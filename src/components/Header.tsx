@@ -8,6 +8,16 @@ import type { BrandImage } from "@/lib/brand";
 function HeaderIcon({ image }: { image: BrandImage }) {
   const [size, setSize] = useState<{ width: number; height: number } | null>(null);
   const [failed, setFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const measure = (img: HTMLImageElement) => {
+    if (img.naturalWidth && img.naturalHeight) setSize({ width: img.naturalWidth, height: img.naturalHeight });
+  };
+  // Com o site montado no servidor, a imagem pode terminar de carregar antes de o
+  // React assumir a página; nesse caso o onLoad não dispara e o ícone ficava oculto.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img?.complete) measure(img);
+  }, [image.url]);
   if (!image.url || failed) return null;
   const radians = HEADER_ICON_ROTATION_DEG * Math.PI / 180;
   const width = size?.width ?? 1;
@@ -23,11 +33,8 @@ function HeaderIcon({ image }: { image: BrandImage }) {
     visibility: size ? "visible" : "hidden",
   } as CSSProperties;
   return <span className="header-icon" style={style}>
-    <img src={image.url} alt={image.alt ?? ""} onError={() => setFailed(true)}
-      onLoad={(event) => {
-        const img = event.currentTarget;
-        if (img.naturalWidth && img.naturalHeight) setSize({ width: img.naturalWidth, height: img.naturalHeight });
-      }} />
+    <img ref={imgRef} src={image.url} alt={image.alt ?? ""} onError={() => setFailed(true)}
+      onLoad={(event) => measure(event.currentTarget)} />
   </span>;
 }
 
