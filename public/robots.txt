@@ -14,4 +14,4 @@ User-agent: *
 Allow: /
 
 # Mapa do site para os buscadores (troque o endereço se o domínio mudar).
-Sitemap: https://lastrotattoo.com.br/sitemap.xml
+Sitemap: https://lastrotattoo.com/sitemap.xml
