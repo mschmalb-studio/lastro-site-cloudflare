@@ -1,3 +1,5 @@
 {
-  "name": "lastro-site"
+  "name": "lastro-site",
+  // Necessário para o Cloudflare publicar as versões de teste (ramo sandbox).
+  "previews": {}
 }
