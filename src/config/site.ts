@@ -96,4 +96,11 @@ export const SITE_URL = "https://lastrotattoo.com";
 export const SEO_TITLE_TEXT_TITLE = "SEO Título para buscadores";
 export const SEO_DESCRIPTION_TEXT_TITLE = "SEO Descrição para Google";
 export const SEO_SHARE_IMAGE_TITLE = "Imagem de compartilhamento Site";
+
+
+// ---- Estatísticas de visitas (Umami) ----
+// Código do site no painel da Umami (Website ID). Deixe "" para desligar a medição.
+export const UMAMI_WEBSITE_ID = "55435da2-568c-4aa0-9493-3e5a358d1876";
+// Só conta visitas nestes endereços (separados por vírgula). Sandbox e testes ficam de fora.
+export const UMAMI_DOMAINS = "lastrotattoo.com";
  
