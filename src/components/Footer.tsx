@@ -1,8 +1,8 @@
 import { PortableText } from "@portabletext/react";
-import { FOOTER_LABELS } from "@/config/site";
+import { FOOTER_LABELS, budgetMessage } from "@/config/site";
 import { useFooter } from "@/hooks/useFooter";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
-import { formatPhone, whatsappDigits, whatsappHref } from "@/lib/whatsapp";
+import { formatPhone, whatsappDigits, whatsappMessageHref } from "@/lib/whatsapp";
 
 
 export function Footer() {
@@ -24,8 +24,10 @@ export function Footer() {
   const contacts = people.flatMap((person) => {
     const raw = person.whatsapp?.trim() ?? "";
     const digits = raw ? whatsappDigits(raw) : "";
-    const href = raw ? whatsappHref(raw, digits) : null;
     const name = person.name?.trim() || null;
+    // Mesma mensagem pronta do botão "Peça um orçamento" da janela do tatuador.
+    const firstName = name?.split(/\s+/)[0] ?? "";
+    const href = raw ? whatsappMessageHref(raw, budgetMessage(firstName)) : null;
     const display = digits ? formatPhone(digits) : null;
     return href && (name || display) ? [{ id: person._id, name, display, href }] : [];
   });
