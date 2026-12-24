@@ -127,10 +127,12 @@ export function ArtistModal({ artist, onClose }: { artist: Artist | null; onClos
       </div>}
 
       {(budgetHref || instagram) && <div className="artist-modal-actions">
-        {budgetHref && <a className="button button-primary" href={budgetHref} target="_blank" rel="noopener noreferrer">
+        {budgetHref && <a className="button button-primary" href={budgetHref} target="_blank" rel="noopener noreferrer"
+          data-umami-event="Peça um orçamento" data-umami-event-tatuador={name ?? undefined}>
           <WhatsAppIcon className="button-icon" />{ARTIST_LABELS.budget}
         </a>}
-        {instagram && <a className="button button-outline" href={instagram} target="_blank" rel="noopener noreferrer">
+        {instagram && <a className="button button-outline" href={instagram} target="_blank" rel="noopener noreferrer"
+          data-umami-event="Instagram do tatuador" data-umami-event-tatuador={name ?? undefined}>
           <InstagramIcon className="button-icon" />{ARTIST_LABELS.instagram}
         </a>}
       </div>}

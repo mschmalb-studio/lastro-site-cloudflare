@@ -73,7 +73,8 @@ export function Footer() {
             <h2 className="footer-label">{FOOTER_LABELS.people}</h2>
             <ul className="footer-list">
               {contacts.map((contact) => <li key={contact.id}>
-                <a className="footer-person" href={contact.href} target="_blank" rel="noopener noreferrer">
+                <a className="footer-person" href={contact.href} target="_blank" rel="noopener noreferrer"
+                  data-umami-event="WhatsApp do rodapé" data-umami-event-tatuador={contact.name ?? undefined}>
                   <WhatsAppIcon />
                   <span className="footer-person-text">
                     {contact.name && <span className="footer-person-name">{contact.name}</span>}
@@ -87,7 +88,8 @@ export function Footer() {
       </div>}
 
       {instagram && <div className="footer-social">
-        <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+          data-umami-event="Instagram do studio">
           <InstagramIcon />
         </a>
       </div>}

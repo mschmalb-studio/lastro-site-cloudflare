@@ -25,7 +25,8 @@ function ArtistCard({ artist, onOpen }: { artist: Artist; onOpen: () => void }) 
     {styles.length > 0 && <ul className="artist-tags" aria-label={ARTIST_LABELS.styles}>
       {styles.map((style) => <li key={style}>{style}</li>)}
     </ul>}
-    <button type="button" className="artist-more" aria-haspopup="dialog" onClick={onOpen}>
+    <button type="button" className="artist-more" aria-haspopup="dialog" onClick={onOpen}
+      data-umami-event="Saiba mais" data-umami-event-tatuador={name ?? undefined}>
       {ARTIST_LABELS.more}{name && <span className="sr-only"> sobre {name}</span>}
     </button>
   </article>;
