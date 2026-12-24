@@ -17,6 +17,7 @@ import { brandCssText, googleFontsUrl, resolveBrand } from "@/lib/brand";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { UMAMI_DOMAINS, UMAMI_WEBSITE_ID } from "@/config/site";
 
 // Páginas de "não encontrada" e de erro, em português e com as cores da marca.
 function NotFoundComponent() {
@@ -82,6 +83,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           : { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       ],
       styles: [{ children: brandCssText(brand) }],
+      // Estatísticas de visitas (Umami): só carrega se houver um código em site.ts.
+      scripts: UMAMI_WEBSITE_ID ? [{
+        src: "https://cloud.umami.is/script.js",
+        defer: true,
+        "data-website-id": UMAMI_WEBSITE_ID,
+        "data-domains": UMAMI_DOMAINS,
+      } as Record<string, string | boolean>] : [],
     };
   },
   shellComponent: RootShell,
