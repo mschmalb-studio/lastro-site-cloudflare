@@ -73,8 +73,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ],
       links: [
         { rel: "stylesheet", href: appCss },
-        // Fonte de destaque (Anton), servida pelo próprio site: baixa logo no início.
-        { rel: "preload", href: "/fonts/anton-latin-400-normal.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" as const },
+        // Fonte de destaque (Anton), usada só nos títulos gigantes do LASTRO.
+        { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Anton&display=swap" },
         ...(fontUrl ? [
           { rel: "preconnect", href: "https://fonts.googleapis.com" },
           { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" as const },
