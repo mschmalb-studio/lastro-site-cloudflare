@@ -10,8 +10,22 @@ export const NAV_ITEMS = [
 // Rotação do ícone retangular original para a posição horizontal.
 export const HEADER_ICON_ROTATION_DEG = -90;
 
-// Ciclo de pulsação da seta do hero, em milissegundos (compartilhado com a animação CSS).
-export const HERO_ARROW_CYCLE_MS = 2400;
+// ---- Hero (exclusivo do LASTRO) ----
+// Textos gigantes do hero, na fonte de destaque (Anton). "main" ocupa a largura
+// toda; "lines" vêm logo abaixo, uma por linha. A seta para baixo fica no fim da
+// última linha. Se "main" ficar vazio, o hero usa os títulos do Sanity.
+export const HERO_DISPLAY = {
+  main: "LASTRO",
+  lines: ["TATTOO STUDIO", "SÃO PAULO"],
+} as const;
+
+// Textos pequenos do pé do hero. A 1ª coluna vem do Sanity (2ª linha do título)
+// e a última mostra o e-mail e o Instagram cadastrados na empresa, no Sanity.
+// Cada item da lista é uma linha.
+export const HERO_INFO = {
+  neighborhood: ["Vila Buarque /", "Santa Cecília"],
+  hours: ["Segunda a Sábado", "das 10h às 20h"],
+} as const;
 
 // Título exato do item de texto do Banco de Recursos usado como verbete no footer.
 export const VERBETE_TITLE = "Verbete LASTRO";
