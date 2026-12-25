@@ -665,6 +665,8 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   line-height: 1.2;
 }
 .artist-actions { display: flex; gap: 8px; margin-top: 14px; }
+/* Cartões pares: tags à direita, o contrário dos ímpares. */
+.artist-card:nth-child(even) .artist-tags { justify-content: flex-end; }
 .artist-button {
   flex: 1;
   display: flex;
@@ -736,7 +738,6 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   .artist-photo img { object-position: var(--artist-photo-position-desktop) !important; }
   .artist-extra { position: absolute; left: 0; top: 43.6cqw; display: flex; flex-direction: column; gap: 14px; }
   .artist-card:nth-child(even) .artist-extra { left: auto; right: 0; align-items: flex-end; }
-  .artist-card:nth-child(even) .artist-tags { justify-content: flex-end; }
   .artist-tags { margin: 0; gap: 8px; }
   .artist-tags li { font-size: 12px; letter-spacing: .12em; padding: 6px 10px; }
   .artist-actions { margin: 0; gap: 12px; }
