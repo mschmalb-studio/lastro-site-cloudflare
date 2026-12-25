@@ -215,6 +215,9 @@
   --radius: 0;
   --header-height: 56px;
   --header-icon-height: 28px;
+
+  /* Duração do deslize "BEM-VINDO/A AO" ↔ "LASTRO" no header. */
+  --header-swap-duration: .3s;
 }
 
 html { scroll-behavior: smooth; }
@@ -259,15 +262,29 @@ main section[id] {
   min-height: 44px;
 }
 .header-top { padding: 0; }
-/* Nome do studio no header, na fonte de destaque (no lugar do ícone). */
+/* Nome do studio no header, na fonte de destaque (no lugar do ícone).
+   As duas palavras ("BEM-VINDO/A AO" e "LASTRO") ficam uma sobre a outra,
+   numa janela da altura de uma linha. Quando o "LASTRO" do hero sai da
+   tela, a fila desliza uma linha para cima e mostra o nome. */
 .header-wordmark {
+  display: block;
+  height: 1em;
+  overflow: hidden;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 34px;
   line-height: 1;
   letter-spacing: var(--display-letter-spacing);
   color: var(--lastro-escuro);
+  text-align: left;
 }
+.header-wordmark-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--header-swap-duration) ease;
+}
+.header-wordmark-track > span { display: block; height: 1em; white-space: nowrap; }
+.header-wordmark.is-past .header-wordmark-track { transform: translateY(-1em); }
 .header-icon {
   position: relative;
   display: block;
@@ -418,6 +435,8 @@ main section[id] {
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  /* Quem pediu menos movimento vê a troca do header na hora, sem deslize. */
+  .header-wordmark-track { transition: none; }
 }
 
 
