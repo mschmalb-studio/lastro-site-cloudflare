@@ -14,6 +14,12 @@ export const HEADER_WORDMARK = "LASTRO";
 // Rotação do ícone retangular original para a posição horizontal.
 export const HEADER_ICON_ROTATION_DEG = -90;
 
+// ---- Etiquetas das seções (as pequenas, em caixa alta) ----
+// Deixe vazio ("") para esconder a etiqueta.
+export const SECTION_LABELS = {
+  intro: "01 — O studio",
+} as const;
+
 // ---- Hero (exclusivo do LASTRO) ----
 // Textos gigantes do hero, na fonte de destaque (Anton). "main" ocupa a largura
 // toda; "lines" vêm logo abaixo, uma por linha. A seta para baixo fica no fim da
