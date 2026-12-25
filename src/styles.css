@@ -165,64 +165,59 @@
 }
 
 /* =====================================================================
+   FONTE DE DESTAQUE (Anton)
+
+   Usada só nos títulos gigantes do LASTRO. O arquivo fica em
+   public/fonts e é servido pelo próprio site (não depende do Google).
+   As fontes normais de títulos e textos continuam vindo do Sanity.
+   ===================================================================== */
+@font-face {
+  font-family: "Anton";
+  src: url("/fonts/anton-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =====================================================================
    HEADER E HERO
 
    PAINEL DE CONTROLE
    Os valores que você mais vai querer ajustar estão todos aqui, juntos.
    Mude só o valor (o que vem depois dos dois pontos), nunca o nome que
    começa com "--". Cada linha tem um comentário dizendo o que faz.
+   "mobile" vale para telas até 767px; "desktop" de 768px para cima.
    ===================================================================== */
 :root {
-  /* ---- Vidro fosco do header e do menu do celular ----
-     0% = totalmente transparente | 100% = fundo sólido */
-  --glass-opacity: 25%;
-  --menu-glass-opacity: 25%;
+  /* Fonte dos títulos gigantes e o quanto as letras ficam juntas
+     (número negativo = letras mais juntas). */
+  --font-display: "Anton", var(--font-heading);
+  --display-letter-spacing: -.03em;
 
-  /* ---- Largura do logo no hero ----
-     "mobile" vale para telas até 767px; "desktop" vale de 768px para cima
-     (tablets e computadores). O primeiro número é a % da largura da tela;
-     o segundo é o tamanho máximo. */
-  --hero-logo-width-mobile: min(70vw, 360px);
-  --hero-logo-width-desktop: min(56vw, 560px);
+  /* Margem lateral do hero. */
+  --hero-pad-mobile: 16px;
+  --hero-pad-desktop: 32px;
 
-  /* ---- Tamanho da letra do subtítulo (ex.: SÃO PAULO - SP) ----
-     No celular o texto NUNCA fica mais largo que o logo: se o tamanho
-     abaixo for grande demais, ele quebra em duas linhas. Se isso
-     acontecer, diminua o número do celular. */
-  --hero-subtitle-size-mobile: 20px;
-  --hero-subtitle-size-desktop: 28px;
+  /* "TATTOO STUDIO" e "SÃO PAULO": tamanho em % da largura do hero
+     (cqw = 1% da largura). O "LASTRO" gigante se ajusta sozinho para
+     ocupar a largura toda. */
+  --hero-line-size-mobile: 19.5cqw;
+  --hero-line-size-desktop: 11.8cqw;
 
-  /* Cor da letra do subtítulo. Fixa em preto: não segue a paleta da marca.
-     Para outro tom, troque o código (ex.: #1a1a1a). */
-  --hero-subtitle-color: #000000;
+  /* Espaço entre o "LASTRO" e as linhas de baixo. */
+  --hero-lines-gap-mobile: 24px;
+  --hero-lines-gap-desktop: 3.3cqw;
 
-  /* ---- Halo do logo (acompanha o tamanho do logo) ----
-     spread: o quanto o brilho se espalha, como fração da largura do logo
-             (0.04 = 4% da largura. Maior = brilho mais largo).
-     strength: intensidade do brilho (maior = mais forte; 0% = sem brilho) */
-  --halo-logo-spread: 0.04;
-  --halo-logo-strength: 65%;
-
-  /* ---- Halo do texto (acompanha o tamanho da letra) ----
-     intensidade do brilho: 0% = sem brilho | 100% = cheio */
-  --halo-text-strength: 100%;
-
-  /* ---- Halo da seta ---- */
-  --halo-icon: drop-shadow(0 0 10px var(--color-accent)) drop-shadow(0 0 24px var(--color-accent));
+  /* Textos pequenos do pé do hero: tamanho e distância das linhas acima. */
+  --hero-info-size-mobile: 12px;
+  --hero-info-size-desktop: 14px;
+  --hero-info-gap-mobile: 64px;
+  --hero-info-gap-desktop: 56px;
 
   /* ---- Outros ---- */
   --radius: 0;
   --header-height: 56px;
   --header-icon-height: 28px;
-}
-
-/* Valores calculados a partir do painel acima. Não precisa mexer aqui. */
-:root {
-  /* Três camadas de brilho; o "em" faz o halo crescer junto com a letra. */
-  --halo-text:
-    0 0 .375em color-mix(in srgb, var(--color-accent) var(--halo-text-strength), transparent),
-    0 0 .875em color-mix(in srgb, var(--color-accent) var(--halo-text-strength), transparent),
-    0 0 1.75em color-mix(in srgb, var(--color-accent) var(--halo-text-strength), transparent);
 }
 
 html { scroll-behavior: smooth; }
@@ -231,7 +226,6 @@ html { scroll-behavior: smooth; }
 main section[id] {
   scroll-margin-top: var(--header-height);
 }
-
 /* Tatuadores: ao clicar no menu, a página rola um pouco mais, deixando o
    título "Conheça os tatuadores" mais perto do header.
    --tatuadores-espaco-menu = distância entre o header e o título. */
@@ -239,17 +233,14 @@ main section[id] {
   --tatuadores-espaco-menu: 24px;
   scroll-margin-top: calc(var(--header-height) + var(--tatuadores-espaco-menu) - var(--section-space));
 }
-
+/* Header: barra laranja sólida, que continua o bloco do hero. */
 .site-header {
   position: fixed;
   inset: 0 0 auto;
   height: var(--header-height);
   z-index: 50;
-  background: color-mix(in srgb, var(--color-primary) var(--glass-opacity), transparent);
-  color: var(--color-secondary);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid color-mix(in srgb, var(--color-secondary) 20%, transparent);
+  background: var(--color-accent);
+  color: var(--color-primary);
 }
 .header-inner {
   height: 100%;
@@ -257,7 +248,7 @@ main section[id] {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding-inline: 20px;
+  padding-inline: var(--hero-pad-mobile);
 }
 .header-top, .menu-toggle, .hero-scroll {
   border: 0;
@@ -292,157 +283,131 @@ main section[id] {
 .menu-toggle { width: 44px; margin-right: -10px; }
 .header-link, .mobile-nav a {
   font-family: var(--font-body);
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--color-secondary);
+  color: var(--color-primary);
 }
 .header-link:hover, .header-link[aria-current="location"], .mobile-nav a[aria-current="location"] {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
 .site-header :focus-visible, .mobile-nav :focus-visible, .hero-scroll:focus-visible {
-  outline: 1px solid currentColor;
+  outline: 2px solid currentColor;
   outline-offset: 5px;
 }
 .mobile-nav {
   position: fixed;
   inset: var(--header-height) 0 0;
   z-index: 49;
-  background: color-mix(in srgb, var(--color-primary) var(--menu-glass-opacity), transparent);
-  color: var(--color-secondary);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  padding: 24px 20px;
+  background: var(--color-accent);
+  color: var(--color-primary);
+  padding: 24px var(--hero-pad-mobile);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 .mobile-nav[hidden] { display: none; }
 .mobile-nav a {
   display: block;
-  font-size: clamp(24px, 7vw, 40px);
-  letter-spacing: .06em;
-  padding-block: 22px;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-secondary) 25%, transparent);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(40px, 12vw, 64px);
+  letter-spacing: var(--display-letter-spacing);
+  line-height: 1.1;
+  padding-block: 14px;
+  border-bottom: 2px solid var(--color-primary);
 }
-.hero, .hero-loading {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  background: var(--color-primary);
-  color: var(--color-secondary);
-}
+
+/* Hero: bloco laranja com o nome gigante. A largura do hero serve de
+   régua (container) para os tamanhos em "cqw". */
 .hero {
-  isolation: isolate;
-  overflow: hidden;
-  /* Largura do logo: o logo, o halo do logo e o limite do subtítulo usam esta medida. */
-  --logo-width: var(--hero-logo-width-mobile);
+  position: relative;
+  container-type: inline-size;
+  background: var(--color-accent);
+  color: var(--color-primary);
+  padding: calc(var(--header-height) + 8px) var(--hero-pad-mobile) 28px;
+  --hero-pad: var(--hero-pad-mobile);
 }
-.hero-background {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -1;
+.hero-display {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: var(--display-letter-spacing);
 }
-.hero-center {
-  position: absolute;
-  inset: 0;
-  display: flex;
+.hero-display > span { display: block; }
+/* "LASTRO": ocupa toda a largura. 2.56 = largura da palavra em relação
+   ao tamanho da letra (medida da fonte Anton). */
+.hero-main {
+  font-size: calc((100cqw - 2 * var(--hero-pad)) / 2.56);
+  line-height: .9;
+  margin-left: -.015em;
+  white-space: nowrap;
+}
+/* Ajuste fino: o pé do L só encosta na base do A. */
+.kern-la { letter-spacing: -.0254em; }
+.hero-line {
+  font-size: var(--hero-line-size-mobile);
+  line-height: 1.08;
+}
+.hero-main + .hero-line { margin-top: var(--hero-lines-gap-mobile); }
+.hero-line-last {
+  display: flex !important;
   align-items: center;
-  justify-content: center;
-  pointer-events: none;
+  gap: .12em;
+  white-space: nowrap;
 }
-/* O halo do logo é calculado a partir da largura do próprio logo:
-   quando o logo muda de tamanho, o brilho muda junto. */
-.hero-logo {
-  width: var(--logo-width);
-  height: auto;
-  filter:
-    drop-shadow(0 0 calc(var(--logo-width) * var(--halo-logo-spread)) color-mix(in srgb, var(--color-accent) var(--halo-logo-strength), transparent))
-    drop-shadow(0 0 calc(var(--logo-width) * var(--halo-logo-spread) * 2.2) color-mix(in srgb, var(--color-accent) calc(var(--halo-logo-strength) / 2), transparent));
+.hero-scroll {
+  width: .7em;
+  min-height: 0;
+  padding: 0;
+  flex-shrink: 0;
 }
-.hero-title {
-  font-family: var(--font-heading);
-  font-weight: var(--heading-weight, 800);
-  font-size: clamp(36px, 9vw, 96px);
-  line-height: 1;
-  text-align: center;
-  max-width: 90%;
-  text-shadow: var(--halo-text);
+.hero-scroll svg { width: 100%; height: auto; display: block; }
+.hero-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: var(--hero-info-gap-mobile) 0 0;
+  font-family: var(--font-body);
+  font-size: var(--hero-info-size-mobile);
+  font-weight: 700;
+  line-height: 1.3;
 }
-.hero-title span { display: block; }
-.hero-bottom {
-  position: absolute;
-  inset: auto 20px max(16px, env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-/* Subtítulo na fonte de títulos, no maior peso definido pela identidade visual.
-   No celular, nunca fica mais largo que o logo (max-width). */
-.hero-subtitles {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
-  max-width: var(--logo-width);
-  text-align: center;
-  font-family: var(--font-heading);
-  font-weight: var(--heading-weight, 800);
-  font-size: var(--hero-subtitle-size-mobile);
-  color: var(--hero-subtitle-color);
-  text-shadow: var(--halo-text);
-}
-.hero-subtitles p { margin: 0; }
-.hero-scroll { width: 44px; flex-shrink: 0; }
-.hero-scroll svg {
-  filter: var(--halo-icon);
-  animation: hero-arrow var(--hero-arrow-cycle) ease-in-out infinite;
-}
+.hero-info p { margin: 0; }
+.hero-info p:nth-child(even) { text-align: right; }
+.hero-info .hero-info-wrap { max-width: 11em; }
+.hero-info p:nth-child(even).hero-info-wrap { margin-left: auto; }
+.hero-info a { color: inherit; text-decoration: none; }
+.hero-info a:hover { text-decoration: underline; }
 .hero-message {
-  position: absolute;
-  top: calc(var(--header-height) + 16px);
-  left: 20px;
-  right: 20px;
+  margin: 16px 0 0;
   font-family: var(--font-body);
   font-size: 12px;
 }
-@keyframes hero-arrow {
-  0%, 100% { opacity: .6; transform: translateY(-4px); }
-  50% { opacity: 1; transform: translateY(4px); }
-}
-/* Mantém o diagnóstico intacto, mas abaixo da barra fixa. */
-.diagnostic-page { margin-top: var(--header-height); }
 @media (min-width: 768px) {
   :root { --header-height: 64px; --header-icon-height: 32px; }
-  .hero { --logo-width: var(--hero-logo-width-desktop); }
-  .header-inner { padding-inline: 32px; }
+  .header-inner { padding-inline: var(--hero-pad-desktop); }
   .desktop-nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); }
-  .header-link { font-size: 11px; letter-spacing: .14em; white-space: nowrap; }
+  .header-link { font-size: 12px; letter-spacing: .14em; white-space: nowrap; }
   .menu-toggle, .mobile-nav { display: none; }
-  .hero-bottom { inset-inline: 32px; bottom: 24px; min-height: 44px; justify-content: center; }
-  .hero-subtitles {
-    flex-direction: row;
+  .hero { padding-inline: var(--hero-pad-desktop); padding-bottom: 36px; --hero-pad: var(--hero-pad-desktop); }
+  .hero-line { font-size: var(--hero-line-size-desktop); white-space: nowrap; }
+  .hero-main + .hero-line { margin-top: var(--hero-lines-gap-desktop); }
+  .hero-info {
+    display: flex;
     justify-content: space-between;
-    align-items: center;
-    max-width: none;
-    font-size: var(--hero-subtitle-size-desktop);
+    gap: 24px;
+    margin-top: var(--hero-info-gap-desktop);
+    font-size: var(--hero-info-size-desktop);
+    line-height: 1.25;
   }
-  .hero-subtitles p { max-width: calc(50% - 36px); }
-  .hero-subtitles p:last-child { text-align: right; }
-  .hero-subtitles p:first-child { text-align: left; }
-  .hero-scroll { position: absolute; inset: 0 auto; }
-  .hero-bottom-single .hero-subtitles { justify-content: center; padding-bottom: 52px; }
-  .hero-bottom-single .hero-subtitles p { max-width: 100%; text-align: center; }
-  .hero-bottom-single .hero-scroll { inset: auto auto 0; }
+  .hero-info p:nth-child(even) { text-align: left; }
+  .hero-info p:nth-child(even).hero-info-wrap { margin-left: 0; }
+  .hero-info p:last-child { text-align: right; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-scroll svg { animation: none; }
 }
 
 
