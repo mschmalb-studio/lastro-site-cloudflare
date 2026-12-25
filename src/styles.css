@@ -480,7 +480,7 @@ main section[id] {
   --artists-pad-top-mobile: 40px;   /* espaço acima da etiqueta "02 — TATUADORES" */
   --artists-pad-top-desktop: 64px;
   --grain-bg-opacity: .1;           /* força do ruído sobre o fundo claro (0 = sem ruído) */
-  --grain-photo-opacity: .20;       /* força do ruído sobre as fotos (0 = sem ruído) */
+  --grain-photo-opacity: .2;        /* força do ruído sobre as fotos (0 = sem ruído) */
   --artists-gap-mobile: 56px;       /* espaço entre um tatuador e outro */
   --artists-gap-desktop: 56px;
   --artist-first-size-mobile: 25.1cqw;  /* primeiro nome */
@@ -491,6 +491,7 @@ main section[id] {
   --artist-photo-ratio-mobile: 290 / 380;  /* largura / altura */
   --artist-photo-overlap-mobile: 13cqw;    /* quanto a foto sobe por trás do sobrenome (≈ 2/3 da linha) */
   --artist-photo-ratio-desktop: 640 / 590; /* mesmo formato para todas as fotos no computador */
+  --artist-photo-position-desktop: right top; /* parte da foto que fica presa ao recorte no computador */
   --artist-tag-size: 11px;
 
   /* ---- Sobre o LASTRO (seção 3) ---- */
@@ -728,6 +729,11 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
      e vai até o fim do cartão, sempre no mesmo formato. */
   .artist-photo { right: 0; top: 10.8cqw; height: 48.8cqw; width: auto; aspect-ratio: var(--artist-photo-ratio-desktop); }
   .artist-card:nth-child(even) .artist-photo { right: auto; left: 0; top: 10.8cqw; height: 48.8cqw; width: auto; aspect-ratio: var(--artist-photo-ratio-desktop); }
+  /* No computador, toda foto fica presa ao canto superior direito do recorte:
+     assim o rosto tende a descer e ir para a esquerda, saindo de baixo do nome.
+     (O "!important" vence o ponto de foco escolhido no Sanity, que continua
+     valendo no celular.) */
+  .artist-photo img { object-position: var(--artist-photo-position-desktop) !important; }
   .artist-extra { position: absolute; left: 0; top: 43.6cqw; display: flex; flex-direction: column; gap: 14px; }
   .artist-card:nth-child(even) .artist-extra { left: auto; right: 0; align-items: flex-end; }
   .artist-card:nth-child(even) .artist-tags { justify-content: flex-end; }
@@ -1314,4 +1320,10 @@ main > .reviews.page-section:last-child { padding-bottom: var(--section-space); 
   .faq .section-title { text-align: center; }
   .faq-list { margin-inline: auto; }
   .faq-note { text-align: center; }
+}
+
+/* Tatuadores pares (foto à esquerda, nome à direita): no computador, o recorte
+   da foto fica alinhado ao canto superior direito, para o rosto sair de baixo do nome. */
+@media (min-width: 768px) {
+  .artist-card:nth-child(even) .artist-photo img { object-position: right top !important; }
 }
