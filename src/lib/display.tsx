@@ -1,0 +1,9 @@
+import { Fragment } from "react";
+
+// Na fonte de destaque, o "L" seguido de "A" ganha um ajuste fino para o pé
+// do L entrar por baixo do A, sem fresta (ver .kern-la em styles.css).
+export function display(text: string) {
+  return text.split(/(L(?=A))/).map((part, index) => part === "L"
+    ? <span key={index} className="kern-la">L</span>
+    : <Fragment key={index}>{part}</Fragment>);
+}
