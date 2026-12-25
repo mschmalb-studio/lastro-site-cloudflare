@@ -7,6 +7,10 @@ export const NAV_ITEMS = [
   { label: "F.A.Q.", href: "#faq" },
 ] as const;
 
+// Nome escrito no header, na fonte de destaque (no lugar do ícone do Sanity).
+// Deixe vazio ("") para voltar a mostrar o ícone.
+export const HEADER_WORDMARK = "LASTRO";
+
 // Rotação do ícone retangular original para a posição horizontal.
 export const HEADER_ICON_ROTATION_DEG = -90;
 
