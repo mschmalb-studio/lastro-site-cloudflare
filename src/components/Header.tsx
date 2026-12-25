@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from
 import { useLocation } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useBrandContext } from "@/components/BrandProvider";
-import { HEADER_ICON_ROTATION_DEG, HEADER_WORDMARK, NAV_ITEMS } from "@/config/site";
+import { HEADER_ICON_ROTATION_DEG, HEADER_WELCOME, HEADER_WORDMARK, NAV_ITEMS } from "@/config/site";
 import { display } from "@/lib/display";
 import type { BrandImage } from "@/lib/brand";
 
@@ -44,6 +44,8 @@ export function Header() {
   const pathname = useLocation({ select: (location) => location.pathname });
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  // true quando o "LASTRO" gigante do hero já passou por baixo do header.
+  const [pastHero, setPastHero] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   // Barra clara: usa o ícone principal (escuro), não a versão clara.
@@ -55,6 +57,20 @@ export function Header() {
     desktop.addEventListener("change", closeOnDesktop);
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
+
+  // Observa o "LASTRO" do hero. Em páginas sem hero (como a 404), o header já
+  // começa mostrando o nome.
+  useEffect(() => {
+    const heroName = document.querySelector(".hero-main");
+    if (!heroName) { setPastHero(true); return; }
+    setPastHero(false);
+    const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 64;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry) setPastHero(!entry.isIntersecting && entry.boundingClientRect.top < headerHeight);
+    }, { rootMargin: `-${Math.round(headerHeight)}px 0px 0px 0px`, threshold: 0 });
+    observer.observe(heroName);
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     setActive("");
@@ -128,7 +144,12 @@ export function Header() {
               setOpen(false);
               window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
             }}>{HEADER_WORDMARK
-              ? <span className="header-wordmark" aria-hidden="true">{display(HEADER_WORDMARK)}</span>
+              ? <span className={`header-wordmark${HEADER_WELCOME && pastHero ? " is-past" : ""}`} aria-hidden="true">
+                <span className="header-wordmark-track">
+                  {HEADER_WELCOME && <span>{display(HEADER_WELCOME)}</span>}
+                  <span>{display(HEADER_WORDMARK)}</span>
+                </span>
+              </span>
               : icon?.url && <HeaderIcon key={icon.url} image={icon} />}</button>}
         </div>
         <nav className="desktop-nav" aria-label="Navegação principal">
