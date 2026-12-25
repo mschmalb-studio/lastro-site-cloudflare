@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from
 import { useLocation } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useBrandContext } from "@/components/BrandProvider";
-import { HEADER_ICON_ROTATION_DEG, NAV_ITEMS } from "@/config/site";
+import { HEADER_ICON_ROTATION_DEG, HEADER_WORDMARK, NAV_ITEMS } from "@/config/site";
+import { display } from "@/lib/display";
 import type { BrandImage } from "@/lib/brand";
 
 function HeaderIcon({ image }: { image: BrandImage }) {
@@ -122,11 +123,13 @@ export function Header() {
     <header className="site-header">
       <div className="header-inner">
         <div className="shrink-0">
-          {icon?.url && <button type="button" className="header-top" aria-label="Voltar ao topo"
+          {(HEADER_WORDMARK || icon?.url) && <button type="button" className="header-top" aria-label="Voltar ao topo"
             onClick={() => {
               setOpen(false);
               window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-            }}><HeaderIcon key={icon.url} image={icon} /></button>}
+            }}>{HEADER_WORDMARK
+              ? <span className="header-wordmark" aria-hidden="true">{display(HEADER_WORDMARK)}</span>
+              : icon?.url && <HeaderIcon key={icon.url} image={icon} />}</button>}
         </div>
         <nav className="desktop-nav" aria-label="Navegação principal">
           {/* Links simples (e não <Link> do roteador): o roteador marcava todos como

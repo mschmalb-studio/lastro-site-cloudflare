@@ -4,14 +4,7 @@ import { useBrandContext } from "@/components/BrandProvider";
 import { useHome } from "@/hooks/useHome";
 import { companyQueryOptions } from "@/hooks/useFooter";
 import { HERO_DISPLAY, HERO_INFO } from "@/config/site";
-
-// Na fonte de destaque, o "L" seguido de "A" ganha um ajuste fino para o pé
-// do L só encostar na base do A (ver .kern-la em styles.css).
-function display(text: string) {
-  return text.split(/(L(?=A))/).map((part, index) => part === "L"
-    ? <span key={index} className="kern-la">L</span>
-    : <Fragment key={index}>{part}</Fragment>);
-}
+import { display } from "@/lib/display";
 
 function lineBreaks(lines: readonly string[]) {
   return lines.map((line, index) => <Fragment key={index}>{index > 0 && <br />}{line}</Fragment>);
