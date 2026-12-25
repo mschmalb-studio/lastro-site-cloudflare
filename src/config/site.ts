@@ -23,6 +23,8 @@ export const HEADER_ICON_ROTATION_DEG = -90;
 // Deixe vazio ("") para esconder a etiqueta.
 export const SECTION_LABELS = {
   intro: "01 — O studio",
+  artists: "02 — Tatuadores",
+  artistsAside: "Conheça quem faz", // aparece só no computador, à direita
 } as const;
 
 // ---- Hero (exclusivo do LASTRO) ----
