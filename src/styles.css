@@ -479,8 +479,8 @@ main section[id] {
      Tamanhos em "cqw" = % da largura da lista de tatuadores. */
   --artists-pad-top-mobile: 40px;   /* espaço acima da etiqueta "02 — TATUADORES" */
   --artists-pad-top-desktop: 64px;
-  --grain-bg-opacity: .3;           /* força do ruído sobre o fundo claro (0 = sem ruído) */
-  --grain-photo-opacity: .35;       /* força do ruído sobre as fotos (0 = sem ruído) */
+  --grain-bg-opacity: .1;           /* força do ruído sobre o fundo claro (0 = sem ruído) */
+  --grain-photo-opacity: .20;       /* força do ruído sobre as fotos (0 = sem ruído) */
   --artists-gap-mobile: 56px;       /* espaço entre um tatuador e outro */
   --artists-gap-desktop: 56px;
   --artist-first-size-mobile: 25.1cqw;  /* primeiro nome */
