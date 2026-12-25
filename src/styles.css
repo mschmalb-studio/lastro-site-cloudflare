@@ -343,17 +343,18 @@ main section[id] {
   letter-spacing: var(--display-letter-spacing);
 }
 .hero-display > span { display: block; }
-/* "LASTRO": ocupa toda a largura. 2.52 = largura da palavra em relação
+/* "LASTRO": ocupa toda a largura. 2.55 = largura da palavra em relação
    ao tamanho da letra (medida da fonte Anton). */
 .hero-main {
-  font-size: calc((100cqw - 2 * var(--hero-pad)) / 2.52);
+  font-size: calc((100cqw - 2 * var(--hero-pad)) / 2.55);
   line-height: .9;
   margin-left: -.015em;
   white-space: nowrap;
 }
-/* Ajuste fino: o pé do L entra por baixo do A, sem sobrar nenhuma fresta
-   entre o pé e a perna do A (-.0396em = medida exata da fonte Anton). */
-.kern-la { letter-spacing: -.0396em; }
+/* O par L+A recebe a classe .kern-la, para um ajuste fino caso um dia
+   seja preciso. Hoje ele está desligado: todas as letras seguem o mesmo
+   espaçamento (--display-letter-spacing, lá no painel de controle). */
+.kern-la { letter-spacing: inherit; }
 .hero-line {
   font-size: var(--hero-line-size-mobile);
   line-height: 1.08;
