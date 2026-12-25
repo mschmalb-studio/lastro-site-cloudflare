@@ -167,17 +167,10 @@
 /* =====================================================================
    FONTE DE DESTAQUE (Anton)
 
-   Usada só nos títulos gigantes do LASTRO. O arquivo fica em
-   public/fonts e é servido pelo próprio site (não depende do Google).
-   As fontes normais de títulos e textos continuam vindo do Sanity.
+   Usada só nos títulos gigantes do LASTRO. Ela é carregada do Google Fonts
+   por um link no src/routes/__root.tsx (procure "Anton" lá). As fontes
+   normais de títulos e textos continuam vindo do Sanity.
    ===================================================================== */
-@font-face {
-  font-family: "Anton";
-  src: url("/fonts/anton-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
 
 /* =====================================================================
    HEADER E HERO
