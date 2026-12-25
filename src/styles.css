@@ -226,12 +226,15 @@ html { scroll-behavior: smooth; }
 main section[id] {
   scroll-margin-top: var(--header-height);
 }
-/* Tatuadores: ao clicar no menu, a página rola um pouco mais, deixando o
-   título "Conheça os tatuadores" mais perto do header.
+/* Tatuadores: ao clicar no menu, a página rola um pouco mais, deixando a
+   etiqueta "02 — TATUADORES" mais perto do header.
    --tatuadores-espaco-menu = distância entre o header e o título. */
 #tatuadores {
   --tatuadores-espaco-menu: 24px;
-  scroll-margin-top: calc(var(--header-height) + var(--tatuadores-espaco-menu) - var(--section-space));
+  scroll-margin-top: calc(var(--header-height) + var(--tatuadores-espaco-menu) - var(--artists-pad-top-mobile));
+}
+@media (min-width: 768px) {
+  #tatuadores { scroll-margin-top: calc(var(--header-height) + var(--tatuadores-espaco-menu) - var(--artists-pad-top-desktop)); }
 }
 /* Header: barra laranja sólida, que continua o bloco do hero. */
 .site-header {
@@ -472,12 +475,20 @@ main section[id] {
   --intro-max-width: 26em;       /* largura máxima da linha de texto */
   --intro-label-width: 240px;    /* coluna da etiqueta "01 — O STUDIO" no computador */
 
-  /* ---- Tatuadores (seção 2) ---- */
-  --artists-max-width: 960px;    /* largura máxima das duas colunas juntas */
-  --artists-gap-mobile: 64px;    /* espaço entre um cartão e outro no celular */
-  --artists-gap-desktop: 48px;   /* espaço entre as duas colunas */
-  --artist-name-size: 24px;
-  --artist-photo-ratio: 4 / 5;   /* proporção da foto: largura / altura */
+  /* ---- Tatuadores (seção 2) ----
+     Tamanhos em "cqw" = % da largura da lista de tatuadores. */
+  --artists-pad-top-mobile: 40px;   /* espaço acima da etiqueta "02 — TATUADORES" */
+  --artists-pad-top-desktop: 64px;
+  --artists-dots-opacity: 28%;      /* força da retícula de pontinhos do fundo */
+  --artists-gap-mobile: 56px;       /* espaço entre um tatuador e outro */
+  --artists-gap-desktop: 56px;
+  --artist-first-size-mobile: 25.1cqw;  /* primeiro nome */
+  --artist-last-size-mobile: 21.2cqw;   /* sobrenome */
+  --artist-first-size-desktop: 24cqw;
+  --artist-last-size-desktop: 19.6cqw;
+  --artist-photo-width-mobile: 81cqw;
+  --artist-photo-ratio-mobile: 290 / 380;  /* largura / altura */
+  --artist-photo-overlap-mobile: 35px;     /* quanto a foto sobe por trás do sobrenome */
   --artist-tag-size: 11px;
 
   /* ---- Sobre o LASTRO (seção 3) ---- */
@@ -549,53 +560,105 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
 }
 
 /* ---- Seção 2: tatuadores ---- */
-.artists .page-container { max-width: calc(var(--artists-max-width) + 2 * var(--page-padding)); }
-.artists-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--artists-gap-mobile);
+/* Fundo claro com uma retícula de pontinhos, como no protótipo. */
+.artists.page-section {
+  padding: var(--artists-pad-top-mobile) var(--hero-pad-mobile) 32px;
+  background-color: var(--color-primary);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--lastro-escuro) var(--artists-dots-opacity), transparent) 1.1px, transparent 1.6px);
+  background-size: 7px 7px;
+  color: var(--lastro-escuro);
 }
-.artist-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
-.artist-name {
+/* Linha da etiqueta: "02 — TATUADORES" à esquerda e, no computador,
+   "CONHEÇA QUEM FAZ" à direita. */
+.artists-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
   margin: 0;
-  font-family: var(--font-subheading);
-  font-weight: 600;
-  font-size: var(--artist-name-size);
-  line-height: 1.15;
+  border-top: 2px solid var(--lastro-escuro);
+  padding-top: 10px;
 }
+.artists-heading .section-label { margin: 0; }
+.artists-heading-aside { display: none; }
+/* A largura da lista serve de régua (cqw = 1% da largura) para os nomes e as fotos. */
+.artists-list { container-type: inline-size; }
+.artist-card { position: relative; margin-top: var(--artists-gap-mobile); }
+.artist-card:first-child { margin-top: 24px; }
+.artist-name {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 0 -.02em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: var(--display-letter-spacing);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.artist-name > span { display: block; }
+.artist-first { font-size: var(--artist-first-size-mobile); line-height: .9; }
+.artist-last { font-size: var(--artist-last-size-mobile); line-height: .92; }
+/* Foto sempre em preto e branco, atrás do nome. Ao passar o mouse (ou tocar,
+   no celular) ela vem para a frente do nome, sem deslize nem zoom. */
 .artist-photo {
-  width: 100%;
-  aspect-ratio: var(--artist-photo-ratio);
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: var(--artist-photo-width-mobile);
+  aspect-ratio: var(--artist-photo-ratio-mobile);
+  margin: calc(-1 * var(--artist-photo-overlap-mobile)) calc(-1 * var(--hero-pad-mobile)) 0 auto;
   overflow: hidden;
-  background: color-mix(in srgb, var(--color-secondary) 8%, transparent);
+  background: color-mix(in srgb, var(--lastro-escuro) 8%, transparent);
+  cursor: pointer;
 }
-.artist-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.artist-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.artist-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.15);
+}
+.artist-photo.is-front { z-index: 3; }
+@media (hover: hover) {
+  .artist-photo:hover { z-index: 3; }
+}
+/* Cartões pares: nome à direita e foto à esquerda. */
+.artist-card:nth-child(even) .artist-name { text-align: right; margin: 0 -.02em 0 0; }
+.artist-card:nth-child(even) .artist-photo { margin: calc(-1 * var(--artist-photo-overlap-mobile)) auto 0 calc(-1 * var(--hero-pad-mobile)); }
+.artist-extra { position: relative; z-index: 4; }
+.artist-tags { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .artist-tags li {
-  border: 1px solid currentColor;
-  padding: 5px 10px 4px;
+  border: 2px solid var(--lastro-escuro);
+  padding: 5px 8px;
   font-family: var(--font-body);
   font-size: var(--artist-tag-size);
-  font-weight: 600;
-  letter-spacing: .12em;
+  font-weight: 700;
+  letter-spacing: .1em;
   text-transform: uppercase;
   line-height: 1.2;
 }
-.artist-more {
-  border: 0;
-  padding: 0;
+.artist-actions { display: flex; gap: 8px; margin-top: 14px; }
+.artist-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
+  border: 0;
+  border-radius: 0;
+  padding: 14px 8px;
   font-family: var(--font-body);
-  font-size: var(--body-text-size);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
 }
-.artist-more:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+.artist-button-budget { background: var(--color-accent); color: var(--lastro-escuro); }
+.artist-button-more { background: var(--lastro-escuro); color: var(--color-primary); }
+.artist-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.artist-button:focus-visible { outline: 2px solid var(--lastro-escuro); outline-offset: 3px; }
 
 /* ---- Seção 3: Sobre o LASTRO ---- */
 .about-layout {
@@ -621,7 +684,30 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   }
   .intro-label, .section-label { font-size: 12px; margin: 6px 0 0; }
   .intro-text.rich-text { font-size: var(--intro-text-size-desktop); line-height: 1.18; }
-  .artists-grid { grid-template-columns: 1fr 1fr; gap: var(--artists-gap-desktop); }
+  /* Tatuadores no computador: nome gigante, foto grande posicionada por trás
+     e tags + botões no canto oposto à foto. */
+  .artists.page-section { padding: var(--artists-pad-top-desktop) var(--hero-pad-desktop) 48px; }
+  .artists-heading { padding-top: 12px; }
+  .artists-heading-aside { display: inline; }
+  .artist-card { margin-top: var(--artists-gap-desktop); min-height: 59.6cqw; }
+  .artist-card:first-child { margin-top: 40px; }
+  .artist-card:nth-child(even) { min-height: 65.4cqw; }
+  .artist-first { font-size: var(--artist-first-size-desktop); }
+  .artist-last { font-size: var(--artist-last-size-desktop); }
+  .artist-photo, .artist-card:nth-child(even) .artist-photo {
+    position: absolute;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+  .artist-photo { right: 0; top: 16.7cqw; width: 46.5cqw; height: 42.9cqw; }
+  .artist-card:nth-child(even) .artist-photo { right: auto; left: 0; top: 16cqw; width: 40.7cqw; height: 49.4cqw; }
+  .artist-extra { position: absolute; left: 0; top: 43.6cqw; display: flex; flex-direction: column; gap: 14px; }
+  .artist-card:nth-child(even) .artist-extra { left: auto; right: 0; align-items: flex-end; }
+  .artist-card:nth-child(even) .artist-tags { justify-content: flex-end; }
+  .artist-tags { margin: 0; gap: 8px; }
+  .artist-tags li { font-size: 12px; letter-spacing: .12em; padding: 6px 10px; }
+  .artist-actions { margin: 0; gap: 12px; }
+  .artist-button { flex: none; font-size: 13px; letter-spacing: .1em; padding: 14px 20px; }
   /* Texto à esquerda (centralizado na altura da imagem) e imagem à direita. */
   .about-layout {
     grid-template-columns: 1fr 1fr;
