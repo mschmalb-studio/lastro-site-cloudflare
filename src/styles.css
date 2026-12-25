@@ -214,6 +214,10 @@
   --hero-info-gap-mobile: 64px;
   --hero-info-gap-desktop: 56px;
 
+  /* Cores do header e do hero, a partir das cores da marca no Sanity:
+     "escuro" = cor secundária (letras) e "laranja" = cor de destaque (fundo). */
+  --lastro-escuro: var(--color-secondary);
+
   /* ---- Outros ---- */
   --radius: 0;
   --header-height: 56px;
@@ -240,7 +244,7 @@ main section[id] {
   height: var(--header-height);
   z-index: 50;
   background: var(--color-accent);
-  color: var(--color-primary);
+  color: var(--lastro-escuro);
 }
 .header-inner {
   height: 100%;
@@ -286,7 +290,7 @@ main section[id] {
   font-weight: 700;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--color-primary);
+  color: var(--lastro-escuro);
 }
 .header-link:hover, .header-link[aria-current="location"], .mobile-nav a[aria-current="location"] {
   text-decoration: underline;
@@ -302,7 +306,7 @@ main section[id] {
   inset: var(--header-height) 0 0;
   z-index: 49;
   background: var(--color-accent);
-  color: var(--color-primary);
+  color: var(--lastro-escuro);
   padding: 24px var(--hero-pad-mobile);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -316,16 +320,17 @@ main section[id] {
   letter-spacing: var(--display-letter-spacing);
   line-height: 1.1;
   padding-block: 14px;
-  border-bottom: 2px solid var(--color-primary);
+  border-bottom: 2px solid var(--lastro-escuro);
 }
 
 /* Hero: bloco laranja com o nome gigante. A largura do hero serve de
    régua (container) para os tamanhos em "cqw". */
 .hero {
   position: relative;
+  overflow: hidden;
   container-type: inline-size;
   background: var(--color-accent);
-  color: var(--color-primary);
+  color: var(--lastro-escuro);
   padding: calc(var(--header-height) + 8px) var(--hero-pad-mobile) 28px;
   --hero-pad: var(--hero-pad-mobile);
 }
