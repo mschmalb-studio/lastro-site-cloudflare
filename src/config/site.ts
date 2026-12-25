@@ -11,6 +11,11 @@ export const NAV_ITEMS = [
 // Deixe vazio ("") para voltar a mostrar o ícone.
 export const HEADER_WORDMARK = "LASTRO";
 
+// Texto de boas-vindas do header. Ele aparece no topo da página, junto do
+// "LASTRO" gigante do hero; quando o "LASTRO" do hero passa por baixo do header,
+// a boas-vindas sobe e dá lugar ao nome. Deixe vazio ("") para mostrar só o nome.
+export const HEADER_WELCOME = "BEM-VINDO/A AO";
+
 // Rotação do ícone retangular original para a posição horizontal.
 export const HEADER_ICON_ROTATION_DEG = -90;
 
