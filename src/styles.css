@@ -502,8 +502,6 @@ main section[id] {
   --about-mosaic-columns-mobile: 2;
   --about-mosaic-columns-desktop: 3;
   --about-mosaic-ratio: 4 / 5;        /* formato de cada foto do mosaico */
-  --about-image-ratio-mobile: 4 / 3;  /* (usado também pelo mapa da Localização) */
-  --about-columns-gap: 64px;          /* (usado também pela Localização) */
 
   /* ---- Linha fina entre seções: 0% = invisível | 100% = cheia ---- */
   --section-line-opacity: 25%;
@@ -673,7 +671,8 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
 .artist-actions { display: flex; gap: 8px; margin-top: 14px; }
 /* Cartões pares: tags à direita, o contrário dos ímpares. */
 .artist-card:nth-child(even) .artist-tags { justify-content: flex-end; }
-.artist-button {
+/* "cta-button" = mesmo botão, usado fora dos tatuadores ("cta-accent" = laranja). */
+.artist-button, .cta-button {
   flex: 1;
   display: flex;
   align-items: center;
@@ -691,9 +690,9 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   text-decoration: none;
   cursor: pointer;
 }
-.artist-button-budget { background: var(--color-accent); color: var(--lastro-escuro); }
+.artist-button-budget, .cta-accent { background: var(--color-accent); color: var(--lastro-escuro); }
 .artist-button-more { background: var(--lastro-escuro); color: var(--color-primary); }
-.artist-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.artist-button:hover, .cta-button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .artist-button:focus-visible { outline: 2px solid var(--lastro-escuro); outline-offset: 3px; }
 
 /* ---- Seção 3: Sobre o LASTRO ---- */
@@ -787,7 +786,7 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   .artist-tags { margin: 0; gap: 8px; }
   .artist-tags li { font-size: 12px; letter-spacing: .12em; padding: 6px 10px; }
   .artist-actions { margin: 0; gap: 12px; }
-  .artist-button { flex: none; font-size: 13px; letter-spacing: .1em; padding: 14px 20px; }
+  .artist-button, .cta-button { flex: none; font-size: 13px; letter-spacing: .1em; padding: 14px 20px; }
   /* Sobre: título numa linha só; texto à esquerda e mosaico à direita. */
   .about.page-section { padding: 64px var(--hero-pad-desktop) 80px; }
   .about-title { margin-top: 24px; font-size: var(--about-title-size-desktop); white-space: nowrap; }
@@ -1200,31 +1199,51 @@ html:has(dialog[open]) { overflow: hidden; }
   /* ---- Filtro do mapa ----
      Preto e branco: grayscale(1) | Colorido normal: none
      (o contrast deixa as ruas um pouco mais marcadas; 1 = sem mudança) */
-  --map-filter: none;
+  --map-filter: grayscale(1) contrast(1.05);
 
-  /* ---- Proporção do mapa ----
-     No celular, segue a mesma proporção da foto do Sobre (4:3). */
-  --location-map-ratio-mobile: var(--about-image-ratio-mobile);
-  --location-map-ratio-desktop: 4 / 5;
+  /* ---- Proporção do mapa (largura / altura) ---- */
+  --location-map-ratio: 800 / 520;
+
+  /* ---- Nomes dos bairros, na fonte de destaque (cqw = % da largura) ---- */
+  --location-small-size-mobile: 14.5cqw;  /* "VILA BUARQUE /" */
+  --location-small-size-desktop: 8.7cqw;
+  --location-big-size: 19cqw;             /* "SANTA CECÍLIA" (igual nas duas telas) */
+
+  /* ---- Texto e endereço ---- */
+  --location-text-size-mobile: 15px;
+  --location-text-size-desktop: 16px;
+  --location-address-size-mobile: 26px;
+  --location-address-size-desktop: 32px;
 }
 
-/* Linha fina separando do Sobre, como entre Tatuadores e Sobre. */
-.location-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  padding-top: var(--section-space);
-  border-top: 1px solid color-mix(in srgb, var(--color-secondary) var(--section-line-opacity), transparent);
+/* Bloco escuro: etiqueta, nomes dos bairros gigantes, mapa em preto e branco,
+   texto e endereço grande. A largura do bloco serve de régua (cqw). */
+.location.page-section {
+  container-type: inline-size;
+  padding: 40px var(--hero-pad-mobile) 48px;
+  background: var(--lastro-escuro);
+  color: var(--color-primary);
 }
-.location-text { margin-bottom: var(--section-title-space); }
-/* No celular, o mapa ocupa a largura toda da tela. */
-.location-map {
-  margin-inline: calc(-1 * var(--page-padding));
-  aspect-ratio: var(--location-map-ratio-mobile);
-  background: color-mix(in srgb, var(--color-secondary) 8%, transparent);
+.location .section-heading { border-top-color: var(--color-primary); }
+.location-display {
+  margin: 16px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: var(--display-letter-spacing);
+  text-transform: uppercase;
 }
+.location-display > span { display: block; }
+.location-small { font-size: var(--location-small-size-mobile); line-height: 1.15; }
+.location-big { margin-left: -.02em; font-size: var(--location-big-size); line-height: .95; white-space: nowrap; }
+.location-body { margin-top: 24px; }
 /* O mapa fica "preso" às quatro bordas do bloco, então sempre o preenche,
    em qualquer navegador e tamanho de tela. */
-.location-map { position: relative; overflow: hidden; }
+.location-map {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--location-map-ratio);
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
 .location-map iframe {
   position: absolute;
   inset: 0;
@@ -1234,7 +1253,18 @@ html:has(dialog[open]) { overflow: hidden; }
   border: 0;
   filter: var(--map-filter);
 }
-.location-link { margin-top: 16px; justify-self: start; }
+.location-info { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+.location-text.rich-text { font-size: var(--location-text-size-mobile); line-height: 1.6; }
+.location-address {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--location-address-size-mobile);
+  line-height: 1.12;
+  letter-spacing: var(--display-letter-spacing);
+  text-transform: uppercase;
+}
+.location-info .cta-button { margin-top: 4px; }
 
 /* Link sublinhado (mesmo estilo do "Saiba mais"). */
 .text-link {
@@ -1252,19 +1282,24 @@ html:has(dialog[open]) { overflow: hidden; }
 .text-link:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 
 @media (min-width: 768px) {
-  /* Mapa à esquerda; título, texto e link à direita, centralizados na altura do mapa. */
-  .location-layout {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr auto auto auto 1fr;
-    grid-template-areas: "map ." "map title" "map text" "map link" "map .";
-    column-gap: var(--about-columns-gap);
+  /* Localização: mapa à esquerda; texto, endereço e botão à direita. */
+  .location.page-section { padding: 64px var(--hero-pad-desktop) 80px; }
+  .location-display { margin-top: 24px; }
+  .location-small { font-size: var(--location-small-size-desktop); line-height: .92; }
+  .location-big { line-height: .92; }
+  .location-body {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px;
+    align-items: start;
+    margin-top: 48px;
   }
-  .location-title { grid-area: title; }
-  .location-text { grid-area: text; margin-bottom: 0; }
-  .location-link { grid-area: link; }
-  .location-map { grid-area: map; margin-inline: 0; aspect-ratio: var(--location-map-ratio-desktop); }
-  /* Sem endereço (sem mapa), o texto ocupa uma coluna só, à esquerda. */
-  .location-no-map { grid-template-columns: minmax(0, 40em); grid-template-areas: "title" "text" "link"; grid-template-rows: auto auto auto; }
+  .location-info { margin-top: 0; gap: 16px; }
+  .location-text.rich-text { font-size: var(--location-text-size-desktop); }
+  .location-address { margin-top: 8px; font-size: var(--location-address-size-desktop); line-height: 1.1; }
+  .location-info .cta-button { align-self: flex-start; }
+  /* Sem endereço (sem mapa), o texto ocupa uma coluna só. */
+  .location-no-map { grid-template-columns: minmax(0, 40em); }
 }
 
 /* =====================================================================
