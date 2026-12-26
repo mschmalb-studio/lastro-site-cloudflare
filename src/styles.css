@@ -561,7 +561,7 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
 
 /* ---- Seção 2: tatuadores ---- */
 /* Ruído suave ("grão"), desenhado pelo próprio navegador: não é uma imagem
-   para baixar. Usado sobre o fundo claro dos tatuadores e sobre as fotos. */
+   para baixar. Usado sobre os fundos claros (tatuadores e F.A.Q.) e sobre as fotos. */
 :root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .artists.page-section {
   --section-pad-top: var(--artists-pad-top-mobile);
@@ -570,7 +570,12 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   background-color: var(--color-primary);
   color: var(--lastro-escuro);
 }
-.artists.page-section::before {
+/* REGRA: todo bloco de fundo claro leva o grão. Para um bloco claro novo,
+   basta acrescentar o seletor dele nas duas listas abaixo. */
+.artists.page-section,
+.faq.page-section { position: relative; }
+.artists.page-section::before,
+.faq.page-section::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -580,7 +585,8 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   mix-blend-mode: multiply;
   pointer-events: none;
 }
-.artists-heading, .artists-list { position: relative; }
+.artists-heading, .artists-list,
+.faq.page-section > * { position: relative; }
 /* Linha da etiqueta: "02 — TATUADORES" à esquerda e, no computador,
    "CONHEÇA QUEM FAZ" à direita. */
 .artists-heading, .section-heading {
