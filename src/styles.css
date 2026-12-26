@@ -1182,6 +1182,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .footer-instagram { display: inline-flex; align-items: center; gap: 10px; height: 1.45em; }
 .footer-instagram .footer-icon { display: block; width: var(--instagram-icon-size-mobile); height: var(--instagram-icon-size-mobile); }
 .footer-instagram-handle { display: none; }
+/* A linha "Redes" só existe no computador. */
+.footer-group-social { display: none; }
 .footer-icon { display: none; width: var(--footer-icon-size); height: var(--footer-icon-size); flex-shrink: 0; }
 /* WhatsApp no celular: nome e número na mesma linha, sem ícone. */
 .footer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
@@ -1224,6 +1226,13 @@ html:has(dialog[open]) { overflow: hidden; }
     line-height: 1.5;
   }
   .footer-col { gap: 24px; }
+  /* Duas linhas compartilhadas pelas colunas: "Horário" e "Redes" começam na
+     mesma altura. O WhatsApp ocupa as duas linhas. */
+  .footer-columns { grid-template-rows: auto auto; row-gap: 24px; }
+  .footer-col { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; }
+  .footer-col-people > .footer-group { grid-row: 1 / -1; align-self: start; }
+  .footer-group-social { display: flex; }
+  .footer-instagram-mobile { display: none; }
   .footer-col-contact, .footer-col-people { order: 0; }
   .footer-group { gap: 8px; }
   .footer-label { opacity: .7; letter-spacing: .16em; }
@@ -1662,6 +1671,7 @@ html:has(dialog[open]) { overflow: hidden; }
   /* Rodapé */
   .footer-columns { column-gap: 3.333vw; }
   .footer-col { gap: 1.667vw; }
+  .footer-columns { row-gap: 1.667vw; }
   .footer-group, .footer-contact-row { gap: .556vw; }
   .footer-hours { max-width: 25vw; }
   .footer-instagram, .footer-person { gap: .833vw; }
