@@ -635,7 +635,10 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   .artist-photo img { object-position: var(--artist-photo-position-desktop) !important; }
   .artist-extra { position: absolute; left: 0; top: 43.6cqw; display: flex; flex-direction: column; gap: 14px; }
   .artist-card:nth-child(even) .artist-extra { left: auto; right: 0; align-items: flex-end; }
-  .artist-tags { margin: 0; gap: 8px; }
+  /* As tags nunca passam por cima da foto: ocupam no máximo o espaço livre ao lado
+     dela (100% − foto de 52,9cqw − folga) e quebram em mais linhas se precisar,
+     como no iPad. Em telas largas continuam numa linha só. */
+  .artist-tags { margin: 0; gap: 8px; max-width: 44cqw; }
   .artist-tags li { font-size: 12px; letter-spacing: .12em; padding: 6px 10px; }
   .artist-actions { margin: 0; gap: 12px; }
   .artist-button, .cta-button { flex: none; font-size: 13px; letter-spacing: .1em; padding: 14px 20px; }
