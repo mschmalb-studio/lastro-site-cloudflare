@@ -70,14 +70,22 @@ export function Footer() {
             <div className="footer-contact-row">
               {email && <a className="footer-text" href={`mailto:${email}`}>{email}</a>}
               {phone && phoneHref && <a className="footer-text" href={phoneHref}>{phone}</a>}
-              {/* Computador: ícone pequeno + @lastrotattoo. Celular: só o ícone. */}
-              {instagram && <a className="footer-text footer-instagram" href={instagram} target="_blank" rel="noopener noreferrer"
+              {/* Celular: só o ícone, ao lado do e-mail. */}
+              {instagram && <a className="footer-text footer-instagram footer-instagram-mobile" href={instagram} target="_blank" rel="noopener noreferrer"
                 aria-label="Instagram do LASTRO" data-umami-event="Instagram do studio">
                 <InstagramIcon />
-                <span className="footer-instagram-handle" aria-hidden="true">{instagramHandle(instagram)}</span>
               </a>}
             </div>
           </div>
+          {/* Computador: linha "Redes" com ícone + @lastrotattoo, alinhada com "Horário". */}
+          {instagram && <div className="footer-group footer-group-social">
+            <h2 className="footer-label">{FOOTER_LABELS.social}</h2>
+            <a className="footer-text footer-instagram" href={instagram} target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram do LASTRO" data-umami-event="Instagram do studio">
+              <InstagramIcon />
+              <span className="footer-instagram-handle" aria-hidden="true">{instagramHandle(instagram)}</span>
+            </a>
+          </div>}
         </div>}
 
         {hasPeopleCol && <div className="footer-col footer-col-people">
