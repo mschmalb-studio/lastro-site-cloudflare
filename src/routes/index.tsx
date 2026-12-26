@@ -14,6 +14,7 @@ import {
   artistsQueryOptions,
   faqQueryOptions,
   locationQueryOptions,
+  mosaicQueryOptions,
   reviewsQueryOptions,
   seoQueryOptions,
   supportTextQueryOptions,
@@ -67,6 +68,7 @@ export const Route = createFileRoute("/")({
       queryClient.ensureQueryData(supportTextQueryOptions(REVIEWS_TEXT_TITLE)),
       queryClient.ensureQueryData(artistsQueryOptions),
       queryClient.ensureQueryData(aboutQueryOptions),
+      queryClient.ensureQueryData(mosaicQueryOptions),
       queryClient.ensureQueryData(locationQueryOptions),
       queryClient.ensureQueryData(reviewsQueryOptions),
       queryClient.ensureQueryData(faqQueryOptions),
@@ -117,7 +119,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  // Ordem das seções da página. As próximas (Localização, Avaliações, F.A.Q.) entram aqui.
+  // Ordem das seções da página.
   return <main>
     <Hero />
     <StudioIntro />
