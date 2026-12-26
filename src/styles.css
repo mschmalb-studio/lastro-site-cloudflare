@@ -1114,12 +1114,13 @@ html:has(dialog[open]) { overflow: hidden; }
   /* ---- Ícones ---- */
   --footer-icon-size: 22px;
 
-  /* ---- "LASTRO" cortado no fim ----
-     Tamanho em cqw (% da largura do conteúdo do footer). O corte mostra
-     cerca de três quartos da altura das letras (.71 = medida da Anton). */
+  /* ---- "LASTRO" inteiro no fim ----
+     Tamanho em cqw (% da largura do conteúdo do footer). A altura visível
+     termina exatamente no pé das letras, sem sobra embaixo
+     (.932 = base das letras da Anton, contando a curva do S e do O). */
   --footer-wordmark-size-mobile: 39cqw;
   --footer-wordmark-size-desktop: 31.25cqw;
-  --footer-wordmark-visible: .71em;
+  --footer-wordmark-visible: .932em;
 }
 
 .site-footer {
@@ -1187,7 +1188,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .footer-person { display: inline-flex; align-items: center; gap: 12px; }
 .footer-person-text { display: inline; }
 .footer-person-name { margin-right: .3em; }
-/* Faixa final: "© ..." (só no computador) e o "LASTRO" cortado. */
+/* Faixa final: "© ..." (só no computador) e o "LASTRO" inteiro. */
 .footer-bottom { margin-top: 36px; }
 .footer-legal { display: none; margin: 0; font-size: 12px; opacity: .7; white-space: nowrap; }
 .footer-wordmark {
