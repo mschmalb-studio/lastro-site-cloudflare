@@ -364,10 +364,11 @@ main section[id] {
   margin-left: -.015em;
   white-space: nowrap;
 }
-/* O par L+A recebe a classe .kern-la, para um ajuste fino caso um dia
-   seja preciso. Hoje ele está desligado: todas as letras seguem o mesmo
-   espaçamento (--display-letter-spacing, lá no painel de controle). */
-.kern-la { letter-spacing: inherit; }
+/* O par L+A recebe a classe .kern-la. A fonte Anton tem um ajuste próprio que
+   aproxima o L do A; o "inline-block" desliga esse ajuste em todos os navegadores,
+   então todas as letras seguem o mesmo espaçamento (--display-letter-spacing,
+   lá no painel de controle), inclusive no header. */
+.kern-la { display: inline-block; letter-spacing: inherit; }
 .hero-line {
   font-size: var(--hero-line-size-mobile);
   line-height: 1.08;
