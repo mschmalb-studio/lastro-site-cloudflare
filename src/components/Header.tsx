@@ -58,18 +58,28 @@ export function Header() {
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
 
-  // Observa o "LASTRO" do hero. Em páginas sem hero (como a 404), o header já
-  // começa mostrando o nome.
+  // Acompanha o "LASTRO" do hero pela rolagem. O elemento é procurado de novo a
+  // cada verificação, porque o React pode trocá-lo depois que a página carrega
+  // (era isso que fazia o header virar "LASTRO" logo de cara no celular).
+  // Em páginas sem hero (como a 404), o header já começa mostrando o nome.
   useEffect(() => {
-    const heroName = document.querySelector(".hero-main");
-    if (!heroName) { setPastHero(true); return; }
-    setPastHero(false);
-    const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 64;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry) setPastHero(!entry.isIntersecting && entry.boundingClientRect.top < headerHeight);
-    }, { rootMargin: `-${Math.round(headerHeight)}px 0px 0px 0px`, threshold: 0 });
-    observer.observe(heroName);
-    return () => observer.disconnect();
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const heroName = document.querySelector(".hero-main");
+      if (!heroName) { setPastHero(true); return; }
+      const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 64;
+      setPastHero(heroName.getBoundingClientRect().bottom <= headerHeight);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(check); };
+    check();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, [pathname]);
 
   useEffect(() => {
