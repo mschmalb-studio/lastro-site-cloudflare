@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, type ReactNode } from "react";
-import { useBrand } from "@/hooks/useBrand";
+import { useQuery } from "@tanstack/react-query";
+import { appleTouchIconQueryOptions, useBrand } from "@/hooks/useBrand";
 import { brandCssVariables, googleFontsUrl } from "@/lib/brand";
 
 const BrandContext = createContext<ReturnType<typeof useBrand> | null>(null);
@@ -7,6 +8,26 @@ const BrandContext = createContext<ReturnType<typeof useBrand> | null>(null);
 export function BrandProvider({ children }: { children: ReactNode }) {
   const value = useBrand();
   const { brand } = value;
+  const { data: appleIcon } = useQuery(appleTouchIconQueryOptions);
+
+  // Cor da barra do navegador no celular (= cor de destaque, a do header) e ícone
+  // da tela inicial do iPhone, com o fundo preenchido pela mesma cor.
+  useEffect(() => {
+    const ensure = (selector: string, create: () => HTMLElement) =>
+      document.head.querySelector<HTMLElement>(selector) ?? document.head.appendChild(create());
+    const meta = ensure('meta[name="theme-color"]', () => {
+      const element = document.createElement("meta");
+      element.setAttribute("name", "theme-color");
+      return element;
+    });
+    meta.setAttribute("content", brand.colorAccent);
+
+    const existing = document.head.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]');
+    if (!appleIcon) { existing?.remove(); return; }
+    const link = existing ?? document.head.appendChild(Object.assign(document.createElement("link"), { rel: "apple-touch-icon" }));
+    const params = new URLSearchParams({ w: "180", h: "180", fit: "fill", pad: "28", fm: "png", bg: brand.colorAccent.replace("#", "") });
+    link.href = `${appleIcon}?${params.toString()}`;
+  }, [brand.colorAccent, appleIcon]);
 
   useEffect(() => {
     // As cores e fontes já chegam no <head> (__root.tsx). Aqui elas só são
