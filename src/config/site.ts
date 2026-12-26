@@ -157,6 +157,11 @@ export const SEO_DESCRIPTION_TEXT_TITLE = "SEO Descrição para Google";
 // Deixe "" para usar o favicon das configurações de marca.
 export const FAVICON_ASSET_TITLE = "Icon LASTRO Star W";
 
+// Título exato da imagem do Banco de Recursos usada como ícone ao salvar o site
+// na tela inicial do iPhone. O fundo é preenchido com a cor de destaque da marca.
+// Deixe "" para não usar.
+export const APPLE_TOUCH_ICON_ASSET_TITLE = "Icon LASTRO Star B";
+
 export const SEO_SHARE_IMAGE_TITLE = "Imagem de compartilhamento Site";
 
 
