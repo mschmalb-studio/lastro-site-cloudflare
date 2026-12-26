@@ -759,36 +759,32 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
 /* =====================================================================
    JANELA "SAIBA MAIS" DOS TATUADORES E FOTO AMPLIADA
 
+   A janela ocupa a tela inteira, com fundo escuro e letras claras, como
+   uma página de perfil. Abre e fecha na hora, sem animação.
+
    PAINEL DE CONTROLE DA JANELA
    Mude só o valor (o que vem depois dos dois pontos), nunca o nome que
    começa com "--".
    ===================================================================== */
 :root {
-  /* ---- Tamanho da janela no computador ---- */
-  --modal-max-width: 960px;
-  --modal-padding-mobile: 20px;
-  --modal-padding-desktop: 48px;
+  /* ---- Texto "Sobre" ---- */
+  --modal-bio-size-mobile: 18px;
+  --modal-bio-size-desktop: 24px;
+  --modal-bio-max-width: 34em;
 
-  /* ---- Fundo atrás da janela: escurecimento (0% a 100%) e desfoque ---- */
-  --modal-backdrop-opacity: 70%;
-  --modal-backdrop-blur: 6px;
-
-  /* ---- Galeria de trabalhos: número de colunas ---- */
+  /* ---- Mosaico de trabalhos: colunas e formato de cada foto ---- */
   --gallery-columns-mobile: 2;
-  --gallery-columns-desktop: 4;
-  --gallery-gap: 8px;
+  --gallery-columns-desktop: 3;
+  --gallery-ratio: 1 / 1;
 
-  /* ---- Foto ampliada: escurecimento do fundo ---- */
-  --lightbox-backdrop-opacity: 94%;
+  /* ---- Contador da foto ampliada ("03 / 12") ---- */
+  --lightbox-counter-size: 32px;
 }
 
 /* A página atrás não rola enquanto uma janela está aberta. */
 html:has(dialog[open]) { overflow: hidden; }
 
-/* A janela ocupa a tela toda e ela mesma faz o escurecimento e o desfoque do que
-   fica atrás. (O "::backdrop" do navegador não lê as variáveis do painel em
-   versões do Safari do iPhone e do iPad, e o fundo ficava sem sombra.) */
-.artist-modal {
+.artist-modal, .lightbox {
   margin: 0;
   padding: 0;
   border: 0;
@@ -797,82 +793,111 @@ html:has(dialog[open]) { overflow: hidden; }
   max-width: none;
   height: 100%;
   max-height: none;
-  /* Escurecimento em preto, que funciona em qualquer versão do Safari. */
-  background: rgb(0 0 0 / var(--modal-backdrop-opacity));
-  -webkit-backdrop-filter: blur(var(--modal-backdrop-blur));
-  backdrop-filter: blur(var(--modal-backdrop-blur));
+  background: var(--lastro-escuro);
   color: var(--color-primary);
-  overflow-y: auto;
-  overscroll-behavior: contain;
 }
-.artist-modal::backdrop { background: transparent; }
-/* Navegadores atuais: o escurecimento usa a cor escura da paleta. */
-@supports (background: color-mix(in srgb, red 50%, transparent)) {
-  .artist-modal { background: color-mix(in srgb, var(--color-secondary) var(--modal-backdrop-opacity), transparent); }
-}
-.artist-modal[open] { display: flex; flex-direction: column; }
-/* Painel em modo invertido: fundo escuro (secundária), texto claro (primária). */
+.artist-modal::backdrop, .lightbox::backdrop { background: var(--lastro-escuro); }
+.artist-modal { overflow-y: auto; overscroll-behavior: contain; }
+.artist-modal[open] { display: block; }
+/* A largura do painel serve de régua (cqw) para o nome gigante. */
 .artist-modal-panel {
-  position: relative;
-  flex: 1 0 auto;
-  width: 100%;
-  padding: 12px var(--modal-padding-mobile) 48px;
-  background: var(--color-secondary);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0 var(--hero-pad-mobile);
 }
-.artist-modal-close, .lightbox-close, .lightbox-nav {
+/* Barra do topo: "LASTROTATTOO" à esquerda e o X à direita. Ela acompanha a
+   rolagem, para o X estar sempre à mão. */
+.artist-modal-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  order: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  margin: 0 calc(-1 * var(--hero-pad-mobile));
+  padding: 0 var(--hero-pad-mobile);
+  background: var(--lastro-escuro);
+}
+.artist-modal-top .section-label { margin: 0; }
+.modal-x, .lightbox-close, .lightbox-nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
+  padding: 10px;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: inherit;
   cursor: pointer;
 }
-/* O X acompanha a rolagem, sempre visível no canto da janela. */
-.artist-modal-close {
-  position: sticky;
-  top: 12px;
-  z-index: 1;
-  margin: 0 -12px 16px auto;
-  background: var(--color-secondary);
+.modal-x { margin-right: -10px; }
+.modal-x svg, .lightbox-close svg, .lightbox-nav svg { width: 100%; height: 100%; display: block; }
+.modal-x:focus-visible, .lightbox button:focus-visible, .gallery-thumb:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
+/* Nome gigante, na mesma medida da seção de tatuadores. */
 .artist-modal-name {
-  margin: 0;
-  font-family: var(--font-subheading);
-  font-weight: 600;
-  font-size: var(--section-title-size);
-  line-height: 1.1;
-}
-.artist-modal-bio { margin-top: 24px; max-width: 40em; }
-.artist-modal-gallery {
-  margin-top: 40px;
-  padding-top: 32px;
-  border-top: 1px solid color-mix(in srgb, var(--color-primary) var(--section-line-opacity), transparent);
-}
-.artist-modal-label {
-  margin: 0 0 16px;
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .14em;
+  order: 1;
+  margin: 8px 0 0 -.02em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: var(--display-letter-spacing);
   text-transform: uppercase;
-  opacity: .7;
+  white-space: nowrap;
 }
+.artist-modal-name > span { display: block; }
+.artist-modal-name .artist-first { font-size: var(--artist-first-size-mobile); line-height: .9; }
+.artist-modal-name .artist-last { font-size: var(--artist-last-size-mobile); line-height: .92; }
+/* Botões. No celular ficam presos no rodapé da tela enquanto a pessoa rola;
+   no computador, logo abaixo do nome. */
+.artist-modal-actions {
+  order: 10;
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  margin: 40px calc(-1 * var(--hero-pad-mobile)) 0;
+  padding: 12px var(--hero-pad-mobile);
+  background: var(--lastro-escuro);
+}
+.artist-modal-actions .artist-button-more { background: var(--color-primary); color: var(--lastro-escuro); }
+/* Blocos "Sobre" e "Trabalhos": linha clara em cima e etiqueta pequena. */
+.artist-modal-block {
+  order: 3;
+  margin-top: 40px;
+  border-top: 2px solid var(--color-primary);
+  padding-top: 10px;
+}
+.artist-modal-gallery { order: 4; }
+.artist-modal-block > .section-label { margin: 0 0 16px; }
+.artist-modal-bio.rich-text {
+  max-width: var(--modal-bio-max-width);
+  font-size: var(--modal-bio-size-mobile);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.artist-modal .artist-tags { margin-top: 20px; }
+.artist-modal .artist-tags li { border-color: var(--color-primary); }
+/* Mosaico de trabalhos, colorido e sem espaço entre as fotos. */
 .gallery-grid {
   list-style: none;
-  margin: 0;
+  margin: 0 calc(-1 * var(--hero-pad-mobile));
   padding: 0;
   display: grid;
   grid-template-columns: repeat(var(--gallery-columns-mobile), minmax(0, 1fr));
-  gap: var(--gallery-gap);
 }
 .gallery-thumb {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: var(--gallery-ratio);
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -880,17 +905,10 @@ html:has(dialog[open]) { overflow: hidden; }
   cursor: zoom-in;
   background: color-mix(in srgb, var(--color-primary) 8%, transparent);
 }
-.gallery-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .2s; }
-.gallery-thumb:hover img { opacity: .85; }
-.gallery-thumb:focus-visible { outline: 1px solid var(--color-primary); outline-offset: 3px; }
+.gallery-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* Botões: cantos retos; o principal usa a cor de destaque. */
-.artist-modal-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 40px;
-}
+/* Botões genéricos (usados também nas Avaliações): cantos retos; o
+   principal usa a cor de destaque. */
 .button {
   display: inline-flex;
   align-items: center;
@@ -909,27 +927,14 @@ html:has(dialog[open]) { overflow: hidden; }
 .button-primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-secondary); }
 .button-outline { background: transparent; color: inherit; }
 .button:hover { opacity: .88; }
-.button:focus-visible, .artist-modal-close:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+.button:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 .button-icon { width: 20px; height: 20px; flex-shrink: 0; }
 
-/* ---- Foto ampliada ---- */
-.lightbox {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  /* O escurecimento fica na própria janela da foto (mesmo motivo da janela acima). */
-  background: rgb(0 0 0 / var(--lightbox-backdrop-opacity));
-  color: var(--color-primary);
-  overflow: hidden;
-}
-.lightbox::backdrop { background: transparent; }
+/* ---- Foto ampliada: tela escura, contador e setas ---- */
+.lightbox { overflow: hidden; }
 .lightbox-stage {
   position: absolute;
-  inset: 56px 0;
+  inset: 72px 0 72px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -942,40 +947,51 @@ html:has(dialog[open]) { overflow: hidden; }
   object-fit: contain;
   user-select: none;
 }
-.lightbox-close { position: absolute; top: 6px; right: 6px; }
-.lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); }
-.lightbox-prev { left: 4px; }
-.lightbox-next { right: 4px; }
 .lightbox-counter {
   position: absolute;
-  bottom: 16px;
-  left: 0;
-  right: 0;
+  top: 12px;
+  left: var(--hero-pad-mobile);
   margin: 0;
-  text-align: center;
-  font-family: var(--font-body);
-  font-size: 12px;
-  letter-spacing: .14em;
+  font-family: var(--font-display);
+  font-size: var(--lightbox-counter-size);
+  letter-spacing: var(--display-letter-spacing);
+  line-height: 1.2;
 }
-.lightbox button:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+.lightbox-close { position: absolute; top: 6px; right: calc(var(--hero-pad-mobile) - 10px); }
+.lightbox-nav { position: absolute; bottom: 12px; width: 56px; height: 56px; }
+.lightbox-prev { left: calc(var(--hero-pad-mobile) - 10px); }
+.lightbox-next { right: calc(var(--hero-pad-mobile) - 10px); }
 
 @media (min-width: 768px) {
-  /* No computador, o painel fica centralizado; o resto da tela mostra o fundo escurecido. */
-  .artist-modal { padding: 32px; }
-  .artist-modal-panel {
-    flex: 0 0 auto;
-    width: min(var(--modal-max-width), 100%);
-    margin: auto;
-    padding: 16px var(--modal-padding-desktop) 48px;
-    border: 1px solid color-mix(in srgb, var(--color-primary) var(--section-line-opacity), transparent);
+  .artist-modal-panel { padding: 0 var(--hero-pad-desktop) 64px; }
+  .artist-modal-top { margin: 0 calc(-1 * var(--hero-pad-desktop)); padding: 0 var(--hero-pad-desktop); }
+  .artist-modal-name .artist-first { font-size: var(--artist-first-size-desktop); }
+  .artist-modal-name .artist-last { font-size: var(--artist-last-size-desktop); }
+  .artist-modal-actions {
+    order: 2;
+    position: static;
+    gap: 12px;
+    margin: 28px 0 0;
+    padding: 0;
   }
-  .artist-modal-close { top: 16px; margin-right: calc(-1 * var(--modal-padding-desktop) + 16px); margin-bottom: 4px; }
-  .gallery-grid { grid-template-columns: repeat(var(--gallery-columns-desktop), minmax(0, 1fr)); }
-  .artist-modal-actions { flex-direction: row; }
-  .lightbox-stage { inset: 64px 72px; padding: 0; }
-  .lightbox-prev { left: 12px; }
-  .lightbox-next { right: 12px; }
-  .lightbox-close { top: 12px; right: 12px; }
+  .artist-modal-actions .artist-button { flex: none; font-size: 13px; letter-spacing: .1em; padding: 14px 20px; }
+  /* "Sobre": etiqueta numa coluna à esquerda e texto à direita, como no bloco 1. */
+  .artist-modal-block { margin-top: 64px; padding-top: 12px; }
+  .artist-modal-about {
+    display: grid;
+    grid-template-columns: var(--intro-label-width) minmax(0, 1fr);
+    gap: 32px;
+  }
+  .artist-modal-about > .section-label { margin: 6px 0 0; }
+  .artist-modal-bio.rich-text { font-size: var(--modal-bio-size-desktop); line-height: 1.3; }
+  .artist-modal .artist-tags li { font-size: 12px; letter-spacing: .12em; padding: 6px 10px; }
+  .gallery-grid { margin: 0; grid-template-columns: repeat(var(--gallery-columns-desktop), minmax(0, 1fr)); }
+  .lightbox-stage { inset: 80px 96px; padding: 0; }
+  .lightbox-counter { top: 16px; left: var(--hero-pad-desktop); }
+  .lightbox-close { top: 12px; right: calc(var(--hero-pad-desktop) - 10px); }
+  .lightbox-nav { bottom: auto; top: 50%; transform: translateY(-50%); }
+  .lightbox-prev { left: calc(var(--hero-pad-desktop) - 10px); }
+  .lightbox-next { right: calc(var(--hero-pad-desktop) - 10px); }
 }
 
 /* =====================================================================
