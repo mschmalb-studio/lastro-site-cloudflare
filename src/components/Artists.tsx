@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ARTIST_HASH_PREFIX, ARTIST_LABELS, SECTION_LABELS, budgetMessage } from "@/config/site";
 import { whatsappMessageHref } from "@/lib/whatsapp";
+import { splitName } from "@/lib/display";
 import { useArtists, type Artist } from "@/hooks/useHomeSections";
 import { imagePosition, imageSrc } from "@/lib/image";
 import { ArtistModal } from "@/components/ArtistModal";
@@ -10,12 +11,6 @@ const CARD_IMAGE_WIDTH = 1400;
 
 // Identificador do perfil no endereço: o slug do Sanity (ou o id, se faltar o slug).
 const artistKey = (artist: Artist) => artist.slug?.trim() || artist._id;
-
-// Nome em duas linhas: o primeiro nome grande e o resto (sobrenome) menor.
-function splitName(name: string) {
-  const [first = "", ...rest] = name.split(/\s+/);
-  return { first, last: rest.join(" ") };
-}
 
 function ArtistCard({ artist, onOpen }: { artist: Artist; onOpen: () => void }) {
   const photo = artist.profileImage;

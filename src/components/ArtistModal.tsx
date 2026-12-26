@@ -1,15 +1,26 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { PortableText } from "@portabletext/react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { ARTIST_LABELS, budgetMessage } from "@/config/site";
 import type { Artist, GalleryImage } from "@/hooks/useHomeSections";
 import { imagePosition, imageSrc } from "@/lib/image";
 import { whatsappMessageHref } from "@/lib/whatsapp";
-import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
+import { splitName } from "@/lib/display";
 
-// Larguras máximas pedidas ao Sanity: miniatura da galeria e foto ampliada.
-const THUMB_WIDTH = 600;
+// Larguras máximas pedidas ao Sanity: miniatura do mosaico e foto ampliada.
+const THUMB_WIDTH = 900;
 const FULL_WIDTH = 2000;
+
+// Ícones no mesmo traço grosso da seta do hero.
+function XIcon() {
+  return <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="16" aria-hidden="true">
+    <path d="M12 12 L88 88 M88 12 L12 88" />
+  </svg>;
+}
+function Chevron({ direction }: { direction: "left" | "right" }) {
+  return <svg viewBox="0 0 84 120" fill="none" stroke="currentColor" strokeWidth="20" aria-hidden="true">
+    <path d={direction === "left" ? "M66 10 L14 60 L66 110" : "M18 10 L70 60 L18 110"} />
+  </svg>;
+}
 
 // Abre um <dialog> como janela modal: o navegador cuida de prender o foco,
 // de deixar o resto da página inativo e de fechar com a tecla Esc.
@@ -24,7 +35,7 @@ function useModalDialog(open: boolean) {
   return ref;
 }
 
-// ---------- Foto ampliada (estilo Instagram) ----------
+// ---------- Foto ampliada ----------
 function Lightbox({ images, index, onChange, onClose }: {
   images: GalleryImage[];
   index: number | null;
@@ -57,25 +68,25 @@ function Lightbox({ images, index, onChange, onClose }: {
     if (Math.abs(distance) > 50) go(distance < 0 ? 1 : -1);
   };
 
+  // Contador com dois dígitos: "03 / 12".
+  const pad = (value: number) => String(value).padStart(2, "0");
+
   return <dialog ref={ref} className="lightbox" aria-label="Foto ampliada"
-    onCancel={(event) => { event.preventDefault(); onClose(); }}
-    onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    onCancel={(event) => { event.preventDefault(); onClose(); }}>
     {current && src && <div className="lightbox-stage" onPointerDown={onPointerDown} onPointerUp={onPointerUp}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <img src={src} alt={current.alt ?? ""} draggable={false} />
     </div>}
-    <button type="button" className="lightbox-close" aria-label="Fechar foto" onClick={onClose}>
-      <X size={28} aria-hidden="true" />
-    </button>
+    {index !== null && total > 1 && <p className="lightbox-counter" aria-live="polite">{pad(index + 1)} / {pad(total)}</p>}
+    <button type="button" className="lightbox-close" aria-label="Fechar foto" onClick={onClose}><XIcon /></button>
     {total > 1 && <>
       <button type="button" className="lightbox-nav lightbox-prev" aria-label="Foto anterior" onClick={() => go(-1)}>
-        <ChevronLeft size={32} aria-hidden="true" />
+        <Chevron direction="left" />
       </button>
       <button type="button" className="lightbox-nav lightbox-next" aria-label="Próxima foto" onClick={() => go(1)}>
-        <ChevronRight size={32} aria-hidden="true" />
+        <Chevron direction="right" />
       </button>
     </>}
-    {index !== null && total > 1 && <p className="lightbox-counter" aria-live="polite">{index + 1} / {total}</p>}
   </dialog>;
 }
 
@@ -84,15 +95,19 @@ export function ArtistModal({ artist, onClose }: { artist: Artist | null; onClos
   const ref = useModalDialog(artist !== null);
   const [photoIndex, setPhotoIndex] = useState<number | null>(null);
 
-  // Ao trocar de tatuador (ou fechar), a foto ampliada é fechada.
-  useEffect(() => { setPhotoIndex(null); }, [artist?._id]);
+  // Ao trocar de tatuador (ou fechar), a foto ampliada é fechada e a janela volta ao topo.
+  useEffect(() => {
+    setPhotoIndex(null);
+    ref.current?.scrollTo({ top: 0 });
+  }, [artist?._id, ref]);
 
   const name = artist?.name?.trim() || null;
-  const firstName = name?.split(/\s+/)[0] ?? "";
+  const { first, last } = splitName(name ?? "");
   const bio = artist?.bio ?? null;
   const hasBio = Array.isArray(bio) ? bio.length > 0 : !!bio;
+  const styles = (artist?.specialties ?? []).filter((style) => !!style?.trim());
   const gallery = (artist?.portfolioGallery ?? []).filter((image) => !!image?.url);
-  const budgetHref = artist?.whatsapp ? whatsappMessageHref(artist.whatsapp.trim(), budgetMessage(firstName)) : null;
+  const budgetHref = artist?.whatsapp?.trim() ? whatsappMessageHref(artist.whatsapp.trim(), budgetMessage(first)) : null;
   const instagram = artist?.instagram?.trim() || null;
 
   return <dialog ref={ref} className="artist-modal" aria-labelledby="artist-modal-title"
@@ -100,18 +115,41 @@ export function ArtistModal({ artist, onClose }: { artist: Artist | null; onClos
       event.preventDefault();
       // Com a foto ampliada aberta, a tecla Esc fecha só a foto.
       if (photoIndex === null) onClose();
-    }}
-    onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    }}>
     {artist && <div className="artist-modal-panel">
-      <button type="button" className="artist-modal-close" aria-label="Fechar" onClick={onClose}>
-        <X size={28} aria-hidden="true" />
-      </button>
+      <div className="artist-modal-top">
+        <p className="section-label">{ARTIST_LABELS.modalTop}</p>
+        <button type="button" className="modal-x" aria-label="Fechar" onClick={onClose}><XIcon /></button>
+      </div>
 
-      {name && <h2 id="artist-modal-title" className="artist-modal-name">{name}</h2>}
-      {hasBio && bio && <div className="artist-modal-bio rich-text"><PortableText value={bio} /></div>}
+      {name && <h2 id="artist-modal-title" className="artist-modal-name" aria-label={name}>
+        <span className="artist-first" aria-hidden="true">{first}</span>
+        {last && <span className="artist-last" aria-hidden="true">{last}</span>}
+      </h2>}
 
-      {gallery.length > 0 && <div className="artist-modal-gallery">
-        <h3 className="artist-modal-label">{ARTIST_LABELS.gallery}</h3>
+      {(budgetHref || instagram) && <div className="artist-modal-actions">
+        {budgetHref && <a className="artist-button artist-button-budget" href={budgetHref} target="_blank" rel="noopener noreferrer"
+          data-umami-event="Peça um orçamento" data-umami-event-tatuador={name ?? undefined}>
+          {ARTIST_LABELS.budget}
+        </a>}
+        {instagram && <a className="artist-button artist-button-more" href={instagram} target="_blank" rel="noopener noreferrer"
+          data-umami-event="Instagram do tatuador" data-umami-event-tatuador={name ?? undefined}>
+          {ARTIST_LABELS.instagram}
+        </a>}
+      </div>}
+
+      {(hasBio || styles.length > 0) && <section className="artist-modal-block artist-modal-about">
+        <h3 className="section-label">{ARTIST_LABELS.about}</h3>
+        <div>
+          {hasBio && bio && <div className="artist-modal-bio rich-text"><PortableText value={bio} /></div>}
+          {styles.length > 0 && <ul className="artist-tags" aria-label={ARTIST_LABELS.styles}>
+            {styles.map((style) => <li key={style}>{style}</li>)}
+          </ul>}
+        </div>
+      </section>}
+
+      {gallery.length > 0 && <section className="artist-modal-block artist-modal-gallery">
+        <h3 className="section-label">{ARTIST_LABELS.gallery}</h3>
         <ul className="gallery-grid">
           {gallery.map((image, index) => {
             const src = imageSrc(image, THUMB_WIDTH);
@@ -124,18 +162,7 @@ export function ArtistModal({ artist, onClose }: { artist: Artist | null; onClos
             </li>;
           })}
         </ul>
-      </div>}
-
-      {(budgetHref || instagram) && <div className="artist-modal-actions">
-        {budgetHref && <a className="button button-primary" href={budgetHref} target="_blank" rel="noopener noreferrer"
-          data-umami-event="Peça um orçamento" data-umami-event-tatuador={name ?? undefined}>
-          <WhatsAppIcon className="button-icon" />{ARTIST_LABELS.budget}
-        </a>}
-        {instagram && <a className="button button-outline" href={instagram} target="_blank" rel="noopener noreferrer"
-          data-umami-event="Instagram do tatuador" data-umami-event-tatuador={name ?? undefined}>
-          <InstagramIcon className="button-icon" />{ARTIST_LABELS.instagram}
-        </a>}
-      </div>}
+      </section>}
     </div>}
 
     <Lightbox images={gallery} index={photoIndex} onChange={setPhotoIndex} onClose={() => setPhotoIndex(null)} />
