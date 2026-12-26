@@ -11,6 +11,13 @@ export const NAV_ITEMS = [
 // Deixe vazio ("") para voltar a mostrar o ícone.
 export const HEADER_WORDMARK = "LASTRO";
 
+// Fonte de destaque dos títulos gigantes (nome no Google Fonts). Se trocar,
+// troque também o nome em --font-display, no início do styles.css.
+export const DISPLAY_FONT = "Anton";
+
+// Nome lido pelos leitores de tela nos ícones do Instagram do studio.
+export const INSTAGRAM_LABEL = "Instagram do LASTRO";
+
 // Texto de boas-vindas do header. Ele aparece no topo da página, junto do
 // "LASTRO" gigante do hero; quando o "LASTRO" do hero passa por baixo do header,
 // a boas-vindas sobe e dá lugar ao nome. Deixe vazio ("") para mostrar só o nome.
