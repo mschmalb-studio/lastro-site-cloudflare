@@ -1,9 +1,9 @@
 import { PortableText } from "@portabletext/react";
 import { FOOTER_LABELS, HEADER_WORDMARK, budgetMessage } from "@/config/site";
 import { useFooter } from "@/hooks/useFooter";
-import { InstagramLink, WhatsAppIcon } from "@/components/icons";
+import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 import { formatPhone, whatsappDigits, whatsappMessageHref } from "@/lib/whatsapp";
-import { display } from "@/lib/display";
+import { display, instagramHandle } from "@/lib/display";
 
 
 export function Footer() {
@@ -70,7 +70,12 @@ export function Footer() {
             <div className="footer-contact-row">
               {email && <a className="footer-text" href={`mailto:${email}`}>{email}</a>}
               {phone && phoneHref && <a className="footer-text" href={phoneHref}>{phone}</a>}
-              {instagram && <InstagramLink href={instagram} event="Instagram do studio" />}
+              {/* Computador: ícone pequeno + @lastrotattoo. Celular: só o ícone. */}
+              {instagram && <a className="footer-text footer-instagram" href={instagram} target="_blank" rel="noopener noreferrer"
+                aria-label="Instagram do LASTRO" data-umami-event="Instagram do studio">
+                <InstagramIcon />
+                <span className="footer-instagram-handle" aria-hidden="true">{instagramHandle(instagram)}</span>
+              </a>}
             </div>
           </div>
         </div>}
