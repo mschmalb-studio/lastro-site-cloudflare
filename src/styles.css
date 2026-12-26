@@ -1543,3 +1543,116 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (min-width: 768px) {
   .artist-card:nth-child(even) .artist-photo img { object-position: right top !important; }
 }
+
+/* =====================================================================
+   TELAS GRANDES (acima de 1440px)
+
+   Os títulos gigantes crescem junto com a tela, mas os textos pequenos,
+   tags, botões e o conteúdo do rodapé tinham tamanho fixo (e o rodapé
+   tinha largura máxima de 1280px). Em monitores grandes isso deixava tudo
+   "minúsculo" perto dos títulos. Aqui, a partir de 1441px, tudo passa a
+   crescer na mesma proporção do layout de 1440px (1vw = 14,4px nessa tela).
+   ===================================================================== */
+@media (min-width: 1441px) {
+  :root {
+    --header-height: 4.444vw;
+    --header-icon-height: 2.222vw;
+    --menu-espaco: 1.667vw;
+    --hero-pad-desktop: 2.222vw;
+    --hero-info-size-desktop: .972vw;
+    --hero-info-gap-desktop: 3.889vw;
+    --page-max-width: 88.889vw;
+    --page-padding-desktop: 2.222vw;
+    --body-text-size: 1.042vw;
+    --section-title-size-desktop: 2.778vw;
+    --section-title-space: 2.778vw;
+    --section-space-desktop: 8.333vw;
+    --intro-text-size-desktop: 2.778vw;
+    --intro-label-width: 16.667vw;
+    --artists-pad-top-desktop: 4.444vw;
+    --artists-gap-desktop: 3.889vw;
+    --about-text-size-desktop: 1.181vw;
+    --modal-bio-size-desktop: 1.667vw;
+    --lightbox-counter-size: 2.222vw;
+    --instagram-icon-size-desktop: 3.056vw;
+    --location-text-size-desktop: 1.111vw;
+    --location-address-size-desktop: 2.222vw;
+    --reviews-text-size: 1.042vw;
+    --reviews-side-width: 37.5vw;
+    --faq-question-size-desktop: 1.319vw;
+    --faq-answer-size: 1.042vw;
+    --footer-verbete-size-desktop: 1.042vw;
+    --footer-text-size-desktop: 1.042vw;
+    --footer-label-size: .764vw;
+    --footer-padding-top-desktop: 5vw;
+    --footer-gap: 2.778vw;
+    --footer-max-width: 88.889vw;
+    --footer-icon-size: 1.528vw;
+  }
+
+  /* Header e hero */
+  .desktop-nav { gap: 3.056vw; }
+  .header-link { font-size: .833vw; }
+  .header-wordmark { font-size: 2.778vw; }
+  .hero { padding-bottom: 2.5vw; }
+  .hero-info { gap: 1.667vw; }
+
+  /* Etiquetas ("01 — O STUDIO" etc.) */
+  .intro-label, .section-label { font-size: .833vw; margin-top: .417vw; }
+  .intro.page-section { gap: 2.222vw; padding: 5vw var(--hero-pad-desktop) 5.556vw; }
+  .artists-heading, .section-heading { padding-top: .833vw; }
+
+  /* Tatuadores: tags e botões */
+  .artists.page-section { padding-bottom: 3.333vw; }
+  .artist-card:first-child { margin-top: 2.778vw; }
+  .artist-extra { gap: .972vw; }
+  .artist-tags { gap: .556vw; }
+  .artist-tags li,
+  .artist-modal .artist-tags li { font-size: .833vw; padding: .417vw .694vw; }
+  .artist-actions { gap: .833vw; }
+  .artist-button, .cta-button,
+  .artist-modal-actions .artist-button { font-size: .903vw; padding: .972vw 1.389vw; }
+
+  /* Sob medida */
+  .about.page-section { --section-pad-top: 4.444vw; padding-bottom: 5.556vw; }
+  .about-title { margin-top: 1.667vw; }
+  .about-body { gap: 3.333vw; margin-top: 3.333vw; }
+  .about-side { gap: 2.222vw; }
+
+  /* Janela do tatuador */
+  .artist-modal-panel { padding-bottom: 4.444vw; }
+  .artist-modal-actions { gap: .833vw; margin-top: 1.944vw; }
+  .artist-modal-block { margin-top: 4.444vw; padding-top: .833vw; }
+  .artist-modal-about { gap: 2.222vw; }
+
+  /* Localização */
+  .location.page-section { --section-pad-top: 4.444vw; padding-bottom: 5.556vw; }
+  .location-display { margin-top: 1.667vw; }
+  .location-body { gap: 3.333vw; margin-top: 3.333vw; }
+  .location-info { gap: 1.111vw; }
+  .location-address { margin-top: .556vw; }
+
+  /* Avaliações */
+  .reviews.page-section { --section-pad-top: 3.333vw; gap: 2.778vw; padding-bottom: 5.556vw; }
+  .reviews-title { font-size: min(var(--reviews-title-size-desktop), calc((100cqw - var(--reviews-side-width) - 2.778vw) / 4.15)); }
+  .reviews-text p { margin-bottom: .833vw; }
+  .reviews-actions { gap: .833vw; }
+
+  /* F.A.Q. */
+  .faq.page-section { --section-pad-top: 4.444vw; padding-bottom: 5.556vw; }
+  .faq-title { margin-top: 1.667vw; }
+  .faq-columns { column-gap: 3.333vw; margin-top: 3.333vw; }
+  .faq-question { gap: 1.389vw; padding: 1.389vw 0; }
+  .faq-answer.rich-text { padding-bottom: 1.389vw; }
+  .faq-note { margin-top: 1.944vw; font-size: 1.042vw; }
+
+  /* Rodapé */
+  .footer-columns { column-gap: 3.333vw; }
+  .footer-col { gap: 1.667vw; }
+  .footer-group, .footer-contact-row { gap: .556vw; }
+  .footer-hours { max-width: 25vw; }
+  .footer-instagram, .footer-person { gap: .833vw; }
+  .footer-list { gap: .694vw; }
+  .footer-bottom { gap: 2.222vw; }
+  .footer-legal { font-size: .833vw; }
+}
