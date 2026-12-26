@@ -1,35 +1,16 @@
 /*
- * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ * Estilos do site. O Tailwind fica só como base (zera os estilos do navegador e
+ * oferece utilitários como sr-only); todo o visual está escrito aqui embaixo.
+ * Fontes da web não entram por @import: são carregadas por <link> no
+ * src/routes/__root.tsx.
  */
 @import "tailwindcss" source(none);
 @source "../src";
-@import "tw-animate-css";
-
-@custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * Cores e fontes da marca: valores padrão. O BrandProvider troca pelos valores
+ * cadastrados no Sanity (configurações de marca) assim que a página carrega.
  */
-
-/* Tokens públicos atualizados pelo BrandProvider, sem substituição inline. */
 @theme {
   --color-primary: #111111;
   --color-secondary: #F9F9F8;
@@ -39,124 +20,11 @@
   --font-body: system-ui, sans-serif;
 }
 
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-}
-
 :root {
   --heading-weight: 800;
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
-
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
   body {
     background-color: var(--color-primary);
     color: var(--color-secondary);
@@ -167,9 +35,9 @@
 /* =====================================================================
    FONTE DE DESTAQUE (Anton)
 
-   Usada só nos títulos gigantes do LASTRO. Ela é carregada do Google Fonts
-   por um link no src/routes/__root.tsx (procure "Anton" lá). As fontes
-   normais de títulos e textos continuam vindo do Sanity.
+   Usada só nos títulos gigantes. Ela é carregada do Google Fonts pelo nome
+   em DISPLAY_FONT (src/config/site.ts). Se trocar a fonte, troque o nome nos
+   dois lugares. As fontes normais de títulos e textos vêm do Sanity.
    ===================================================================== */
 
 /* =====================================================================
@@ -212,7 +80,6 @@
   --lastro-escuro: var(--color-secondary);
 
   /* ---- Outros ---- */
-  --radius: 0;
   --header-height: 56px;
   --header-icon-height: 28px;
 
@@ -449,19 +316,9 @@ main section[id] {
   --section-space-mobile: 72px;
   --section-space-desktop: 120px;
 
-  /* ---- Largura e margens laterais do conteúdo ---- */
-  --page-max-width: 1280px;
-  --page-padding-mobile: 20px;
-  --page-padding-desktop: 32px;
-
   /* ---- Texto corrido (frase de apoio e texto do Sobre) ---- */
   --body-text-size: 15px;
   --body-line-height: 1.6;
-
-  /* ---- Títulos das seções ("Conheça os tatuadores", "Sobre o LASTRO") ---- */
-  --section-title-size-mobile: 24px;
-  --section-title-size-desktop: 40px;
-  --section-title-space: 40px;   /* espaço entre o título e o conteúdo */
 
   /* ---- Frase de apoio (seção 1, faixa escura logo abaixo do hero) ---- */
   --intro-text-size-mobile: 22px;
@@ -504,25 +361,11 @@ main section[id] {
 /* Valores que mudam com o tamanho da tela. Não precisa mexer aqui. */
 :root {
   --section-space: var(--section-space-mobile);
-  --page-padding: var(--page-padding-mobile);
-  --section-title-size: var(--section-title-size-mobile);
 }
 
 .page-section { padding-top: var(--section-space); }
 main > .page-section:last-child { padding-bottom: var(--section-space); }
 .page-section[data-empty="true"] { display: none; }
-.page-container {
-  max-width: var(--page-max-width);
-  margin-inline: auto;
-  padding-inline: var(--page-padding);
-}
-.section-title {
-  margin: 0 0 var(--section-title-space);
-  font-family: var(--font-heading);
-  font-weight: var(--heading-weight, 800);
-  font-size: var(--section-title-size);
-  line-height: 1.05;
-}
 
 /* Texto rico do Sanity (negrito, itálico, listas). */
 .rich-text {
@@ -759,8 +602,6 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
 @media (min-width: 768px) {
   :root {
     --section-space: var(--section-space-desktop);
-    --page-padding: var(--page-padding-desktop);
-    --section-title-size: var(--section-title-size-desktop);
   }
   .intro.page-section {
     display: grid;
@@ -967,29 +808,6 @@ html:has(dialog[open]) { overflow: hidden; }
   background: color-mix(in srgb, var(--color-primary) 8%, transparent);
 }
 .gallery-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-/* Botões genéricos (usados também nas Avaliações): cantos retos; o
-   principal usa a cor de destaque. */
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 0 24px;
-  border: 1px solid currentColor;
-  border-radius: 0;
-  font-family: var(--font-body);
-  font-size: var(--body-text-size);
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-}
-.button-primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-secondary); }
-.button-outline { background: transparent; color: inherit; }
-.button:hover { opacity: .88; }
-.button:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
-.button-icon { width: 20px; height: 20px; flex-shrink: 0; }
 
 /* ---- Foto ampliada: tela escura, contador e setas ---- */
 .lightbox { overflow: hidden; }
@@ -1261,6 +1079,15 @@ html:has(dialog[open]) { overflow: hidden; }
 /* =====================================================================
    PÁGINAS DE AVISO (404 e erro), com as cores da marca
    ===================================================================== */
+/* Enquanto a página carrega (troca de rota) ou quando ela não abre: fundo da marca. */
+.hero-loading {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 96px var(--hero-pad-mobile);
+  background: var(--color-accent);
+  color: var(--lastro-escuro);
+}
+
 .status-page {
   min-height: 100vh;
   min-height: 100svh;
@@ -1380,21 +1207,6 @@ html:has(dialog[open]) { overflow: hidden; }
   text-transform: uppercase;
 }
 .location-info .cta-button { margin-top: 4px; }
-
-/* Link sublinhado (mesmo estilo do "Saiba mais"). */
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: inherit;
-  font-family: var(--font-body);
-  font-size: var(--body-text-size);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
-}
-.text-link:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 
 @media (min-width: 768px) {
   /* Localização: mapa à esquerda; texto, endereço e botão à direita. */
@@ -1560,11 +1372,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .faq-question { gap: 20px; padding: 20px 0; font-size: var(--faq-question-size-desktop); }
 }
 
-/* Tatuadores pares (foto à esquerda, nome à direita): no computador, o recorte
-   da foto fica alinhado ao canto superior direito, para o rosto sair de baixo do nome. */
-@media (min-width: 768px) {
-  .artist-card:nth-child(even) .artist-photo img { object-position: right top !important; }
-}
 
 /* =====================================================================
    TELAS GRANDES (acima de 1440px)
@@ -1583,11 +1390,7 @@ html:has(dialog[open]) { overflow: hidden; }
     --hero-pad-desktop: 2.222vw;
     --hero-info-size-desktop: .972vw;
     --hero-info-gap-desktop: 3.889vw;
-    --page-max-width: 88.889vw;
-    --page-padding-desktop: 2.222vw;
     --body-text-size: 1.042vw;
-    --section-title-size-desktop: 2.778vw;
-    --section-title-space: 2.778vw;
     --section-space-desktop: 8.333vw;
     --intro-text-size-desktop: 2.778vw;
     --intro-label-width: 16.667vw;
