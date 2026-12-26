@@ -1044,22 +1044,27 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 
 /* =====================================================================
-   ÍCONE DO INSTAGRAM (rodapé e bloco "Sob medida")
-   O mesmo tamanho em todos os lugares: cerca da altura de duas linhas.
+   ÍCONE DO INSTAGRAM (bloco "Sob medida" e rodapé no celular)
    ===================================================================== */
-:root { --instagram-icon-size: 44px; }
+:root {
+  --instagram-icon-size-mobile: 28px;   /* celular: "Sob medida" e rodapé */
+  --instagram-icon-size-desktop: 44px;  /* computador: "Sob medida" (≈ duas linhas) */
+}
 .instagram-link {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--instagram-icon-size);
-  height: var(--instagram-icon-size);
+  width: var(--instagram-icon-size-mobile);
+  height: var(--instagram-icon-size-mobile);
   color: inherit;
   flex-shrink: 0;
 }
 .instagram-link-icon { display: block; width: 100%; height: 100%; }
 .instagram-link:hover { opacity: .75; }
 .instagram-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (min-width: 768px) {
+  .instagram-link { width: var(--instagram-icon-size-desktop); height: var(--instagram-icon-size-desktop); }
+}
 
 /* =====================================================================
    FOOTER
@@ -1159,6 +1164,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .site-footer a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 /* Contato no celular: e-mail à esquerda e ícone do Instagram à direita, na mesma linha. */
 .footer-contact-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.footer-instagram { display: inline-flex; align-items: center; gap: 10px; }
+.footer-instagram .footer-icon { display: block; width: var(--instagram-icon-size-mobile); height: var(--instagram-icon-size-mobile); }
+.footer-instagram-handle { display: none; }
 .footer-icon { display: none; width: var(--footer-icon-size); height: var(--footer-icon-size); flex-shrink: 0; }
 /* WhatsApp no celular: nome e número na mesma linha, sem ícone. */
 .footer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
@@ -1205,7 +1213,9 @@ html:has(dialog[open]) { overflow: hidden; }
   .footer-group { gap: 8px; }
   .footer-label { opacity: .7; letter-spacing: .16em; }
   .footer-hours { max-width: 360px; }
-  .footer-contact-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px; }
+  .footer-contact-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; }
+  .footer-instagram .footer-icon { width: var(--footer-icon-size); height: var(--footer-icon-size); }
+  .footer-instagram-handle { display: inline; }
   .footer-icon { display: block; }
   .footer-list { gap: 10px; }
   .footer-person-text { display: flex; flex-direction: column; line-height: 1.3; }
