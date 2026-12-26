@@ -1,7 +1,7 @@
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { sanityClient } from "@/lib/sanity";
 import { BRAND_QUERY, FAVICON_ASSET_QUERY } from "@/lib/queries";
-import { FAVICON_ASSET_TITLE } from "@/config/site";
+import { APPLE_TOUCH_ICON_ASSET_TITLE, FAVICON_ASSET_TITLE } from "@/config/site";
 import { resolveBrand, type BrandSettings } from "@/lib/brand";
 
 export const BRAND_ERROR = "Não foi possível conectar ao Sanity. Os valores padrão estão em uso.";
@@ -24,6 +24,21 @@ export const brandQueryOptions = queryOptions({
       return { data, error: null };
     } catch {
       return { data: null, error: BRAND_ERROR };
+    }
+  },
+  staleTime: 60_000,
+});
+
+// Ícone da tela inicial do iPhone (Banco de Recursos). Falha em silêncio.
+export const appleTouchIconQueryOptions = queryOptions({
+  queryKey: ["appleTouchIcon", APPLE_TOUCH_ICON_ASSET_TITLE],
+  queryFn: async () => {
+    if (!APPLE_TOUCH_ICON_ASSET_TITLE) return null;
+    try {
+      const url = await sanityClient.fetch<unknown>(FAVICON_ASSET_QUERY, { title: APPLE_TOUCH_ICON_ASSET_TITLE }, { timeout: 10000 });
+      return typeof url === "string" && url ? url : null;
+    } catch {
+      return null;
     }
   },
   staleTime: 60_000,
