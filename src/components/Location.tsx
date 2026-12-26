@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { PortableText } from "@portabletext/react";
 import { LOCATION_DISPLAY, LOCATION_LABELS, LOCATION_TEXT_TITLE, MAP_SEARCH_WITH_NAME, MAP_TYPE, MAP_ZOOM, SECTION_LABELS, SECTION_TITLES } from "@/config/site";
 import { useLocation, useSupportText } from "@/hooks/useHomeSections";
@@ -6,21 +7,35 @@ import { useLocation, useSupportText } from "@/hooks/useHomeSections";
 const MAP_TYPE_CODE = { mapa: "m", satelite: "k", hibrido: "h" } as const;
 
 // Mapa incorporado do Google, montado a partir do endereço cadastrado (não precisa de chave de API).
-function mapEmbedUrl(search: string) {
+function mapEmbedUrl(search: string, zoom: number) {
   const params = new URLSearchParams({
     q: search,
     t: MAP_TYPE_CODE[MAP_TYPE],
-    z: String(MAP_ZOOM),
+    z: String(zoom),
     hl: "pt-BR",
     output: "embed",
   });
   return `https://www.google.com/maps?${params.toString()}`;
 }
 
+// Escolhe o zoom do mapa conforme a largura da tela (celular ou computador).
+function useMapZoom() {
+  const [zoom, setZoom] = useState<number | null>(null);
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const update = () => setZoom(media.matches ? MAP_ZOOM.desktop : MAP_ZOOM.mobile);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  return zoom;
+}
+
 // Seção 4: Localização e Estacionamento (texto do Banco de Recursos + mapa da Empresa / Studio).
 export function Location() {
   const { text } = useSupportText(LOCATION_TEXT_TITLE);
   const { location } = useLocation();
+  const zoom = useMapZoom();
   const hasText = Array.isArray(text) ? text.length > 0 : !!text;
 
   const addressParts = [location?.address, location?.cityStateZip]
@@ -43,9 +58,9 @@ export function Location() {
       </h2>
       <div className={`location-body${search ? "" : " location-no-map"}`}>
         {search && <div className="location-map">
-          {/* O mapa só carrega quando a pessoa se aproxima da seção. */}
-          <iframe src={mapEmbedUrl(search)} title={LOCATION_LABELS.mapTitle} loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          {/* O mapa só carrega quando a pessoa se aproxima da seção, já com o zoom do tamanho da tela. */}
+          {zoom !== null && <iframe key={zoom} src={mapEmbedUrl(search, zoom)} title={LOCATION_LABELS.mapTitle} loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade" allowFullScreen />}
         </div>}
         <div className="location-info">
           {hasText && text && <div className="location-text rich-text"><PortableText value={text} /></div>}
