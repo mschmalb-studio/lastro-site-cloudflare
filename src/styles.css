@@ -737,6 +737,10 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   mix-blend-mode: multiply;
   pointer-events: none;
 }
+/* Ícone do Instagram: no computador, no canto de baixo à esquerda (a coluna do
+   texto se estica até o fim do bloco); no celular, centralizado abaixo das fotos. */
+.about-body .about-instagram-desktop { display: none; }
+.about-body .about-instagram-mobile { margin: 32px auto 0; }
 /* Fotos do studio ampliadas continuam em preto e branco. */
 .lightbox-bw .lightbox-stage img { filter: grayscale(1) contrast(1.1); }
 
@@ -795,6 +799,9 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   .about-text.rich-text { font-size: var(--about-text-size-desktop); }
   .about-mosaic { margin: 0; grid-template-columns: repeat(var(--about-mosaic-columns-desktop), minmax(0, 1fr)); }
   .about-mosaic li:nth-child(n + 5) { display: block; }
+  .about-side { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .about-body .about-instagram-desktop { display: flex; }
+  .about-body .about-instagram-mobile { display: none; }
   .about-no-mosaic { grid-template-columns: minmax(0, 40em); }
 }
 
@@ -1037,6 +1044,24 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 
 /* =====================================================================
+   ÍCONE DO INSTAGRAM (rodapé e bloco "Sob medida")
+   O mesmo tamanho em todos os lugares: cerca da altura de duas linhas.
+   ===================================================================== */
+:root { --instagram-icon-size: 44px; }
+.instagram-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--instagram-icon-size);
+  height: var(--instagram-icon-size);
+  color: inherit;
+  flex-shrink: 0;
+}
+.instagram-link-icon { display: block; width: 100%; height: 100%; }
+.instagram-link:hover { opacity: .75; }
+.instagram-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* =====================================================================
    FOOTER
 
    Fundo escuro com o verbete no topo, as informações do studio e, no fim,
@@ -1132,9 +1157,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .site-footer a { color: inherit; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .site-footer a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
-/* Contato no celular: e-mail à esquerda e Instagram à direita, na mesma linha. */
-.footer-contact-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.footer-instagram { display: inline-flex; align-items: center; gap: 10px; }
+/* Contato no celular: e-mail à esquerda e ícone do Instagram à direita, na mesma linha. */
+.footer-contact-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .footer-icon { display: none; width: var(--footer-icon-size); height: var(--footer-icon-size); flex-shrink: 0; }
 /* WhatsApp no celular: nome e número na mesma linha, sem ícone. */
 .footer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
@@ -1155,7 +1179,7 @@ html:has(dialog[open]) { overflow: hidden; }
   color: var(--color-accent);
   white-space: nowrap;
 }
-.footer-wordmark span { display: block; margin-left: -.02em; }
+.footer-wordmark > span { display: block; margin-left: -.02em; }
 
 @media (min-width: 768px) {
   .site-footer {
@@ -1181,7 +1205,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .footer-group { gap: 8px; }
   .footer-label { opacity: .7; letter-spacing: .16em; }
   .footer-hours { max-width: 360px; }
-  .footer-contact-row { flex-direction: column; justify-content: flex-start; gap: 8px; }
+  .footer-contact-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px; }
   .footer-icon { display: block; }
   .footer-list { gap: 10px; }
   .footer-person-text { display: flex; flex-direction: column; line-height: 1.3; }
