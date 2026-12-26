@@ -1,8 +1,9 @@
 import { PortableText } from "@portabletext/react";
-import { FOOTER_LABELS, budgetMessage } from "@/config/site";
+import { FOOTER_LABELS, HEADER_WORDMARK, budgetMessage } from "@/config/site";
 import { useFooter } from "@/hooks/useFooter";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 import { formatPhone, whatsappDigits, whatsappMessageHref } from "@/lib/whatsapp";
+import { display, instagramHandle } from "@/lib/display";
 
 
 export function Footer() {
@@ -33,7 +34,7 @@ export function Footer() {
   });
 
   const hasAddressCol = addressLines.length > 0 || !!hours;
-  const hasContactCol = !!email || !!phone;
+  const hasContactCol = !!email || !!phone || !!instagram;
   const hasPeopleCol = contacts.length > 0;
   const hasAnything = hasVerbete || hasAddressCol || hasContactCol || hasPeopleCol || !!instagram || !!legalName;
 
@@ -62,15 +63,23 @@ export function Footer() {
           </div>}
         </div>}
 
-        {hasContactCol && <div className="footer-col">
+        {/* Contato: e-mail, telefone (se houver) e o Instagram do studio. */}
+        {hasContactCol && <div className="footer-col footer-col-contact">
           <div className="footer-group">
             <h2 className="footer-label">{FOOTER_LABELS.contact}</h2>
-            {email && <a className="footer-text" href={`mailto:${email}`}>{email}</a>}
-            {phone && phoneHref && <a className="footer-text" href={phoneHref}>{phone}</a>}
+            <div className="footer-contact-row">
+              {email && <a className="footer-text" href={`mailto:${email}`}>{email}</a>}
+              {phone && phoneHref && <a className="footer-text" href={phoneHref}>{phone}</a>}
+              {instagram && <a className="footer-text footer-instagram" href={instagram} target="_blank" rel="noopener noreferrer"
+                data-umami-event="Instagram do studio">
+                <InstagramIcon />
+                <span>{instagramHandle(instagram)}</span>
+              </a>}
+            </div>
           </div>
         </div>}
 
-        {hasPeopleCol && <div className="footer-col">
+        {hasPeopleCol && <div className="footer-col footer-col-people">
           <div className="footer-group">
             <h2 className="footer-label">{FOOTER_LABELS.people}</h2>
             <ul className="footer-list">
@@ -89,14 +98,11 @@ export function Footer() {
         </div>}
       </div>}
 
-      {instagram && <div className="footer-social">
-        <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-          data-umami-event="Instagram do studio">
-          <InstagramIcon />
-        </a>
-      </div>}
-
-      {legalName && <p className="footer-legal">© {new Date().getFullYear()} {legalName}</p>}
+      {/* Faixa final: "©" à esquerda (só no computador) e o "LASTRO" cortado. */}
+      <div className="footer-bottom">
+        {legalName && <p className="footer-legal">© {new Date().getFullYear()} {legalName}</p>}
+        {HEADER_WORDMARK && <div className="footer-wordmark" aria-hidden="true"><span>{display(HEADER_WORDMARK)}</span></div>}
+      </div>
     </div>
   </footer>;
 }

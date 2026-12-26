@@ -4,16 +4,10 @@ import { useBrandContext } from "@/components/BrandProvider";
 import { useHome } from "@/hooks/useHome";
 import { companyQueryOptions } from "@/hooks/useFooter";
 import { HERO_DISPLAY, HERO_INFO } from "@/config/site";
-import { display } from "@/lib/display";
+import { display, instagramHandle } from "@/lib/display";
 
 function lineBreaks(lines: readonly string[]) {
   return lines.map((line, index) => <Fragment key={index}>{index > 0 && <br />}{line}</Fragment>);
-}
-
-// "http://www.instagram.com/lastrotattoo" → "@lastrotattoo"
-function instagramHandle(url: string) {
-  const name = url.replace(/\/+$/, "").split("/").pop();
-  return name ? `@${name}` : url;
 }
 
 export function Hero() {
