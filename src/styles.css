@@ -740,7 +740,12 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
 /* Ícone do Instagram: no computador, no canto de baixo à esquerda (a coluna do
    texto se estica até o fim do bloco); no celular, centralizado abaixo das fotos. */
 .about-body .about-instagram-desktop { display: none; }
-.about-body .about-instagram-mobile { margin: 32px auto 0; }
+/* No celular o ícone ocupa o espaço laranja que já sobrava abaixo das fotos
+   (o fim do bloco), sem aumentar o bloco: a margem negativa embaixo devolve
+   exatamente o espaço que o ícone ocupa. 48px = espaço de baixo do bloco. */
+.about-body .about-instagram-mobile {
+  margin: calc((48px - var(--instagram-icon-size-mobile)) / 2) auto calc(-1 * (48px + var(--instagram-icon-size-mobile)) / 2);
+}
 /* Fotos do studio ampliadas continuam em preto e branco. */
 .lightbox-bw .lightbox-stage img { filter: grayscale(1) contrast(1.1); }
 
@@ -1164,7 +1169,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .site-footer a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 /* Contato no celular: e-mail à esquerda e ícone do Instagram à direita, na mesma linha. */
 .footer-contact-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.footer-instagram { display: inline-flex; align-items: center; gap: 10px; }
+/* No celular o link tem a altura de uma linha de texto e o ícone "transborda"
+   um pouco, para não afastar o e-mail do rótulo "Contato". */
+.footer-instagram { display: inline-flex; align-items: center; gap: 10px; height: 1.45em; }
 .footer-instagram .footer-icon { display: block; width: var(--instagram-icon-size-mobile); height: var(--instagram-icon-size-mobile); }
 .footer-instagram-handle { display: none; }
 .footer-icon { display: none; width: var(--footer-icon-size); height: var(--footer-icon-size); flex-shrink: 0; }
@@ -1216,6 +1223,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .footer-contact-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; }
   .footer-instagram .footer-icon { width: var(--footer-icon-size); height: var(--footer-icon-size); }
   .footer-instagram-handle { display: inline; }
+  .footer-instagram { height: auto; }
   .footer-icon { display: block; }
   .footer-list { gap: 10px; }
   .footer-person-text { display: flex; flex-direction: column; line-height: 1.3; }
