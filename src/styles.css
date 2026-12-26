@@ -221,20 +221,13 @@
 }
 
 html { scroll-behavior: smooth; }
-/* Toda seção com id para abaixo do header ao ser alcançada pelo menu.
-   Vale automaticamente para as próximas seções (Sobre, Tatuadores...). */
+/* Ao clicar no menu, toda seção para com a linha do topo dela (a da
+   etiqueta "02 — TATUADORES", "03 — SOBRE O LASTRO"...) na mesma distância
+   do header: --menu-espaco. Cada seção informa o próprio espaço de cima em
+   --section-pad-top, e a conta desconta esse espaço. */
+:root { --menu-espaco: 24px; }
 main section[id] {
-  scroll-margin-top: var(--header-height);
-}
-/* Tatuadores: ao clicar no menu, a página rola um pouco mais, deixando a
-   etiqueta "02 — TATUADORES" mais perto do header.
-   --tatuadores-espaco-menu = distância entre o header e o título. */
-#tatuadores {
-  --tatuadores-espaco-menu: 24px;
-  scroll-margin-top: calc(var(--header-height) + var(--tatuadores-espaco-menu) - var(--artists-pad-top-mobile));
-}
-@media (min-width: 768px) {
-  #tatuadores { scroll-margin-top: calc(var(--header-height) + var(--tatuadores-espaco-menu) - var(--artists-pad-top-desktop)); }
+  scroll-margin-top: calc(var(--header-height) + var(--menu-espaco) - var(--section-pad-top, var(--section-space)));
 }
 /* Header: barra laranja sólida, que continua o bloco do hero. */
 .site-header {
@@ -571,8 +564,9 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
    para baixar. Usado sobre o fundo claro dos tatuadores e sobre as fotos. */
 :root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .artists.page-section {
+  --section-pad-top: var(--artists-pad-top-mobile);
   position: relative;
-  padding: var(--artists-pad-top-mobile) var(--hero-pad-mobile) 32px;
+  padding: var(--section-pad-top) var(--hero-pad-mobile) 32px;
   background-color: var(--color-primary);
   color: var(--lastro-escuro);
 }
@@ -699,8 +693,9 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
 /* Bloco laranja: etiqueta, "SOB MEDIDA" gigante, texto e mosaico de fotos
    do studio em preto e branco. A largura do bloco serve de régua (cqw). */
 .about.page-section {
+  --section-pad-top: 40px;
   container-type: inline-size;
-  padding: 40px var(--hero-pad-mobile) 48px;
+  padding: var(--section-pad-top) var(--hero-pad-mobile) 48px;
   background: var(--color-accent);
   color: var(--lastro-escuro);
 }
@@ -761,7 +756,7 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   .intro-text.rich-text { font-size: var(--intro-text-size-desktop); line-height: 1.18; }
   /* Tatuadores no computador: nome gigante, foto grande posicionada por trás
      e tags + botões no canto oposto à foto. */
-  .artists.page-section { padding: var(--artists-pad-top-desktop) var(--hero-pad-desktop) 48px; }
+  .artists.page-section { --section-pad-top: var(--artists-pad-top-desktop); padding: var(--section-pad-top) var(--hero-pad-desktop) 48px; }
   .artists-heading, .section-heading { padding-top: 12px; }
   .artists-heading-aside { display: inline; }
   .artist-card { margin-top: var(--artists-gap-desktop); min-height: 59.6cqw; }
@@ -788,7 +783,7 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   .artist-actions { margin: 0; gap: 12px; }
   .artist-button, .cta-button { flex: none; font-size: 13px; letter-spacing: .1em; padding: 14px 20px; }
   /* Sobre: título numa linha só; texto à esquerda e mosaico à direita. */
-  .about.page-section { padding: 64px var(--hero-pad-desktop) 80px; }
+  .about.page-section { --section-pad-top: 64px; padding: var(--section-pad-top) var(--hero-pad-desktop) 80px; }
   .about-title { margin-top: 24px; font-size: var(--about-title-size-desktop); white-space: nowrap; }
   .about-body {
     display: grid;
@@ -1219,8 +1214,9 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Bloco escuro: etiqueta, nomes dos bairros gigantes, mapa em preto e branco,
    texto e endereço grande. A largura do bloco serve de régua (cqw). */
 .location.page-section {
+  --section-pad-top: 40px;
   container-type: inline-size;
-  padding: 40px var(--hero-pad-mobile) 48px;
+  padding: var(--section-pad-top) var(--hero-pad-mobile) 48px;
   background: var(--lastro-escuro);
   color: var(--color-primary);
 }
@@ -1283,7 +1279,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 @media (min-width: 768px) {
   /* Localização: mapa à esquerda; texto, endereço e botão à direita. */
-  .location.page-section { padding: 64px var(--hero-pad-desktop) 80px; }
+  .location.page-section { --section-pad-top: 64px; padding: var(--section-pad-top) var(--hero-pad-desktop) 80px; }
   .location-display { margin-top: 24px; }
   .location-small { font-size: var(--location-small-size-desktop); line-height: .92; }
   .location-big { line-height: .92; }
