@@ -115,7 +115,8 @@ export const LOCATION_TEXT_TITLE = "Texto Localização e Estacionamento";
 export const MAP_TYPE: "mapa" | "satelite" | "hibrido" = "mapa";
 
 // Aproximação do mapa: números maiores = mais perto (entre 14 e 18 funciona bem).
-export const MAP_ZOOM = 16;
+// "mobile" = telas até 767px; "desktop" = de 768px para cima.
+export const MAP_ZOOM = { mobile: 16, desktop: 17 };
 
 // true = procura pelo nome do studio + endereço (mostra o nome no marcador, se o
 // studio estiver cadastrado no Google). false = procura só pelo endereço.
