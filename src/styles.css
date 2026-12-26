@@ -494,10 +494,16 @@ main section[id] {
   --artist-photo-position-desktop: right top; /* parte da foto que fica presa ao recorte no computador */
   --artist-tag-size: 11px;
 
-  /* ---- Sobre o LASTRO (seção 3) ---- */
-  --about-image-ratio-mobile: 4 / 3;
-  --about-image-ratio-desktop: 4 / 5;
-  --about-columns-gap: 64px;     /* espaço entre o texto e a imagem no computador */
+  /* ---- Sobre o LASTRO (seção 3, bloco laranja "SOB MEDIDA") ---- */
+  --about-title-size-mobile: 33.5cqw;  /* "SOB MEDIDA" em duas linhas */
+  --about-title-size-desktop: 23.3cqw; /* "SOB MEDIDA" numa linha só */
+  --about-text-size-mobile: 15px;
+  --about-text-size-desktop: 17px;
+  --about-mosaic-columns-mobile: 2;
+  --about-mosaic-columns-desktop: 3;
+  --about-mosaic-ratio: 4 / 5;        /* formato de cada foto do mosaico */
+  --about-image-ratio-mobile: 4 / 3;  /* (usado também pelo mapa da Localização) */
+  --about-columns-gap: 64px;          /* (usado também pela Localização) */
 
   /* ---- Linha fina entre seções: 0% = invisível | 100% = cheia ---- */
   --section-line-opacity: 25%;
@@ -585,7 +591,7 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
 .artists-heading, .artists-list { position: relative; }
 /* Linha da etiqueta: "02 — TATUADORES" à esquerda e, no computador,
    "CONHEÇA QUEM FAZ" à direita. */
-.artists-heading {
+.artists-heading, .section-heading {
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -593,7 +599,7 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   border-top: 2px solid var(--lastro-escuro);
   padding-top: 10px;
 }
-.artists-heading .section-label { margin: 0; }
+.artists-heading .section-label, .section-heading .section-label { margin: 0; }
 .artists-heading-aside { display: none; }
 /* A largura da lista serve de régua (cqw = 1% da largura) para os nomes e as fotos. */
 .artists-list { container-type: inline-size; }
@@ -691,14 +697,54 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
 .artist-button:focus-visible { outline: 2px solid var(--lastro-escuro); outline-offset: 3px; }
 
 /* ---- Seção 3: Sobre o LASTRO ---- */
-.about-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  padding-top: var(--section-space);
-  border-top: 1px solid color-mix(in srgb, var(--color-secondary) var(--section-line-opacity), transparent);
+/* Bloco laranja: etiqueta, "SOB MEDIDA" gigante, texto e mosaico de fotos
+   do studio em preto e branco. A largura do bloco serve de régua (cqw). */
+.about.page-section {
+  container-type: inline-size;
+  padding: 40px var(--hero-pad-mobile) 48px;
+  background: var(--color-accent);
+  color: var(--lastro-escuro);
 }
-.about-image { margin: 0 calc(-1 * var(--page-padding)) var(--section-title-space); aspect-ratio: var(--about-image-ratio-mobile); overflow: hidden; }
-.about-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.about-title {
+  margin: 16px 0 0 -.02em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--about-title-size-mobile);
+  line-height: .9;
+  letter-spacing: var(--display-letter-spacing);
+  text-transform: uppercase;
+}
+.about-body { margin-top: 28px; }
+.about-text.rich-text {
+  font-size: var(--about-text-size-mobile);
+  font-weight: 500;
+  line-height: 1.6;
+}
+/* Com mais de um parágrafo, o último fica em negrito (o fecho do texto). */
+.about-text.rich-text p:last-child:not(:first-child) { font-weight: 700; }
+.about-mosaic {
+  list-style: none;
+  margin: 28px calc(-1 * var(--hero-pad-mobile)) 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--about-mosaic-columns-mobile), minmax(0, 1fr));
+}
+/* No celular aparecem só as 4 primeiras fotos (todas seguem na ampliação). */
+.about-mosaic li:nth-child(n + 5) { display: none; }
+.about-mosaic .gallery-thumb { position: relative; aspect-ratio: var(--about-mosaic-ratio); }
+.about-mosaic .gallery-thumb img { filter: grayscale(1) contrast(1.1); }
+.about-mosaic .gallery-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  background-size: 240px 240px;
+  opacity: var(--grain-photo-opacity);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+/* Fotos do studio ampliadas continuam em preto e branco. */
+.lightbox-bw .lightbox-stage img { filter: grayscale(1) contrast(1.1); }
 
 @media (min-width: 768px) {
   :root {
@@ -717,7 +763,7 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   /* Tatuadores no computador: nome gigante, foto grande posicionada por trás
      e tags + botões no canto oposto à foto. */
   .artists.page-section { padding: var(--artists-pad-top-desktop) var(--hero-pad-desktop) 48px; }
-  .artists-heading { padding-top: 12px; }
+  .artists-heading, .section-heading { padding-top: 12px; }
   .artists-heading-aside { display: inline; }
   .artist-card { margin-top: var(--artists-gap-desktop); min-height: 59.6cqw; }
   .artist-card:first-child { margin-top: 40px; }
@@ -742,18 +788,20 @@ main > .page-section:last-child { padding-bottom: var(--section-space); }
   .artist-tags li { font-size: 12px; letter-spacing: .12em; padding: 6px 10px; }
   .artist-actions { margin: 0; gap: 12px; }
   .artist-button { flex: none; font-size: 13px; letter-spacing: .1em; padding: 14px 20px; }
-  /* Texto à esquerda (centralizado na altura da imagem) e imagem à direita. */
-  .about-layout {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr auto auto 1fr;
-    grid-template-areas: ". image" "title image" "text image" ". image";
-    column-gap: var(--about-columns-gap);
+  /* Sobre: título numa linha só; texto à esquerda e mosaico à direita. */
+  .about.page-section { padding: 64px var(--hero-pad-desktop) 80px; }
+  .about-title { margin-top: 24px; font-size: var(--about-title-size-desktop); white-space: nowrap; }
+  .about-body {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
+    align-items: start;
+    margin-top: 48px;
   }
-  .about-title { grid-area: title; }
-  .about-text { grid-area: text; }
-  .about-image { grid-area: image; margin: 0; aspect-ratio: var(--about-image-ratio-desktop); }
-  /* Sem imagem, o texto ocupa uma coluna só, à esquerda. */
-  .about-no-image { grid-template-columns: minmax(0, 40em); grid-template-areas: "title" "text"; grid-template-rows: auto auto; }
+  .about-text.rich-text { font-size: var(--about-text-size-desktop); }
+  .about-mosaic { margin: 0; grid-template-columns: repeat(var(--about-mosaic-columns-desktop), minmax(0, 1fr)); }
+  .about-mosaic li:nth-child(n + 5) { display: block; }
+  .about-no-mosaic { grid-template-columns: minmax(0, 40em); }
 }
 
 /* =====================================================================
