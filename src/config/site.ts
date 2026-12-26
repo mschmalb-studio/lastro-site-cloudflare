@@ -153,6 +153,10 @@ export const SITE_URL = "https://lastrotattoo.com";
 // Títulos exatos dos itens do Banco de Recursos usados pelo Google e pelas prévias de link.
 export const SEO_TITLE_TEXT_TITLE = "SEO Título para buscadores";
 export const SEO_DESCRIPTION_TEXT_TITLE = "SEO Descrição para Google";
+// Título exato da imagem do Banco de Recursos usada como favicon (ícone da aba).
+// Deixe "" para usar o favicon das configurações de marca.
+export const FAVICON_ASSET_TITLE = "Icon LASTRO Star W";
+
 export const SEO_SHARE_IMAGE_TITLE = "Imagem de compartilhamento Site";
 
 
