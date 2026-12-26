@@ -1,7 +1,7 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { sanityClient } from "@/lib/sanity";
-import { ABOUT_QUERY, ARTISTS_QUERY, FAQ_QUERY, LOCATION_QUERY, REVIEWS_QUERY, SEO_QUERY, SUPPORT_TEXT_QUERY } from "@/lib/queries";
-import { SEO_DESCRIPTION_TEXT_TITLE, SEO_SHARE_IMAGE_TITLE, SEO_TITLE_TEXT_TITLE, SUPPORT_TEXT_TITLE } from "@/config/site";
+import { ABOUT_QUERY, ARTISTS_QUERY, FAQ_QUERY, LOCATION_QUERY, MOSAIC_QUERY, REVIEWS_QUERY, SEO_QUERY, SUPPORT_TEXT_QUERY } from "@/lib/queries";
+import { ABOUT_MOSAIC_PREFIX, SEO_DESCRIPTION_TEXT_TITLE, SEO_SHARE_IMAGE_TITLE, SEO_TITLE_TEXT_TITLE, SUPPORT_TEXT_TITLE } from "@/config/site";
 import type { SanityImage } from "@/lib/image";
 import type { RichText } from "@/hooks/useFooter";
 
@@ -95,6 +95,17 @@ export const aboutQueryOptions = queryOptions({
   queryFn: () => safeFetch<About | null>(ABOUT_QUERY, {}, null),
   staleTime: 60_000,
 });
+
+export const mosaicQueryOptions = queryOptions({
+  queryKey: ["aboutMosaic", ABOUT_MOSAIC_PREFIX],
+  queryFn: () => safeFetch<GalleryImage[]>(MOSAIC_QUERY, { prefix: `${ABOUT_MOSAIC_PREFIX}*` }, []),
+  staleTime: 60_000,
+});
+
+export function useAboutMosaic() {
+  const query = useQuery(mosaicQueryOptions);
+  return { images: (query.data ?? []).filter((image) => !!image?.url), isLoading: query.isPending };
+}
 
 // As seções não travam a página: enquanto os dados chegam, ficam vazias.
 export function useSupportText(title: string = SUPPORT_TEXT_TITLE) {
