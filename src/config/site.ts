@@ -72,6 +72,8 @@ export const ARTIST_LABELS = {
   gallery: "Trabalhos",
   budget: "Peça um orçamento",
   instagram: "Instagram",
+  about: "Sobre",
+  modalTop: "Lastrotattoo", // etiqueta pequena no topo da janela "Saiba mais" ("" esconde)
 } as const;
 
 // Mensagem que já aparece escrita no WhatsApp ao clicar em "Peça um orçamento".
