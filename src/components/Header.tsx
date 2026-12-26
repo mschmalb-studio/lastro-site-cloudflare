@@ -87,6 +87,7 @@ export function Header() {
     const sections = NAV_ITEMS.map(({ href }) => document.getElementById(href.slice(1)))
       .filter((section): section is HTMLElement => section !== null);
     if (!sections.length) return;
+    const headerHeight = Math.round(document.querySelector(".site-header")?.getBoundingClientRect().height ?? 64);
     const visible = new Set<string>();
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
@@ -95,7 +96,7 @@ export function Header() {
       }
       const first = sections.find((section) => visible.has(section.id));
       setActive(first ? `#${first.id}` : "");
-    }, { rootMargin: "-64px 0px -40% 0px", threshold: 0 });
+    }, { rootMargin: `-${headerHeight}px 0px -40% 0px`, threshold: 0 });
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, [pathname]);

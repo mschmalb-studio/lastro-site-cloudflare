@@ -1,10 +1,9 @@
 import { PortableText } from "@portabletext/react";
-import { FOOTER_LABELS, HEADER_WORDMARK, budgetMessage } from "@/config/site";
+import { FOOTER_LABELS, HEADER_WORDMARK, INSTAGRAM_LABEL, budgetMessage } from "@/config/site";
 import { useFooter } from "@/hooks/useFooter";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 import { formatPhone, whatsappDigits, whatsappMessageHref } from "@/lib/whatsapp";
-import { display, instagramHandle } from "@/lib/display";
-
+import { display, instagramHandle, splitName } from "@/lib/display";
 
 export function Footer() {
   const { company, people, verbete } = useFooter();
@@ -27,10 +26,9 @@ export function Footer() {
     const digits = raw ? whatsappDigits(raw) : "";
     const name = person.name?.trim() || null;
     // Mesma mensagem pronta do botão "Peça um orçamento" da janela do tatuador.
-    const firstName = name?.split(/\s+/)[0] ?? "";
-    const href = raw ? whatsappMessageHref(raw, budgetMessage(firstName)) : null;
-    const display = digits ? formatPhone(digits) : null;
-    return href && (name || display) ? [{ id: person._id, name, display, href }] : [];
+    const href = raw ? whatsappMessageHref(raw, budgetMessage(splitName(name ?? "").first)) : null;
+    const phoneText = digits ? formatPhone(digits) : null;
+    return href && (name || phoneText) ? [{ id: person._id, name, phoneText, href }] : [];
   });
 
   const hasAddressCol = addressLines.length > 0 || !!hours;
@@ -72,16 +70,16 @@ export function Footer() {
               {phone && phoneHref && <a className="footer-text" href={phoneHref}>{phone}</a>}
               {/* Celular: só o ícone, ao lado do e-mail. */}
               {instagram && <a className="footer-text footer-instagram footer-instagram-mobile" href={instagram} target="_blank" rel="noopener noreferrer"
-                aria-label="Instagram do LASTRO" data-umami-event="Instagram do studio">
+                aria-label={INSTAGRAM_LABEL} data-umami-event="Instagram do studio">
                 <InstagramIcon />
               </a>}
             </div>
           </div>
-          {/* Computador: linha "Redes" com ícone + @lastrotattoo, alinhada com "Horário". */}
+          {/* Computador: linha "Redes" com ícone + @instagram, alinhada com "Horário". */}
           {instagram && <div className="footer-group footer-group-social">
             <h2 className="footer-label">{FOOTER_LABELS.social}</h2>
             <a className="footer-text footer-instagram" href={instagram} target="_blank" rel="noopener noreferrer"
-              aria-label="Instagram do LASTRO" data-umami-event="Instagram do studio">
+              aria-label={INSTAGRAM_LABEL} data-umami-event="Instagram do studio">
               <InstagramIcon />
               <span className="footer-instagram-handle" aria-hidden="true">{instagramHandle(instagram)}</span>
             </a>
@@ -98,7 +96,7 @@ export function Footer() {
                   <WhatsAppIcon />
                   <span className="footer-person-text">
                     {contact.name && <span className="footer-person-name">{contact.name}</span>}
-                    {contact.display && <span>{contact.display}</span>}
+                    {contact.phoneText && <span>{contact.phoneText}</span>}
                   </span>
                 </a>
               </li>)}
@@ -107,7 +105,7 @@ export function Footer() {
         </div>}
       </div>}
 
-      {/* Faixa final: "©" à esquerda (só no computador) e o "LASTRO" cortado. */}
+      {/* Faixa final: "©" à esquerda (só no computador) e o nome inteiro em letras gigantes. */}
       <div className="footer-bottom">
         {legalName && <p className="footer-legal">© {new Date().getFullYear()} {legalName}</p>}
         {HEADER_WORDMARK && <div className="footer-wordmark" aria-hidden="true"><span>{display(HEADER_WORDMARK)}</span></div>}

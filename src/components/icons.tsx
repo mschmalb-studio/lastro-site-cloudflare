@@ -1,3 +1,5 @@
+import { INSTAGRAM_LABEL } from "@/config/site";
+
 // ---------- Ícones em SVG simples (não precisa instalar nada) ----------
 export function InstagramIcon({ className = "footer-icon" }: { className?: string }) {
   return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -12,7 +14,7 @@ export function InstagramIcon({ className = "footer-icon" }: { className?: strin
 // (tamanho em --instagram-icon-size, no styles.css).
 export function InstagramLink({ href, className = "", event }: { href: string; className?: string; event?: string }) {
   return <a className={`instagram-link ${className}`.trim()} href={href} target="_blank" rel="noopener noreferrer"
-    aria-label="Instagram do LASTRO" data-umami-event={event}>
+    aria-label={INSTAGRAM_LABEL} data-umami-event={event}>
     <InstagramIcon className="instagram-link-icon" />
   </a>;
 }
