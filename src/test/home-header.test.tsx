@@ -7,7 +7,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { brandQueryOptions } from "@/hooks/useBrand";
 import { HOME_ERROR, homeQueryOptions, type HomeSettings } from "@/hooks/useHome";
-import { NAV_ITEMS } from "@/config/site";
+import { HEADER_WORDMARK, HERO_DISPLAY, NAV_ITEMS } from "@/config/site";
 import { HOME_QUERY } from "@/lib/queries";
 import type { BrandSettings } from "@/lib/brand";
 
@@ -74,24 +74,20 @@ describe("Conteúdo inicial do Sanity", () => {
     const client = new QueryClient();
     expect(await client.fetchQuery(homeQueryOptions)).toEqual({ data: null, error: null });
   });
-  it("mostra o título sem logo e ignora linhas vazias e CTAs", () => {
-    renderContent(<Hero />, { ...emptyHome, titleLine1: "Título do CMS", titleLine2: "",
-      subtitleLine1: "Texto do CMS", subtitleLine2: null, ctaPrimaryText: "CTA ignorado" });
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Título do CMS");
-    expect(screen.getByText("Texto do CMS")).toBeVisible();
+  it("mostra o título fixo do hero (config/site.ts) com rótulo acessível e ignora CTAs", () => {
+    renderContent(<Hero />, { ...emptyHome, titleLine1: "Título do CMS", ctaPrimaryText: "CTA ignorado" });
+    const label = [HERO_DISPLAY.main, ...HERO_DISPLAY.lines].join(" ");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveAttribute("aria-label", label);
     expect(screen.queryByText("CTA ignorado")).toBeNull();
     expect(screen.queryAllByRole("heading")).toHaveLength(1);
   });
-  it("não inventa título nem subtítulo quando os campos são nulos", () => {
-    renderContent(<Hero />);
-    expect(screen.queryByRole("heading")).toBeNull();
-    expect(document.querySelector(".hero-subtitles")).toBeNull();
+  it("usa o slogan do Sanity (titleLine2) no pé do hero", () => {
+    renderContent(<Hero />, { ...emptyHome, titleLine2: "Slogan do CMS" });
+    expect(screen.getByText("Slogan do CMS")).toBeVisible();
   });
-  it("mantém o título acessível com logo e usa alt vazio quando nulo", () => {
-    renderContent(<Hero />, { ...emptyHome, titleLine1: "Título do CMS", titleLine2: "Linha 2" },
-      { logoMain: { url: "https://example.com/logo.png", alt: null } });
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Título do CMS Linha 2");
-    expect(document.querySelector(".hero-logo")).toHaveAttribute("alt", "");
+  it("avisa quando a página inicial não está cadastrada no Sanity", () => {
+    renderContent(<Hero />, null);
+    expect(screen.getByRole("status")).toHaveTextContent("Conteúdo não cadastrado no Sanity.");
   });
   it("a seta sem próxima seção não desloca a página", () => {
     const scroll = vi.fn();
@@ -111,13 +107,11 @@ describe("Conteúdo inicial do Sanity", () => {
 });
 
 describe("Menu do Header", () => {
-  it("usa o ícone principal somente quando o secundário está ausente", () => {
-    renderContent(<Header />, emptyHome, { iconSecondary: null, iconMain: { url: "https://example.com/main.png", alt: "Ícone principal" } });
-    expect(screen.getByAltText("Ícone principal")).toHaveAttribute("src", "https://example.com/main.png");
-  });
-  it("não mostra botão de topo sem nenhum ícone", () => {
+  it("mostra o nome em texto no lugar do ícone e já exibe o nome sem o hero na página", () => {
     renderContent(<Header />);
-    expect(screen.queryByRole("button", { name: "Voltar ao topo" })).toBeNull();
+    const top = screen.getByRole("button", { name: "Voltar ao topo" });
+    expect(top).toHaveTextContent(HEADER_WORDMARK);
+    expect(top.querySelector(".header-wordmark")).toHaveClass("is-past");
   });
   it("fecha com Esc e restaura a rolagem anterior", () => {
     document.body.style.overflow = "auto";

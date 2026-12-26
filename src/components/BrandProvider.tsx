@@ -1,12 +1,33 @@
 import { createContext, useContext, useEffect, type ReactNode } from "react";
-import { useBrand } from "@/hooks/useBrand";
-import { brandCssVariables, googleFontsUrl } from "@/lib/brand";
+import { useQuery } from "@tanstack/react-query";
+import { appleTouchIconQueryOptions, useBrand } from "@/hooks/useBrand";
+import { appleTouchIconHref, brandCssVariables, googleFontsUrl } from "@/lib/brand";
 
 const BrandContext = createContext<ReturnType<typeof useBrand> | null>(null);
 
 export function BrandProvider({ children }: { children: ReactNode }) {
   const value = useBrand();
   const { brand } = value;
+  const { data: appleIcon } = useQuery(appleTouchIconQueryOptions);
+
+  // Cor da barra do navegador no celular (= cor de destaque, a do header) e ícone
+  // da tela inicial do iPhone. Os dois já chegam no <head> (__root.tsx); aqui só
+  // são atualizados se os dados do Sanity mudarem com o site aberto.
+  useEffect(() => {
+    const ensure = (selector: string, create: () => HTMLElement) =>
+      document.head.querySelector<HTMLElement>(selector) ?? document.head.appendChild(create());
+    const meta = ensure('meta[name="theme-color"]', () => {
+      const element = document.createElement("meta");
+      element.setAttribute("name", "theme-color");
+      return element;
+    });
+    meta.setAttribute("content", brand.colorAccent);
+
+    const existing = document.head.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]');
+    if (!appleIcon) { existing?.remove(); return; }
+    const link = existing ?? document.head.appendChild(Object.assign(document.createElement("link"), { rel: "apple-touch-icon" }));
+    link.href = appleTouchIconHref(appleIcon, brand.colorAccent);
+  }, [brand.colorAccent, appleIcon]);
 
   useEffect(() => {
     // As cores e fontes já chegam no <head> (__root.tsx). Aqui elas só são

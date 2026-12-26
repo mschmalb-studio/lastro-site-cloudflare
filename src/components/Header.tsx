@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from
 import { useLocation } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useBrandContext } from "@/components/BrandProvider";
-import { HEADER_ICON_ROTATION_DEG, NAV_ITEMS } from "@/config/site";
+import { HEADER_ICON_ROTATION_DEG, HEADER_WELCOME, HEADER_WORDMARK, NAV_ITEMS } from "@/config/site";
+import { display } from "@/lib/display";
 import type { BrandImage } from "@/lib/brand";
 
 function HeaderIcon({ image }: { image: BrandImage }) {
@@ -43,6 +44,8 @@ export function Header() {
   const pathname = useLocation({ select: (location) => location.pathname });
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  // true quando o "LASTRO" gigante do hero já passou por baixo do header.
+  const [pastHero, setPastHero] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   // Barra clara: usa o ícone principal (escuro), não a versão clara.
@@ -55,11 +58,36 @@ export function Header() {
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
 
+  // Acompanha o "LASTRO" do hero pela rolagem. O elemento é procurado de novo a
+  // cada verificação, porque o React pode trocá-lo depois que a página carrega
+  // (era isso que fazia o header virar "LASTRO" logo de cara no celular).
+  // Em páginas sem hero (como a 404), o header já começa mostrando o nome.
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const heroName = document.querySelector(".hero-main");
+      if (!heroName) { setPastHero(true); return; }
+      const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 64;
+      setPastHero(heroName.getBoundingClientRect().bottom <= headerHeight);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(check); };
+    check();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [pathname]);
+
   useEffect(() => {
     setActive("");
     const sections = NAV_ITEMS.map(({ href }) => document.getElementById(href.slice(1)))
       .filter((section): section is HTMLElement => section !== null);
     if (!sections.length) return;
+    const headerHeight = Math.round(document.querySelector(".site-header")?.getBoundingClientRect().height ?? 64);
     const visible = new Set<string>();
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
@@ -68,7 +96,7 @@ export function Header() {
       }
       const first = sections.find((section) => visible.has(section.id));
       setActive(first ? `#${first.id}` : "");
-    }, { rootMargin: "-64px 0px -40% 0px", threshold: 0 });
+    }, { rootMargin: `-${headerHeight}px 0px -40% 0px`, threshold: 0 });
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, [pathname]);
@@ -122,11 +150,18 @@ export function Header() {
     <header className="site-header">
       <div className="header-inner">
         <div className="shrink-0">
-          {icon?.url && <button type="button" className="header-top" aria-label="Voltar ao topo"
+          {(HEADER_WORDMARK || icon?.url) && <button type="button" className="header-top" aria-label="Voltar ao topo"
             onClick={() => {
               setOpen(false);
               window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-            }}><HeaderIcon key={icon.url} image={icon} /></button>}
+            }}>{HEADER_WORDMARK
+              ? <span className={`header-wordmark${HEADER_WELCOME && pastHero ? " is-past" : ""}`} aria-hidden="true">
+                <span className="header-wordmark-track">
+                  {HEADER_WELCOME && <span>{display(HEADER_WELCOME)}</span>}
+                  <span>{display(HEADER_WORDMARK)}</span>
+                </span>
+              </span>
+              : icon?.url && <HeaderIcon key={icon.url} image={icon} />}</button>}
         </div>
         <nav className="desktop-nav" aria-label="Navegação principal">
           {/* Links simples (e não <Link> do roteador): o roteador marcava todos como

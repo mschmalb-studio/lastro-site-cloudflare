@@ -1,3 +1,6 @@
+// Imagem do Banco de Recursos usada como favicon (título definido em config/site.ts).
+export const FAVICON_ASSET_QUERY = `*[_type == "supportAsset" && assetType == "image" && title == $title][0].imageAsset.asset->url`;
+
 export const BRAND_QUERY = `*[_type == "brandSettings"][0]{
      logoMain{ "url": asset->url, alt },
      logoSecondary{ "url": asset->url, alt },
@@ -75,6 +78,18 @@ export const ARTISTS_QUERY = `*[_type == "person"] | order(name asc){
 export const ABOUT_QUERY = `*[_type == "companySettings"][0]{
   aboutText,
   environmentImage{ "url": asset->url, alt, hotspot, crop, "dimensions": asset->metadata.dimensions{ width, height } }
+}`;
+
+// Fotos do mosaico do "Sobre": imagens do Banco de Recursos cujo título começa
+// com o prefixo do site.ts (ex.: "Mosaico Studio 01", "Mosaico Studio 02"...),
+// na ordem dos títulos.
+export const MOSAIC_QUERY = `*[_type == "supportAsset" && assetType == "image" && title match $prefix && defined(imageAsset.asset)] | order(title asc){
+  "_key": _id,
+  "url": imageAsset.asset->url,
+  "alt": imageAsset.alt,
+  "hotspot": imageAsset.hotspot,
+  "crop": imageAsset.crop,
+  "dimensions": imageAsset.asset->metadata.dimensions{ width, height }
 }`;
 
 export const LOCATION_QUERY = `*[_type == "companySettings"][0]{

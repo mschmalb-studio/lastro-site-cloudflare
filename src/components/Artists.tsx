@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ARTIST_HASH_PREFIX, ARTIST_LABELS, SECTION_TITLES } from "@/config/site";
+import { ARTIST_HASH_PREFIX, ARTIST_LABELS, SECTION_LABELS, budgetMessage } from "@/config/site";
+import { whatsappMessageHref } from "@/lib/whatsapp";
+import { splitName } from "@/lib/display";
 import { useArtists, type Artist } from "@/hooks/useHomeSections";
 import { imagePosition, imageSrc } from "@/lib/image";
 import { ArtistModal } from "@/components/ArtistModal";
 
-// Largura máxima pedida ao Sanity para a foto do cartão (o dobro da exibida, para telas nítidas).
-const CARD_IMAGE_WIDTH = 1000;
+// Largura máxima pedida ao Sanity para a foto do cartão (cerca do dobro da exibida, para telas nítidas).
+const CARD_IMAGE_WIDTH = 1400;
 
 // Identificador do perfil no endereço: o slug do Sanity (ou o id, se faltar o slug).
 const artistKey = (artist: Artist) => artist.slug?.trim() || artist._id;
@@ -15,20 +17,46 @@ function ArtistCard({ artist, onOpen }: { artist: Artist; onOpen: () => void }) 
   const src = photo ? imageSrc(photo, CARD_IMAGE_WIDTH) : null;
   const styles = (artist.specialties ?? []).filter((style) => !!style?.trim());
   const name = artist.name?.trim() || null;
+  const { first, last } = splitName(name ?? "");
+  const budgetHref = artist.whatsapp?.trim()
+    ? whatsappMessageHref(artist.whatsapp.trim(), budgetMessage(first)) : null;
+  // No celular, tocar na foto traz ela para a frente do nome; tocar fora devolve.
+  const [front, setFront] = useState(false);
+  const photoRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!front) return;
+    const away = (event: PointerEvent) => {
+      if (!photoRef.current?.contains(event.target as Node)) setFront(false);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [front]);
 
   return <article className="artist-card">
-    {name && <h3 className="artist-name">{name}</h3>}
-    <div className="artist-photo">
-      {photo && src && <img src={src} alt={photo.alt ?? ""} loading="lazy" decoding="async"
-        style={{ objectPosition: imagePosition(photo) }} />}
+    {name && <h3 className="artist-name" aria-label={name}>
+      <span className="artist-first" aria-hidden="true">{first}</span>
+      {last && <span className="artist-last" aria-hidden="true">{last}</span>}
+    </h3>}
+    {photo && src && <div ref={photoRef} className={`artist-photo${front ? " is-front" : ""}`}
+      onClick={() => setFront((value) => !value)}>
+      <img src={src} alt={photo.alt ?? ""} loading="lazy" decoding="async"
+        style={{ objectPosition: imagePosition(photo) }} />
+    </div>}
+    <div className="artist-extra">
+      {styles.length > 0 && <ul className="artist-tags" aria-label={ARTIST_LABELS.styles}>
+        {styles.map((style) => <li key={style}>{style}</li>)}
+      </ul>}
+      <div className="artist-actions">
+        {budgetHref && <a className="artist-button artist-button-budget" href={budgetHref} target="_blank" rel="noopener noreferrer"
+          data-umami-event="Peça um orçamento" data-umami-event-tatuador={name ?? undefined}>
+          {ARTIST_LABELS.budget}{name && <span className="sr-only"> com {name}</span>}
+        </a>}
+        <button type="button" className="artist-button artist-button-more" aria-haspopup="dialog" onClick={onOpen}
+          data-umami-event="Saiba mais" data-umami-event-tatuador={name ?? undefined}>
+          {ARTIST_LABELS.more}{name && <span className="sr-only"> sobre {name}</span>}
+        </button>
+      </div>
     </div>
-    {styles.length > 0 && <ul className="artist-tags" aria-label={ARTIST_LABELS.styles}>
-      {styles.map((style) => <li key={style}>{style}</li>)}
-    </ul>}
-    <button type="button" className="artist-more" aria-haspopup="dialog" onClick={onOpen}
-      data-umami-event="Saiba mais" data-umami-event-tatuador={name ?? undefined}>
-      {ARTIST_LABELS.more}{name && <span className="sr-only"> sobre {name}</span>}
-    </button>
   </article>;
 }
 
@@ -97,12 +125,15 @@ export function Artists() {
   const selected = openKey ? visible.find((artist) => artistKey(artist) === openKey) ?? null : null;
 
   return <section id="tatuadores" className="page-section artists" data-empty={visible.length === 0}>
-    {visible.length > 0 && <div className="page-container">
-      <h2 className="section-title">{SECTION_TITLES.artists}</h2>
-      <div className="artists-grid">
+    {visible.length > 0 && <>
+      <h2 className="artists-heading">
+        <span className="section-label">{SECTION_LABELS.artists}</span>
+        {SECTION_LABELS.artistsAside && <span className="section-label artists-heading-aside">{SECTION_LABELS.artistsAside}</span>}
+      </h2>
+      <div className="artists-list">
         {visible.map((artist) => <ArtistCard key={artist._id} artist={artist} onOpen={() => open(artist)} />)}
       </div>
-    </div>}
+    </>}
     <ArtistModal artist={selected} onClose={close} />
   </section>;
 }

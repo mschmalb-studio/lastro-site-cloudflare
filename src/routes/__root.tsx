@@ -12,12 +12,12 @@ import { Suspense, useEffect, type ReactNode } from "react";
 import { BrandProvider } from "@/components/BrandProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { brandQueryOptions } from "@/hooks/useBrand";
-import { brandCssText, googleFontsUrl, resolveBrand } from "@/lib/brand";
+import { appleTouchIconQueryOptions, brandQueryOptions } from "@/hooks/useBrand";
+import { appleTouchIconHref, brandCssText, googleFontsUrl, resolveBrand } from "@/lib/brand";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { UMAMI_DOMAINS, UMAMI_WEBSITE_ID } from "@/config/site";
+import { DISPLAY_FONT, UMAMI_DOMAINS, UMAMI_WEBSITE_ID } from "@/config/site";
 
 // Páginas de "não encontrada" e de erro, em português e com as cores da marca.
 function NotFoundComponent() {
@@ -60,19 +60,33 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  loader: ({ context }) => context.queryClient.ensureQueryData(brandQueryOptions),
-  // Cores, fontes e favicon da marca já vão no <head> da página, antes de ela aparecer.
-  // Assim não há "piscada" com as cores padrão enquanto o site carrega.
+  loader: async ({ context }) => {
+    const [brand, appleIcon] = await Promise.all([
+      context.queryClient.ensureQueryData(brandQueryOptions),
+      context.queryClient.ensureQueryData(appleTouchIconQueryOptions),
+    ]);
+    return { brand, appleIcon };
+  },
+  // Cores, fontes, favicon e ícones da marca já vão no <head> da página, antes de ela
+  // aparecer. Assim não há "piscada" com as cores padrão enquanto o site carrega.
   head: ({ loaderData }) => {
-    const brand = resolveBrand(loaderData?.data ?? null);
+    const brand = resolveBrand(loaderData?.brand.data ?? null);
+    const appleIcon = loaderData?.appleIcon ?? null;
     const fontUrl = googleFontsUrl([brand.fontHeading, brand.fontSubheading, brand.fontBody]);
     return {
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
+        // Cor da barra do navegador no celular: a cor de destaque (a do header).
+        { name: "theme-color", content: brand.colorAccent },
       ],
       links: [
         { rel: "stylesheet", href: appCss },
+        // Fonte de destaque (DISPLAY_FONT em config/site.ts), usada só nos títulos gigantes.
+        ...(DISPLAY_FONT ? [{
+          rel: "stylesheet",
+          href: `https://fonts.googleapis.com/css2?family=${encodeURIComponent(DISPLAY_FONT).replace(/%20/g, "+")}&display=swap`,
+        }] : []),
         ...(fontUrl ? [
           { rel: "preconnect", href: "https://fonts.googleapis.com" },
           { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" as const },
@@ -81,6 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         brand.favicon
           ? { rel: "icon", href: brand.favicon }
           : { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+        ...(appleIcon ? [{ rel: "apple-touch-icon", href: appleTouchIconHref(appleIcon, brand.colorAccent) }] : []),
       ],
       styles: [{ children: brandCssText(brand) }],
       // Estatísticas de visitas (Umami): só carrega se houver um código em site.ts.
