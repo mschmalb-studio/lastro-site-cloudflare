@@ -36,11 +36,12 @@ function useModalDialog(open: boolean) {
 }
 
 // ---------- Foto ampliada ----------
-function Lightbox({ images, index, onChange, onClose }: {
+export function Lightbox({ images, index, onChange, onClose, grayscale = false }: {
   images: GalleryImage[];
   index: number | null;
   onChange: (index: number) => void;
   onClose: () => void;
+  grayscale?: boolean;
 }) {
   const ref = useModalDialog(index !== null);
   const startX = useRef<number | null>(null);
@@ -71,7 +72,7 @@ function Lightbox({ images, index, onChange, onClose }: {
   // Contador com dois dígitos: "03 / 12".
   const pad = (value: number) => String(value).padStart(2, "0");
 
-  return <dialog ref={ref} className="lightbox" aria-label="Foto ampliada"
+  return <dialog ref={ref} className={`lightbox${grayscale ? " lightbox-bw" : ""}`} aria-label="Foto ampliada"
     onCancel={(event) => { event.preventDefault(); onClose(); }}>
     {current && src && <div className="lightbox-stage" onPointerDown={onPointerDown} onPointerUp={onPointerUp}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
