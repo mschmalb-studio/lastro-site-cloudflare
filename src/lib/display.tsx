@@ -13,3 +13,9 @@ export function splitName(name: string) {
   const [first = "", ...rest] = name.trim().split(/\s+/);
   return { first, last: rest.join(" ") };
 }
+
+// "http://www.instagram.com/lastrotattoo" → "@lastrotattoo"
+export function instagramHandle(url: string) {
+  const name = url.replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop();
+  return name ? `@${name}` : url;
+}
