@@ -26,6 +26,14 @@ export const SECTION_LABELS = {
   artists: "02 — Tatuadores",
   artistsAside: "Conheça quem faz", // aparece só no computador, à direita
   about: "03 — Sobre o LASTRO",
+  location: "04 — Localização e estacionamento",
+} as const;
+
+// ---- Localização (seção 4) ----
+// Nomes gigantes dos bairros: "small" em cima, menor, e "big" embaixo, maior.
+export const LOCATION_DISPLAY = {
+  small: "Vila Buarque /",
+  big: "Santa Cecília",
 } as const;
 
 // ---- Sobre o LASTRO (seção 3) ----
@@ -99,7 +107,7 @@ export const ARTIST_HASH_PREFIX = "tatuador-";
 export const LOCATION_TEXT_TITLE = "Texto Localização e Estacionamento";
 
 // Tipo do mapa: "mapa" (normal), "satelite" ou "hibrido" (satélite com nomes de ruas).
-export const MAP_TYPE: "mapa" | "satelite" | "hibrido" = "hibrido";
+export const MAP_TYPE: "mapa" | "satelite" | "hibrido" = "mapa";
 
 // Aproximação do mapa: números maiores = mais perto (entre 14 e 18 funciona bem).
 export const MAP_ZOOM = 16;
