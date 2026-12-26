@@ -7,3 +7,9 @@ export function display(text: string) {
     ? <span key={index} className="kern-la">L</span>
     : <Fragment key={index}>{part}</Fragment>);
 }
+
+// Nome em duas linhas: o primeiro nome grande e o resto (sobrenome) menor.
+export function splitName(name: string) {
+  const [first = "", ...rest] = name.trim().split(/\s+/);
+  return { first, last: rest.join(" ") };
+}
