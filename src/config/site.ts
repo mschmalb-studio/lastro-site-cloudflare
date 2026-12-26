@@ -75,6 +75,7 @@ export const FOOTER_LABELS = {
   address: "Endereço",
   hours: "Horário",
   contact: "Contato",
+  social: "Redes",      // só no computador: linha do Instagram na coluna de contato
   people: "WhatsApp",
 } as const;
 
