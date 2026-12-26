@@ -25,7 +25,17 @@ export const SECTION_LABELS = {
   intro: "01 — O studio",
   artists: "02 — Tatuadores",
   artistsAside: "Conheça quem faz", // aparece só no computador, à direita
+  about: "03 — Sobre o LASTRO",
 } as const;
+
+// ---- Sobre o LASTRO (seção 3) ----
+// Título gigante, na fonte de destaque.
+export const ABOUT_DISPLAY_TITLE = "Sob medida";
+// Fotos do mosaico: imagens do Banco de Recursos cujo título começa com este
+// texto, na ordem dos títulos. O mosaico mostra até 6 (4 no celular); ao tocar
+// numa foto, a ampliação mostra todas.
+export const ABOUT_MOSAIC_PREFIX = "Mosaico Studio";
+export const ABOUT_MOSAIC_MAX = 6;
 
 // ---- Hero (exclusivo do LASTRO) ----
 // Textos gigantes do hero, na fonte de destaque (Anton). "main" ocupa a largura
