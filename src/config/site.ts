@@ -27,7 +27,12 @@ export const SECTION_LABELS = {
   artistsAside: "Conheça quem faz", // aparece só no computador, à direita
   about: "03 — Sobre o LASTRO",
   location: "04 — Localização e estacionamento",
+  faq: "05 — F.A.Q.",
 } as const;
+
+// Títulos gigantes das Avaliações e do F.A.Q. (cada item da lista é uma linha).
+export const REVIEWS_DISPLAY_TITLE = "Avaliações";
+export const FAQ_DISPLAY_TITLE = ["Perguntas", "frequentes"];
 
 // ---- Localização (seção 4) ----
 // Nomes gigantes dos bairros: "small" em cima, menor, e "big" embaixo, maior.
