@@ -52,6 +52,13 @@ export function fontFamily(name: string) {
   return name === "system-ui" ? "system-ui, sans-serif" : `${JSON.stringify(name)}, system-ui, sans-serif`;
 }
 
+// Ícone da tela inicial do iPhone: a imagem do Sanity num quadrado de 180px, com o
+// fundo transparente preenchido pela cor de destaque (o iPhone usaria preto).
+export function appleTouchIconHref(url: string, background: string) {
+  const params = new URLSearchParams({ w: "180", h: "180", fit: "fill", pad: "28", fm: "png", bg: background.replace("#", "") });
+  return `${url}?${params.toString()}`;
+}
+
 export function googleFontsUrl(names: string[]) {
   const families = [...new Set(names)].filter((name) => name !== "system-ui");
   if (!families.length) return null;
