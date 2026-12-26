@@ -1,3 +1,6 @@
+// Imagem do Banco de Recursos usada como favicon (título definido em config/site.ts).
+export const FAVICON_ASSET_QUERY = `*[_type == "supportAsset" && assetType == "image" && title == $title][0].imageAsset.asset->url`;
+
 export const BRAND_QUERY = `*[_type == "brandSettings"][0]{
      logoMain{ "url": asset->url, alt },
      logoSecondary{ "url": asset->url, alt },
